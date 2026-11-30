@@ -128,7 +128,8 @@ def score(version: str, details: bool = False) -> dict:
         reg = company["registrationNumber"]
         if reg not in summaries:
             continue
-        summary = summaries[reg]
+        # Only judge what the model wrote: v3's scorecard table is added by code afterwards.
+        summary = summaries[reg].split("\n\n**Scorecard**")[0]
         facts = company_flags(company)
         totals["companies"] += 1
         totals["words"] += len(summary.split())
