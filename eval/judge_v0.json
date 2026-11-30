@@ -1,0 +1,131 @@
+{
+  "SYN-000067": {
+    "factual_errors": [],
+    "missing": [
+      "Share capital amount (RM 2.5 M)",
+      "Detailed shareholder composition and percentages",
+      "Total borrowings (e.g., RM 14.98 M in 2024) and debt structure",
+      "Liquidity ratios (quick ratio 0.55, cash ratio 0.24) indicating low liquidity",
+      "Zero tax expense (no tax payments) which may affect cash flow considerations",
+      "Audit firm name (Audit Firm 7) for reference"
+    ],
+    "attention_level_ok": false,
+    "clarity": 5,
+    "verdict": "pass"
+  },
+  "SYN-000217": {
+    "factual_errors": [],
+    "missing": [
+      "Share capital amount (RM 2.5 million) is not mentioned.",
+      "No litigation cases are present, but this is not stated.",
+      "The audit firm (Audit Firm 3) remained the same across years, which could be relevant."
+    ],
+    "attention_level_ok": true,
+    "clarity": 5,
+    "verdict": "pass"
+  },
+  "SYN-000302": {
+    "factual_errors": [
+      "Operational History: The company has been established for approximately 10 years, which contradicts the record (incorporated in January 2014, making it over 12 years old as of 2026)."
+    ],
+    "missing": [
+      "Registered address and contact details of the company.",
+      "Confirmed tax compliance status (the summary only recommends verification).",
+      "Any available financial statements or creditworthiness information (beyond noting the absence of data).",
+      "Bank references or credit rating information.",
+      "Insurance coverage details.",
+      "Industry certifications, memberships, or professional affiliations.",
+      "Past project experience, client references, or portfolio information.",
+      "Confirmation of compliance with statutory filing obligations (annual returns, etc.)."
+    ],
+    "attention_level_ok": true,
+    "clarity": 5,
+    "verdict": "fail"
+  },
+  "SYN-000397": {
+    "factual_errors": [],
+    "missing": [
+      "Share capital amount (RM2.5M) and audit firm (Audit Firm 2) with unqualified opinions",
+      "Exact list of directors and their appointment dates",
+      "Detailed breakdown of borrowings and cash balances",
+      "Absence of any regulatory or tax issues"
+    ],
+    "attention_level_ok": false,
+    "clarity": 5,
+    "verdict": "pass"
+  },
+  "SYN-000451": {
+    "factual_errors": [
+      "The summary states that the current ratio in 2024 is 0.63, but the record shows a current ratio of approximately 0.98 (current assets 932,350 / current liabilities 950,085). The 0.63 figure applies only to the quick ratio."
+    ],
+    "missing": [
+      "Names and positions of the directors and their appointment dates.",
+      "Shareholder composition and percentage ownership.",
+      "Share capital amount (RM 500,000).",
+      "Total borrowings and debt levels for each year.",
+      "Leverage ratio details, especially the extreme negative leverage in FY2024."
+    ],
+    "attention_level_ok": true,
+    "clarity": 4,
+    "verdict": "fail"
+  },
+  "SYN-000545": {
+    "factual_errors": [],
+    "missing": [
+      "Details of the directors (names, appointments in 2025) and shareholders (ownership percentages)",
+      "Share capital amount (RM 2.5 million)",
+      "The withdrawn winding‑up petition (CASE‑2024‑3066) and its claim amount",
+      "The 2023 audit opinion was unqualified with no material uncertainty note"
+    ],
+    "attention_level_ok": true,
+    "clarity": 4,
+    "verdict": "pass"
+  },
+  "SYN-000640": {
+    "factual_errors": [
+      "The summary states that the Quick Ratio is \"consistently above 1.0 (as of 2024)\", but the 2022 Quick Ratio was 0.8407, which is below 1.0."
+    ],
+    "missing": [
+      "The pending litigation case CASE-2024-7045 (debt recovery, status Pending) is not mentioned.",
+      "Other judgments against the company (e.g., CASE-2024-3897 and CASE-2021-0117) are omitted, even though they involve significant claim amounts."
+    ],
+    "attention_level_ok": true,
+    "clarity": 5,
+    "verdict": "fail"
+  },
+  "SYN-001102": {
+    "factual_errors": [],
+    "missing": [
+      "Share capital amount (RM 2.5M) is not mentioned.",
+      "Zero inventory level is not highlighted, which may be relevant for a software developer.",
+      "Cash ratio (0.43 in 2024) is low and not discussed."
+    ],
+    "attention_level_ok": true,
+    "clarity": 5,
+    "verdict": "pass"
+  },
+  "SYN-001389": {
+    "factual_errors": [],
+    "missing": [
+      "Share capital amount (RM100,000) and its relevance to financial capacity",
+      "Specific quick ratio and cash ratio figures indicating liquidity pressure",
+      "Trend of borrowings increasing each year (from ~RM13.1M in 2022 to ~RM25.2M in 2024)",
+      "Confirmation that the company remains Active (status)",
+      "Details of the audit firm and consistent unqualified opinions"
+    ],
+    "attention_level_ok": true,
+    "clarity": 4,
+    "verdict": "pass"
+  },
+  "SYN-001455": {
+    "factual_errors": [],
+    "missing": [
+      "Share capital (RM 500,000) is not mentioned.",
+      "The presence of an Independent Director (Director 2) is omitted.",
+      "Details on the trend of cash balances and borrowings are not included."
+    ],
+    "attention_level_ok": true,
+    "clarity": 5,
+    "verdict": "pass"
+  }
+}

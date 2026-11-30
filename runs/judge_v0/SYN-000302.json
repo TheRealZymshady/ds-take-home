@@ -1,0 +1,31 @@
+{
+  "item_id": "SYN-000302",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "prompt_hash": "870dac77fc3d2d46",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You review short summaries of Malaysian company records, written for a team that vets suppliers and project partners. You get the record and the summary. Check the summary only against the record.\n\nAnswer in JSON only, with these keys:\n{\n  \"factual_errors\": [list of statements in the summary that the record contradicts or doesn't support; [] if none],\n  \"missing\": [list of things a vetting team must know that the summary leaves out; [] if none],\n  \"attention_level_ok\": true/false (is the stated High/Medium/Low attention level reasonable for this record?),\n  \"clarity\": 1-5 (5 = a busy reader gets the point in 10 seconds),\n  \"verdict\": \"pass\" or \"fail\" (fail if there's any factual error or a serious omission)\n}\nBe strict but fair: rounding is fine, and leaving out minor detail is fine."
+    },
+    {
+      "role": "user",
+      "content": "RECORD:\nCompany: Global Pacific Perunding Sdn. Bhd. (SYN-000302), Active, incorporated 2014-01-15\nIndustry: Professional Services. Registered in Perak. Business: Management consulting for SMEs\nAttention level: Medium\n\n\n{\"registrationNumber\": \"SYN-000302\", \"profile\": {\"companyName\": \"Global Pacific Perunding Sdn. Bhd.\", \"status\": \"Active\", \"companyType\": \"Private limited company\", \"incorporationDate\": \"2014-01-15\", \"industry\": \"Professional Services\", \"state\": \"Perak\", \"natureOfBusiness\": \"Management consulting for SMEs\", \"shareCapital\": 500000, \"formerNames\": []}, \"relationships\": {\"directors\": [{\"name\": \"Director 1\", \"designation\": \"Managing Director\", \"appointedOn\": \"2021-04-15\"}, {\"name\": \"Director 2\", \"designation\": \"Director\", \"appointedOn\": \"2024-05-01\"}, {\"name\": \"Director 3\", \"designation\": \"Executive Director\", \"appointedOn\": \"2018-03-25\"}], \"shareholders\": [{\"type\": \"individual\", \"name\": \"Director 1\", \"percentage\": 11.54}, {\"type\": \"individual\", \"name\": \"Director 3\", \"percentage\": 29.76}, {\"type\": \"individual\", \"name\": \"Director 2\", \"percentage\": 58.7}]}, \"financials\": {\"years\": []}, \"litigation\": {\"cases\": []}}\n\nSUMMARY:\n### **Supplier/Partner Vetting Summary: Global Pacific Perunding Sdn. Bhd.**\n\n**Overview**\nGlobal Pacific Perunding Sdn. Bhd. is a private limited company incorporated in Malaysia (Perak) on January 15, 2014. The firm operates within the professional services sector, specifically focusing on management consulting for Small and Medium Enterprises (SMEs).\n\n**Key Corporate Data**\n*   **Registration Number:** SYN-000302\n*   **Status:** Active\n*   **Share Capital:** RM 500,000\n*   **Industry:** Professional Services (Management Consulting)\n\n**Ownership & Governance**\nThe company is privately held by three individual shareholders who also serve as the board of directors. The ownership structure is as follows:\n*   **Director 2:** 58.7% (Majority Shareholder; appointed May 2024)\n*   **Director 3:** 29.76% (Executive Director; appointed March 2018)\n*   **Director 1:** 11.54% (Managing Director; appointed April 2021)\n\n**Risk Assessment Notes**\n*   **Operational History:** The company has been established for approximately 10 years, suggesting a stable operational history.\n*   **Financial Transparency:** There is currently **no financial data available** in the provided profile. Further due diligence (e.g., requesting audited financial statements) is recommended to assess solvency and liquidity.\n*   **Legal Standing:** There are **no reported litigation cases** associated with the company.\n*   **Recent Changes:** Note the recent appointment of the majority shareholder (Director 2) in May 2024, which may indicate a recent shift in control or strategic direction.\n\n**Recommendation for Vetting Team**\nThe company appears to be a stable, small-scale professional services firm. To complete the vetting process, it is recommended to:\n1.  Request the most recent audited financial statements to verify the company's fiscal health.\n2.  Confirm the nature of the recent change in majority shareholding to ensure it does not impact service delivery or operational continuity.\n3.  Verify the company’s tax compliance status with local authorities."
+    }
+  ],
+  "text": "{\n  \"factual_errors\": [\n    \"Operational History: The company has been established for approximately 10 years, which contradicts the record (incorporated in January 2014, making it over 12 years old as of 2026).\"\n  ],\n  \"missing\": [\n    \"Registered address and contact details of the company.\",\n    \"Confirmed tax compliance status (the summary only recommends verification).\",\n    \"Any available financial statements or creditworthiness information (beyond noting the absence of data).\",\n    \"Bank references or credit rating information.\",\n    \"Insurance coverage details.\",\n    \"Industry certifications, memberships, or professional affiliations.\",\n    \"Past project experience, client references, or portfolio information.\",\n    \"Confirmation of compliance with statutory filing obligations (annual returns, etc.).\"\n  ],\n  \"attention_level_ok\": true,\n  \"clarity\": 5,\n  \"verdict\": \"fail\"\n}",
+  "usage": {
+    "queue_time": 3.437119954,
+    "prompt_tokens": 1028,
+    "prompt_time": 0.0612803,
+    "completion_tokens": 1375,
+    "completion_time": 2.90428867,
+    "total_tokens": 2403,
+    "total_time": 2.96556897,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1179
+    }
+  },
+  "seconds": 6.62,
+  "created_at": "2026-11-30T16:00:29"
+}
