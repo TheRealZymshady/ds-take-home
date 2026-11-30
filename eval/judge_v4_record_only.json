@@ -1,0 +1,169 @@
+{
+  "SYN-000067": {
+    "factual_errors": [
+      "It cannot cover its next 12 months of bills using assets it can turn into cash within a year (current ratio 0.81) – the current ratio is actually about 1.13; 0.81 is the quick ratio, not the current ratio.",
+      "It is the lowest‑ranked company in its peer group of seven – the record contains no information about peer rankings."
+    ],
+    "missing": [
+      "Share capital amount (RM2.5 million) and company type (private limited company).",
+      "Full board composition – the record lists four directors (Director 3 and Director 4) and their appointment dates, which the summary omits.",
+      "Complete shareholder breakdown – percentages for Director 1 (47.38 %) and Director 4 (17.84 %) are not mentioned.",
+      "Incorporation date (1 April 1995) and company age.",
+      "Audit firm name (Audit Firm 7) and confirmation of unqualified opinions each year.",
+      "Any former names (none) and confirmation that there are no related‑party transactions."
+    ],
+    "attention_level_ok": false,
+    "clarity": 3,
+    "verdict": "fail"
+  },
+  "SYN-000217": {
+    "factual_errors": [
+      "The company ranks third out of three in its peer group – the record contains no peer‑group ranking.",
+      "It outperforms the industry median on profit margins and return on equity – no industry‑median data are provided in the record.",
+      "Return on equity 24.1% – the calculated ROE for FY2024 is about 22.2% (386,389 / 1,739,735).",
+      "Altman Z'' 0.61 (distress zone) – the record does not include any Altman Z‑score calculation."
+    ],
+    "missing": [
+      "Share capital amount (RM2.5 million).",
+      "Audit firm name (Audit Firm 3) and the fact that the FY2024 audit opinion is unqualified.",
+      "Exact leverage ratio (2.65), interest‑coverage ratio (4.48) and debt‑service‑coverage ratio (1.51) – only summary scores are given.",
+      "Total liabilities (RM4.60 million) and total equity (RM1.74 million) figures.",
+      "Borrowings amount (RM2.65 million) and cash balance (RM0.71 million) for FY2024.",
+      "Shareholding percentages (Director 1 51.02%, Director 2 48.98%).",
+      "Director appointment dates (1995‑05‑25 and 2000‑04‑21).",
+      "Incorporation state (Selangor) versus operating location (Johor Bahru).",
+      "Any regulatory licences or compliance requirements for operating kindergartens and childcare centres – not mentioned.",
+      "Absence of related‑party transactions – the record does not state whether any exist."
+    ],
+    "attention_level_ok": true,
+    "clarity": 4,
+    "verdict": "fail"
+  },
+  "SYN-000302": {
+    "factual_errors": [
+      "its audit rating is 1/10 because nothing has been audited",
+      "Audit and reporting rating of 1.0/10 (the rating itself is not in the record)",
+      "Board and ownership rating of 9.0/10 because no independent director (the record does not state whether any director is independent)"
+    ],
+    "missing": [
+      "Share capital amount (RM 500,000)",
+      "Exact shareholder percentages (11.54%, 29.76%, 58.7%)",
+      "Director appointment dates",
+      "Company status (Active)",
+      "Registration number (SYN-000302)"
+    ],
+    "attention_level_ok": false,
+    "clarity": 4,
+    "verdict": "fail"
+  },
+  "SYN-000397": {
+    "factual_errors": [
+      "The summary states an Altman Z'' score of 4.20, which is not present in the record.",
+      "It claims a return on equity of 17.9%, but the record’s figures (profit after tax RM371,117 and equity RM2,370,368) imply an ROE of about 15.7%.",
+      "The statement that the company performs better than the industry median on liquidity and debt‑to‑equity is unsupported, as the record provides no industry benchmark data.",
+      "The claim that there is “no independent director” is not confirmed by the record; director designations are listed but independence is not indicated."
+    ],
+    "missing": [
+      "Exact shareholder ownership percentages for each director.",
+      "The name of the audit firm (Audit Firm 2).",
+      "Details of the dismissed case (CASE‑2021‑8320) and the settled debt recovery case beyond the claim amount.",
+      "The company’s share capital amount (RM2.5 million).",
+      "Leverage ratio trends (1.44 in FY2022, 0.95 in FY2024) and cash ratio (0.59) which are relevant for risk assessment.",
+      "Appointment dates of the directors, which can indicate board stability.",
+      "Any related‑party transactions or tax liabilities, which are not covered in the summary."
+    ],
+    "attention_level_ok": false,
+    "clarity": 4,
+    "verdict": "fail"
+  },
+  "SYN-000451": {
+    "factual_errors": [
+      "The claim that the company ranks last among its seven peers is not supported by the record.",
+      "The statement that it turns over assets more efficiently than the median cannot be verified from the record.",
+      "Return on equity is reported as -231.1%, which does not match the record data.",
+      "Equity is described as \"-103.5% since FY2022,\" a figure not reflected in the record.",
+      "The Altman Z'' score of -1.73 is not present in the record.",
+      "Legal rating mentions \"1 case(s) against it,\" whereas the record shows two cases (one defendant, one plaintiff)."
+    ],
+    "missing": [
+      "Shareholder percentages and exact ownership structure.",
+      "Details of the settled plaintiff debt recovery case (amount, settlement terms).",
+      "Share capital amount (RM500,000).",
+      "Leverage ratios (especially the extreme negative leverage in FY2024).",
+      "Full list of directors and their appointment dates.",
+      "Breakdown of borrowings (terms, interest rates) beyond the total amount."
+    ],
+    "attention_level_ok": true,
+    "clarity": 4,
+    "verdict": "fail"
+  },
+  "SYN-000640": {
+    "factual_errors": [
+      "The claim that the company is \"more efficient than most peers, boasting stronger profit margins and faster customer payment cycles\" is not supported by the record, which contains no industry benchmark data.",
+      "The statement that the company has an Altman Z'' score of 3.87 is not present in the record."
+    ],
+    "missing": [
+      "Pending litigation: CASE-2024-7045 (debt recovery) is listed as pending in the record but not mentioned in the summary.",
+      "Share capital amount (RM100,000) and detailed shareholder percentages (63.91% and 36.09%) are not included.",
+      "Leverage ratio (0.93 in FY2024) and overall debt-to-equity context beyond borrowings are omitted.",
+      "Cash ratio (0.27 in FY2024) indicating low cash relative to liabilities is not highlighted.",
+      "The company’s incorporation date (17 Oct 1988) and long operating history are not noted.",
+      "The fact that the company has multiple past litigation cases (withdrawn, dismissed, and other debt recovery suits) is not fully captured."
+    ],
+    "attention_level_ok": false,
+    "clarity": 4,
+    "verdict": "fail"
+  },
+  "SYN-001102": {
+    "factual_errors": [
+      "The summary states an Altman Z'' score of 3.62, which is not present in the record.",
+      "The summary claims a return on equity of 41.3%, which is not supported by the financial data (ROE is approximately 36%).",
+      "The summary asserts that the company is the industry leader in its peer group and outperforms the median, but no peer‑group or benchmark data are provided in the record."
+    ],
+    "missing": [
+      "Share capital amount (RM2.5M) and its composition.",
+      "Exact shareholding percentages for each director (Director 2 44.2%, Director 3 42.8%, Director 1 13.0%).",
+      "Dates of director appointments and any changes in the board over time.",
+      "Details of the audit firm (Audit Firm 4) and any audit fees or scope notes.",
+      "Breakdown of borrowings (terms, interest rates, maturity) versus other liabilities.",
+      "Any related‑party transactions or off‑balance‑sheet exposures.",
+      "Information on intellectual property or software licences owned by the company.",
+      "Regulatory or compliance matters specific to the technology/software sector.",
+      "Tax compliance history beyond the current tax expense."
+    ],
+    "attention_level_ok": true,
+    "clarity": 4,
+    "verdict": "fail"
+  },
+  "SYN-001389": {
+    "factual_errors": [
+      "Altman Z'' 2.44 (grey zone) – the record does not provide an Altman Z'' score.",
+      "return on equity 23.3% – the record’s ROE (profit after tax/equity) is about 21.5%, not 23.3%."
+    ],
+    "missing": [
+      "Cash ratio (0.36) is low and not mentioned.",
+      "Negative accrual ratio and other cash‑flow quality indicators are omitted.",
+      "Full shareholder breakdown (Director 5 10.46% and Director 1 1.76%) is not listed.",
+      "Recent director appointments (e.g., Director 1 appointed 2025‑01‑29) indicating possible board turnover are not discussed.",
+      "Total number of legal cases (8) and the fact that several winding‑up petitions have been settled or withdrawn are not highlighted."
+    ],
+    "attention_level_ok": true,
+    "clarity": 4,
+    "verdict": "fail"
+  },
+  "SYN-001455": {
+    "factual_errors": [
+      "The company ranks second out of three in its peer group, trailing the industry median on key efficiency metrics like payment collection and asset turnover.",
+      "Altman Z'' 3.06 (safe zone) is stated, but no Altman Z score is provided in the record.",
+      "Customers are taking a long time to pay, with an average collection period of 113 days, which is significantly slower than the industry median."
+    ],
+    "missing": [
+      "Audit firm name (Audit Firm 7) is not mentioned.",
+      "Share capital amount (RM500,000) is omitted.",
+      "Exact director names and their appointment dates are not listed."
+    ],
+    "attention_level_ok": true,
+    "clarity": 4,
+    "verdict": "fail"
+  }
+}

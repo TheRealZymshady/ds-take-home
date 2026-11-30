@@ -13,9 +13,8 @@ import re
 import time
 
 from src.data_checks import load
-from src.flags import company_flags
 from src.llm import ROOT, LLMError, cached_chat
-from src.prompts import fact_sheet
+from src.prompts import VERSIONS
 
 JUDGE_PROVIDER = "groq"
 JUDGE_MODEL = "openai/gpt-oss-120b"
@@ -31,7 +30,8 @@ Answer in JSON only, with these keys:
   "clarity": 1-5 (5 = a busy reader gets the point in 10 seconds),
   "verdict": "pass" or "fail" (fail if there's any factual error or a serious omission)
 }
-Be strict but fair: rounding is fine, and leaving out minor detail is fine."""
+Be strict but fair: rounding is fine, and leaving out minor detail is fine. Figures in the evidence that were worked
+out in code (ratings, ranks, medians, Altman Z'', return on equity on average equity) count as supported."""
 
 
 def parse_json(text: str) -> dict:
@@ -55,8 +55,10 @@ def main() -> None:
         reg = company["registrationNumber"]
         if reg not in summaries or (args.only and reg not in args.only):
             continue
-        # The judge sees the record and the computed facts, but not which flags we expected it to find.
-        record = fact_sheet(company, company_flags(company)).split("\nRed flags")[0] + "\n\n" + json.dumps(company)
+        # The judge sees exactly the evidence the writer was given (record plus anything worked out in code), so
+        # it can check figures like the scorecard ratings and industry ranks instead of calling them made up.
+        # A first run that showed only the raw record flagged those as errors: runs/judge_v4_record_only/.
+        record = VERSIONS[args.version.split("_")[0]](company)[-1]["content"]
         messages = [
             {"role": "system", "content": JUDGE_SYSTEM},
             {"role": "user", "content": f"RECORD:\n{record}\n\nSUMMARY:\n{summaries[reg]}"},
