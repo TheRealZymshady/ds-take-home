@@ -138,7 +138,7 @@ being guessed:
 
 | Risk | Count | Typical reasons |
 |---|---|---|
-| High | 18 | 9 by knockout (winding up, pending petitions, disclaimers, negative equity, no accounts); 9 on score: sustained losses, cash burn, debt cover below 1 |
+| High | 18 | 10 by knockout (winding up, pending petitions, disclaimers, negative equity, no accounts); 8 on score: sustained losses, cash burn, debt cover below 1 |
 | Medium | 16 | Thin margins, debt service cover around 1, slow payment cycles |
 | Low | 16 | Profitable, cash-generative, clean audits, no cases against them |
 
