@@ -272,7 +272,12 @@ def scorecard(company: dict, facts: Facts) -> Scorecard:
 
     knockouts = [reason for code, reason in KNOCKOUTS.items() if any(f.code == code for f in facts.flags)]
     if not company["financials"]["years"]:
-        knockouts.append("there are no financial statements, so most of the score can't be assessed")
+        # Rule set by the project owner: without accounts there's nothing to evaluate strengths or weaknesses
+        # against, and the audit rating is 1/10, so the company doesn't meet the minimum requirement to be a client.
+        knockouts.append(
+            "there are no financial statements to evaluate its strengths and weaknesses, and nothing has been audited, "
+            "so it doesn't meet the minimum requirement to be taken on as a client"
+        )
     risk = "High" if knockouts or total is None else next(level for low, level in RISK_LEVELS if total >= low)
 
     info = list(NOT_ASSESSABLE)

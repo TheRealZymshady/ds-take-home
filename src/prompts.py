@@ -199,10 +199,54 @@ def scorecard_markdown(company: dict) -> str:
         basis = "; ".join(f"{m.shown} ({m.rating})" for m in p.metrics if m.rating is not None) or "not in the record"
         rows.append(f"| {p.name} | {p.weight} | {rating} | {basis} |")
     total = f"{card.total:.0f}/100" if card.total is not None else "n/a (not enough data)"
-    rows.append(f"| **Total** | 100 | **{total}** | **Risk: {card.risk}** |")
+    verdict = f"Risk: {card.risk}"
+    if not company["financials"]["years"]:
+        verdict += ", doesn't meet the minimum requirement (no accounts)"
+    rows.append(f"| **Total** | 100 | **{total}** | **{verdict}** |")
     notes = [f"_{i[0].upper() + i[1:]}._" for i in card.info]
     return "\n\n**Scorecard**\n\n" + "\n".join(rows) + "\n\n" + "  \n".join(notes)
 
 
 VERSIONS["v3"] = v3
 POSTPROCESS = {"v3": scorecard_markdown}
+
+
+
+# v4: the project owner's own decisions on top of v3.
+# - Industry view (src/industry.py): a company is also judged against its industry peers and its business model,
+#   so a smaller company that's the strongest in its industry gets credit.
+# - No financial statements: say there isn't enough data to evaluate it and that it doesn't meet the minimum
+#   requirement to be taken on as a client.
+from src.industry import industry_standings  # noqa: E402
+
+_STANDINGS = None
+
+V4_RULES = """
+- Add a section after "The numbers": **Against its industry:** two or three sentences on where it ranks among its
+  industry peers, where it beats or trails the industry median, and what its accounts say about its business model and
+  customers. If it is the industry leader, say so, and note that a company can be the strongest in its industry
+  without the highest revenue. Say the peer group is small, and don't claim anything about customers beyond what the
+  payment days and court cases show.
+- If the company has no financial statements: say plainly in the opening paragraph that there isn't enough data to
+  evaluate its strengths and weaknesses, that its audit rating is 1/10 because nothing has been audited, and that it
+  doesn't meet the minimum requirement to be taken on as a client until it provides audited accounts. Skip
+  "The numbers" and "Against its industry" for it."""
+
+
+def v4(company: dict) -> list[dict]:
+    global _STANDINGS
+    if _STANDINGS is None:
+        from src.data_checks import load
+
+        _STANDINGS = industry_standings(load())
+    messages = v3(company)
+    system = messages[0]["content"].replace("- 150 to 230 words before the table.", "- 170 to 260 words before the table.")
+    messages[0] = {"role": "system", "content": system + V4_RULES}
+    standing = _STANDINGS[company["registrationNumber"]].text()
+    messages[1] = {"role": "user", "content": messages[1]["content"].replace(
+        "\n\nFull record", "\n\nIndustry standing:\n" + standing + "\n\nFull record", 1)}
+    return messages
+
+
+VERSIONS["v4"] = v4
+POSTPROCESS["v4"] = scorecard_markdown

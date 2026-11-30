@@ -40,7 +40,9 @@ because a 21-month-old balance sheet (SYN-000545's latest is Mar 2024) can hide 
 
 *Alternative:* only flag what's present and wrong, and stay silent on gaps. That's cleaner, but silence reads as "all fine".
 
-**Your view:**
+**Your view:** a company without financial statements can't be evaluated: there isn't enough data to judge its
+strengths or weaknesses, and with nothing audited its audit score is too low. So it doesn't meet the required level to
+be taken on as a client until it provides audited accounts. *(Built into the scorecard and prompt v4.)*
 
 ---
 
@@ -75,3 +77,17 @@ question. The accountant's ratios are the evidence for it. SYN-000545 shows why 
 reading its FY2024 numbers sees a healthy company, but it's being wound up.
 
 **Your view:**
+
+---
+
+## 7. (Added by you) Judge a company against its own industry, not only against fixed ratings
+
+**Your view:** different businesses get their strength from different places, so analyse each one against its
+industry. Some have lower revenue but are strong businesses that will carry on, so evaluate the business model too,
+and what can be seen of their customers, not just the rating. If a company is the best in its industry, that should
+be taken into account when choosing a main supplier or client.
+
+*(Built in as `src/industry.py` and prompt v4: each company's rank among its industry peers, how it compares with the
+industry median on each key metric, an "industry leader" mark for the top scorer in an industry of 3 or more, and a
+business-model profile read from its accounts. Limits: peer groups here are 2–7 companies, and the record has no
+customer data, so customers are inferred from payment days and debt-recovery cases only.)*
