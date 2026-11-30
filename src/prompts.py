@@ -230,7 +230,12 @@ V4_RULES = """
 - If the company has no financial statements: say plainly in the opening paragraph that there isn't enough data to
   evaluate its strengths and weaknesses, that its audit rating is 1/10 because nothing has been audited, and that it
   doesn't meet the minimum requirement to be taken on as a client until it provides audited accounts. Skip
-  "The numbers" and "Against its industry" for it."""
+  "The numbers" and "Against its industry" for it.
+- Plain meanings for the newer measures: return on equity = profit as a share of the owners' money in the business;
+  debt-to-equity = borrowings for every RM1 of the owners' money; asset turnover = revenue for every RM1 of assets;
+  net working capital = short-term assets minus short-term bills.
+- In "What we don't know", name the KPIs the record can't give: customer lifetime value vs acquisition cost,
+  retention or churn, NPS, on-time delivery, capacity use, and employee productivity and turnover."""
 
 
 def v4(company: dict) -> list[dict]:

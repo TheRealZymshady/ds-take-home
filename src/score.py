@@ -22,6 +22,9 @@ from src.flags import Facts, rm
 HIGHER_IS_BETTER = {
     "ebitda_margin": [(0.20, 10), (0.15, 8), (0.10, 7), (0.05, 5), (0.0, 3)],
     "net_margin": [(0.10, 10), (0.05, 8), (0.02, 6), (0.0, 4), (-0.05, 2)],
+    "roe": [(0.15, 10), (0.10, 8), (0.05, 6), (0.0, 4), (-0.10, 2)],  # profit / average equity
+    "working_capital_to_revenue": [(0.10, 10), (0.05, 8), (0.0, 6), (-0.05, 3)],
+    "asset_turnover": [(1.5, 10), (1.0, 8), (0.75, 6), (0.5, 4), (0.25, 2)],
     "revenue_growth": [(0.15, 10), (0.05, 8), (0.0, 6), (-0.05, 4), (-0.15, 2)],  # yearly, compounded
     "ocf_margin": [(0.15, 10), (0.10, 8), (0.05, 6), (0.0, 4), (-0.05, 2)],
     "fcf_margin": [(0.05, 10), (0.0, 7), (-0.05, 4), (-0.10, 2)],
@@ -37,17 +40,17 @@ LOWER_IS_BETTER = {
     "receivable_days": [(30, 10), (45, 8), (60, 6), (90, 4), (120, 2)],
     "inventory_days": [(30, 10), (60, 8), (90, 6), (120, 4), (180, 2)],
     "payable_days": [(30, 10), (45, 8), (60, 6), (90, 4), (120, 2)],
-    "liabilities_to_equity": [(0.5, 10), (1.0, 8), (1.5, 6), (2.0, 4), (3.0, 2)],
+    "debt_to_equity": [(0.25, 10), (0.5, 8), (1.0, 6), (1.5, 4), (2.5, 2)],  # borrowings / equity
     "borrowings_to_ebitda": [(1.0, 10), (2.0, 8), (3.0, 6), (4.0, 4), (5.0, 2)],
 }
 
 # pillar -> (weight out of 100, metrics in it)
 PILLARS = {
-    "Profitability and growth": (15, ["ebitda_margin", "net_margin", "revenue_growth"]),
+    "Profitability and growth": (15, ["ebitda_margin", "net_margin", "roe", "revenue_growth"]),
     "Cash flow": (15, ["ocf_margin", "fcf_margin"]),
-    "Liquidity": (10, ["current_ratio", "quick_ratio"]),
-    "Working capital": (10, ["receivable_days", "inventory_days", "payable_days"]),
-    "Debt": (20, ["liabilities_to_equity", "borrowings_to_ebitda", "interest_cover", "debt_service_cover"]),
+    "Liquidity": (10, ["current_ratio", "quick_ratio", "working_capital_to_revenue"]),
+    "Working capital and efficiency": (10, ["receivable_days", "inventory_days", "payable_days", "asset_turnover"]),
+    "Debt": (20, ["debt_to_equity", "borrowings_to_ebitda", "interest_cover", "debt_service_cover"]),
     "Capital strength": (10, ["equity_change", "altman_z"]),
     "Audit and reporting": (10, ["audit"]),
     "Legal": (5, ["litigation"]),
@@ -67,7 +70,9 @@ KNOCKOUTS = {
 
 NOT_ASSESSABLE = [
     "strategy (not in the record; needs a management interview)",
-    "logistics and operations (not in the record; needs a site visit or reference checks)",
+    "logistics and operations, e.g. on-time delivery and capacity use (needs a site visit or reference checks)",
+    "customers: lifetime value vs acquisition cost, retention/churn, NPS (needs the company's customer data)",
+    "people: employee productivity and turnover (needs headcount and HR data)",
 ]
 CARRYING_COST_RATE = 0.25  # assumed yearly cost of holding inventory, a common rule of thumb (20-30%)
 
@@ -146,6 +151,12 @@ def financial_metrics(company: dict) -> dict[str, Metric]:
 
     add("ebitda_margin", r["profitability"]["ebitdaMargin"], f"EBITDA margin {pct(r['profitability']['ebitdaMargin'])}")
     add("net_margin", r["profitability"]["netProfitMargin"], f"net margin {pct(r['profitability']['netProfitMargin'])}")
+    equity_avg = (s["totalEquity"] + years[-2]["statements"]["totalEquity"]) / 2 if len(years) > 1 else s["totalEquity"]
+    if equity_avg <= 0:
+        add("roe", None, "return on equity n/a (no positive equity)", rating=1)
+    else:
+        roe = s["profitAfterTax"] / equity_avg
+        add("roe", roe, f"return on equity {pct(roe)}")
     if len(years) > 1 and years[0]["statements"]["revenue"] > 0:
         span = last["financialYear"] - years[0]["financialYear"]
         growth = (revenue / years[0]["statements"]["revenue"]) ** (1 / span) - 1
@@ -160,18 +171,21 @@ def financial_metrics(company: dict) -> dict[str, Metric]:
     current = s["currentAssets"] / s["currentLiabilities"]
     add("current_ratio", current, f"current ratio {current:.2f}")
     add("quick_ratio", r["liquidityAndCashFlow"]["quickRatio"], f"quick ratio {r['liquidityAndCashFlow']['quickRatio']:.2f}")
+    nwc = r["operationalEfficiency"]["netWorkingCapital"]
+    add("working_capital_to_revenue", nwc / revenue if revenue else None, f"net working capital {rm(nwc)}")
 
     ops = r["operationalEfficiency"]
     add("receivable_days", ops["daysSalesOutstanding"], f"customers pay in {ops['daysSalesOutstanding']:.0f} days")
     dio = ops["daysInventoryOutstanding"]
     add("inventory_days", dio, f"inventory held {dio:.0f} days" if dio is not None else "no inventory")
     add("payable_days", ops["daysPayablesOutstanding"], f"pays suppliers in {ops['daysPayablesOutstanding']:.0f} days")
+    add("asset_turnover", ops["assetTurnoverRatio"], f"asset turnover {ops['assetTurnoverRatio']:.2f}x")
 
     if s["totalEquity"] <= 0:
-        add("liabilities_to_equity", None, "liabilities/equity n/a (negative equity)", rating=1)
+        add("debt_to_equity", None, "debt-to-equity n/a (negative equity)", rating=1)
     else:
-        lev = r["capitalStructure"]["leverageRatio"]
-        add("liabilities_to_equity", lev, f"liabilities/equity {lev:.2f}")
+        de = s["borrowings"] / s["totalEquity"]
+        add("debt_to_equity", de, f"debt-to-equity {de:.2f}")
     if s["borrowings"] == 0:
         add("borrowings_to_ebitda", 0, "no borrowings", rating=10)
     elif ebitda <= 0:

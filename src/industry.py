@@ -25,9 +25,11 @@ METRICS = {
     "revenue": ("revenue", True, lambda y: y["statements"]["revenue"]),
     "ebitda_margin": ("EBITDA margin", True, lambda y: y["ratiosAndMetrics"]["profitability"]["ebitdaMargin"]),
     "net_margin": ("net margin", True, lambda y: y["ratiosAndMetrics"]["profitability"]["netProfitMargin"]),
+    "roe": ("return on equity", True, lambda y: y["statements"]["profitAfterTax"] / y["statements"]["totalEquity"] if y["statements"]["totalEquity"] > 0 else None),
     "ocf_margin": ("operating cash flow margin", True, lambda y: y["ratiosAndMetrics"]["liquidityAndCashFlow"]["operatingCashFlowMargin"]),
     "current_ratio": ("current ratio", True, lambda y: y["statements"]["currentAssets"] / y["statements"]["currentLiabilities"]),
-    "leverage": ("liabilities/equity", False, lambda y: y["ratiosAndMetrics"]["capitalStructure"]["leverageRatio"] if y["statements"]["totalEquity"] > 0 else None),
+    "debt_to_equity": ("debt-to-equity", False, lambda y: y["statements"]["borrowings"] / y["statements"]["totalEquity"] if y["statements"]["totalEquity"] > 0 else None),
+    "asset_turnover": ("asset turnover", True, lambda y: y["ratiosAndMetrics"]["operationalEfficiency"]["assetTurnoverRatio"]),
     "receivable_days": ("days customers take to pay", False, lambda y: y["ratiosAndMetrics"]["operationalEfficiency"]["daysSalesOutstanding"]),
 }
 MIN_PEERS_FOR_LEADER = 3
@@ -65,7 +67,7 @@ class Standing:
 def fmt(key: str, v: float) -> str:
     if key == "revenue":
         return f"RM{v / 1e6:.2f}M"
-    if key.endswith("_margin"):
+    if key.endswith("_margin") or key == "roe":
         return f"{v:.1%}"
     if key == "receivable_days":
         return f"{v:.0f} days"

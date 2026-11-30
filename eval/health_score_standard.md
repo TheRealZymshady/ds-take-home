@@ -54,11 +54,11 @@ The bands *between* those anchor points (e.g. EBITDA margin 10% = 7/10) are my j
 
 | Pillar | Weight | Metrics |
 |---|---|---|
-| Profitability and growth | 15 | EBITDA margin, net margin, yearly revenue growth |
+| Profitability and growth | 15 | EBITDA margin, net margin, return on equity, yearly revenue growth |
 | Cash flow | 15 | Operating cash flow margin, free cash flow margin |
-| Liquidity | 10 | Current ratio, quick ratio |
-| Working capital | 10 | Days customers take to pay, days inventory is held, days it takes to pay suppliers |
-| Debt | 20 | Liabilities/equity, borrowings/EBITDA, interest cover, debt service cover |
+| Liquidity | 10 | Current ratio, quick ratio, net working capital (as a share of revenue) |
+| Working capital and efficiency | 10 | Days customers take to pay, days inventory is held, days it takes to pay suppliers, asset turnover |
+| Debt | 20 | Debt-to-equity (borrowings/equity), borrowings/EBITDA, interest cover, debt service cover |
 | Capital strength | 10 | Change in equity over the years shown, Altman Z″ |
 | Audit and reporting | 10 | Audit opinions |
 | Legal | 5 | Court cases against it |
@@ -75,6 +75,9 @@ being unable to pay its debts. Legal and board are weighted lightly *because* th
 |---|---|---|---|---|---|---|---|---|
 | EBITDA margin | ≥ 20% | ≥ 15% | ≥ 10% | | ≥ 5% | | ≥ 0% | |
 | Net margin | ≥ 10% | ≥ 5% | | ≥ 2% | | ≥ 0% | | ≥ −5% |
+| Return on equity (profit / average equity) | ≥ 15% | ≥ 10% | | ≥ 5% | | ≥ 0% | | ≥ −10% |
+| Net working capital / revenue | ≥ 10% | ≥ 5% | | ≥ 0% | | | ≥ −5% | |
+| Asset turnover (revenue / assets) | ≥ 1.5x | ≥ 1.0x | | ≥ 0.75x | | ≥ 0.5x | | ≥ 0.25x |
 | Revenue growth (per year) | ≥ 15% | ≥ 5% | | ≥ 0% | | ≥ −5% | | ≥ −15% |
 | Operating cash flow margin | ≥ 15% | ≥ 10% | | ≥ 5% | | ≥ 0% | | ≥ −5% |
 | Free cash flow margin | ≥ 5% | | ≥ 0% | | | ≥ −5% | | ≥ −10% |
@@ -92,10 +95,10 @@ being unable to pay its debts. Legal and board are weighted lightly *because* th
 | Days customers take to pay | ≤ 30 | ≤ 45 | ≤ 60 | ≤ 90 | ≤ 120 |
 | Days inventory is held | ≤ 30 | ≤ 60 | ≤ 90 | ≤ 120 | ≤ 180 |
 | Days it takes to pay suppliers | ≤ 30 | ≤ 45 | ≤ 60 | ≤ 90 | ≤ 120 |
-| Liabilities / equity | ≤ 0.5 | ≤ 1.0 | ≤ 1.5 | ≤ 2.0 | ≤ 3.0 |
+| Debt-to-equity (borrowings / equity) | ≤ 0.25 | ≤ 0.5 | ≤ 1.0 | ≤ 1.5 | ≤ 2.5 |
 | Borrowings / EBITDA | ≤ 1x | ≤ 2x | ≤ 3x | ≤ 4x | ≤ 5x |
 
-Special cases: negative equity rates liabilities/equity 1 (the ratio is meaningless). Borrowings with negative
+Special cases: negative equity rates debt-to-equity and return on equity 1 (the ratio is meaningless). Borrowings with negative
 EBITDA rate 1, and no borrowings rate 10.
 
 **Why slow supplier payment scores low:** the team is vetting this company *as a supplier or partner*. A company
@@ -118,7 +121,9 @@ These are part of a full assessment, but they aren't in the data, so they're lis
 being guessed:
 
 - **Strategy:** needs a management interview or business plan.
-- **Logistics and operations:** needs a site visit or reference checks.
+- **Logistics and operations** (on-time delivery, capacity use): needs a site visit or reference checks.
+- **Customers** (lifetime value vs acquisition cost, retention or churn, NPS): needs the company's own customer data.
+- **People** (employee productivity and turnover): needs headcount and HR data.
 - **Inventory carrying cost:** not reported. It's *estimated* for companies holding inventory, at an assumed 25% of
   inventory value a year (the commonly quoted range is 20–30%), and shown for context, not scored. Inventory
   efficiency is scored through days inventory is held.
@@ -139,9 +144,18 @@ being guessed:
 | Risk | Count | Typical reasons |
 |---|---|---|
 | High | 18 | 10 by knockout (winding up, pending petitions, disclaimers, negative equity, no accounts); 8 on score: sustained losses, cash burn, debt cover below 1 |
-| Medium | 16 | Thin margins, debt service cover around 1, slow payment cycles |
-| Low | 16 | Profitable, cash-generative, clean audits, no cases against them |
+| Medium | 13 | Thin margins, debt service cover around 1, slow payment cycles |
+| Low | 19 | Profitable, cash-generative, clean audits, no cases against them |
 
 Two companies show why the knockouts exist: **SYN-000545** (being wound up) and **SYN-001389** (pending winding-up
-petition) both score **73/100 on their numbers alone**, which would be Medium. On their ratios they look healthy.
+petition) score **75/100 and 73/100 on their numbers alone** (Low and Medium). On their ratios they look healthy.
 Only the legal and audit record shows the risk.
+
+## Industry view (alongside the score, not part of it)
+
+Each company is also compared with its own industry in this sample (`src/industry.py`): its rank by score, where it
+beats or trails the industry median (revenue, margins, return on equity, cash flow, liquidity, debt-to-equity, asset
+turnover, payment days), and a business-model profile read from its accounts. The top scorer in an industry of three
+or more is marked **industry leader**, so a smaller company that's the strongest in its field gets credit when the
+team picks a main supplier. It isn't folded into the 100 points, because peer groups here are only 2–7 companies,
+which is too few to set ratings on.
