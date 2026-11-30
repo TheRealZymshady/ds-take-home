@@ -80,7 +80,7 @@ def cached_chat(run: str, item_id: str, provider: str, model: str, messages: lis
     if path.exists():
         saved = json.loads(path.read_text(encoding="utf-8"))
         if saved.get("prompt_hash") == prompt_hash:
-            return saved
+            return {**saved, "cached": True}
 
     started = time.time()
     response = chat(provider, model, messages, **kwargs)

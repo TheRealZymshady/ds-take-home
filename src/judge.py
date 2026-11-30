@@ -68,7 +68,7 @@ def main() -> None:
             print(f"{reg} FAILED: {e}")
             continue
         print(f"{reg} {results[reg].get('verdict')} ({saved['seconds']}s)")
-        if saved["seconds"]:
+        if not saved.get("cached"):
             time.sleep(args.pause)
 
     out = ROOT / "eval" / f"judge_{args.version}.json"

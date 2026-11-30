@@ -123,3 +123,49 @@ def v2(company: dict) -> list[dict]:
 
 
 VERSIONS["v2"] = v2
+
+
+# v3: the risk scorecard (src/score.py) replaces the High/Medium/Low attention level.
+# The model writes the explanation; the scorecard table itself is added by code afterwards (see
+# scorecard_markdown), so the ratings in it can't be misquoted.
+from src.score import scorecard  # noqa: E402
+
+V3_RULES = """
+- The first line must be exactly: **Risk: {risk}. {score}.** followed by one sentence naming the main reasons.
+- If the risk was forced to High by a knockout, say so plainly in that sentence (e.g. "despite strong financials").
+- Don't add a scorecard table; one is attached automatically after your text."""
+
+
+def v3(company: dict) -> list[dict]:
+    facts = company_flags(company)
+    card = scorecard(company, facts)
+    score = f"Score {card.total:.0f}/100" if card.total is not None else "No overall score (not enough data)"
+    system = (
+        V1_SYSTEM.replace("**{Attention} attention.** One sentence giving the main reason.\n\n", "")
+        .replace("- Use the attention level given in the facts. Don't change it.\n", "")
+        + V2_RULES
+        + V3_RULES.replace("{risk}", card.risk).replace("{score}", score)
+    )
+    user = (
+        fact_sheet(company, facts).replace(f"Attention level: {attention_level(facts)}", "Risk scorecard:\n" + card.table())
+        + "\n\nFull record (for details such as directors, shareholders and individual court cases):\n"
+        + json.dumps(company)
+    )
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
+def scorecard_markdown(company: dict) -> str:
+    card = scorecard(company, company_flags(company))
+    rows = ["| Area | Weight | Rating | Based on |", "|---|---|---|---|"]
+    for p in card.pillars:
+        rating = f"{p.rating:.1f}/10" if p.rating is not None else "n/a"
+        basis = "; ".join(f"{m.shown} ({m.rating})" for m in p.metrics if m.rating is not None) or "not in the record"
+        rows.append(f"| {p.name} | {p.weight} | {rating} | {basis} |")
+    total = f"{card.total:.0f}/100" if card.total is not None else "n/a (not enough data)"
+    rows.append(f"| **Total** | 100 | **{total}** | **Risk: {card.risk}** |")
+    notes = [f"_{i[0].upper() + i[1:]}._" for i in card.info]
+    return "\n\n**Scorecard**\n\n" + "\n".join(rows) + "\n\n" + "  \n".join(notes)
+
+
+VERSIONS["v3"] = v3
+POSTPROCESS = {"v3": scorecard_markdown}

@@ -16,7 +16,7 @@ import time
 
 from src.data_checks import load
 from src.llm import ROOT, LLMError, cached_chat
-from src.prompts import VERSIONS
+from src.prompts import POSTPROCESS, VERSIONS
 
 DEFAULT_PROVIDER = "groq"
 DEFAULT_MODEL = "qwen/qwen3.8-27b"
@@ -53,8 +53,10 @@ def main() -> None:
             failed.append(reg)
             continue
         existing[reg] = record["text"].strip()
+        if args.version in POSTPROCESS:  # parts written by code rather than the model (e.g. v3's scorecard table)
+            existing[reg] += POSTPROCESS[args.version](company)
         print(f"[{i}/{len(companies)}] {reg} ok ({record['seconds']}s)")
-        if record["seconds"]:  # only pause after a real call, not a cache hit
+        if not record.get("cached"):  # only pause after a real call
             time.sleep(args.pause)
 
     order = [c["registrationNumber"] for c in load()]

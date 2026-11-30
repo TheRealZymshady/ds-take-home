@@ -23,6 +23,7 @@ from src.data_checks import load
 from src.flags import Facts, company_flags
 from src.llm import ROOT
 from src.prompts import attention_level
+from src.score import scorecard
 
 SUMMARIES = ROOT / "summaries"
 
@@ -142,9 +143,15 @@ def score(version: str, details: bool = False) -> dict:
             if not hit:
                 misses.append(f"{reg} missed [{f.severity}] {f.text}")
 
-        level = re.search(r"\b(High|Medium|Low) attention", summary)
+        # v0-v2 state an attention level; v3 states a risk level from the scorecard. Either must match the code's.
+        if version.startswith("v3"):
+            level = re.search(r"Risk: (High|Medium|Low)", summary)
+            expected = scorecard(company, facts).risk
+        else:
+            level = re.search(r"\b(High|Medium|Low) attention", summary)
+            expected = attention_level(facts)
         totals["attention_present"] += bool(level)
-        totals["attention_correct"] += bool(level and level.group(1) == attention_level(facts))
+        totals["attention_correct"] += bool(level and level.group(1) == expected)
 
         bad = unsupported_numbers(summary, allowed_values(company, facts))
         totals["numbers_unsupported"] += len(bad)

@@ -175,7 +175,7 @@ def company_flags(c: dict) -> Facts:
 
         if last["current_ratio"] is not None and last["current_ratio"] < 1:
             add(Flag("low_liquidity", "high",
-                     f"Current ratio {last['current_ratio']:.2f} in FY{last['year']}: short-term liabilities exceed short-term assets."))  # fmt: skip
+                     f"Current ratio {last['current_ratio']:.3g} in FY{last['year']}: short-term liabilities exceed short-term assets."))  # fmt: skip
 
         dscr = last["debt_service_cover"]
         if dscr is not None and dscr < 1 and last["borrowings"] > 0:
