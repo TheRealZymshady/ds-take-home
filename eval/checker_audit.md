@@ -31,3 +31,16 @@ It confirms that a flag is *mentioned* and that numbers *exist* in the record. I
 *right*. Example from v3, SYN-000545: the note says the company "is currently subject to a winding-up petition", but
 its status is **already "Winding up"**. Every flag is mentioned and every number is real, yet the note understates
 the situation. That's why the evaluation also has a second model reviewing each note, and human spot checks.
+
+## v4
+
+The checker first reported 2 missed flags and 4 numbers not in the record for v4. By hand:
+- "nearly 70% of assets" (69%), "RM473,000", "RM966,000", "RM269,000": all correct, rounded to the thousand. The check
+  now accepts a trailing ",000" as rounding.
+- "Control of the board shifted … with the appointment of Director 1 and Director 2": a correct mention of the
+  control change that the pattern didn't recognise.
+- **Real:** SYN-000545's note leaves out its two earlier winding-up petitions, and, like v3, says it is "facing a
+  winding-up petition" when it is already being wound up.
+
+Across v3 and v4, 10 of the checker's 11 first-pass complaints were checker errors and 1 was real. The bigger problem, the
+wrong status for SYN-000545, wasn't flagged by the checker at all.

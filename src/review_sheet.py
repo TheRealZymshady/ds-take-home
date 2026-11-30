@@ -27,7 +27,7 @@ QUESTIONS = """Answer for each one (short is fine, e.g. `Y / none / Y / 4 / pass
 
 1. **Correct?** Is everything it says supported by the record? (Y, or list what's wrong)
 2. **Missing?** Does it leave out anything the vetting team must know? (none, or what)
-3. **Attention level right?** (Y, or the level you'd give)
+3. **Risk level right?** (Y, or the level you'd give)
 4. **Clarity 1–5:** 5 = you get the point in 10 seconds.
 5. **Verdict:** pass or fail (fail if anything is wrong or something serious is missing)."""
 

@@ -96,7 +96,20 @@ Three layers, because each catches what the others can't.
 
 **1. Automatic checks on all 50 companies** (`src/evaluate.py`, no model involved):
 
-{{EVAL_TABLE}}
+| Version | Critical flags caught | High flags caught | Numbers not in the record | Avg words | Risk level correct |
+|---|---|---|---|---|---|
+| v0 simple prompt | 100% | 63% | 5 | 402 | n/a (none stated) |
+| v1 layout + flags | 100% | 100% | 0 | 143 | 0% (placeholder bug) |
+| v2 fixes | 100% | 100% | 0 | 141 | 100% |
+| v3 plain-English note | 100% | 100% | 2 | 218 | 94%* |
+| v4 + industry view, my rules | 100% | 98% | 1 | 265 | 100% |
+
+\*v3 ran before ROE, debt-to-equity and asset turnover were added to the scorecard, so 3 of its stated risk levels
+no longer match the current scorecard. v4 uses the current one.
+
+The big jump is v0 → v1: giving the model red flags worked out in code took high-flag recall from 63% to 100% and cut
+length by two thirds. v3 and v4 trade some length for readability, and v4's one missed flag (SYN-000545's two earlier
+winding-up petitions) is real.
 
 - *Flags caught*: of the critical and high red flags worked out in code, how many the summary mentions.
 - *Numbers not in the record*: RM amounts, percentages and ratios that don't match any value in the record (rounding

@@ -23,7 +23,10 @@ from src.data_checks import load
 from src.flags import Facts, company_flags
 from src.llm import ROOT
 from src.prompts import attention_level
+from src.industry import industry_standings
 from src.score import scorecard
+
+STANDINGS = industry_standings(load())
 
 SUMMARIES = ROOT / "summaries"
 
@@ -45,7 +48,7 @@ FLAG_PATTERNS = {
     "low_liquidity": [r"current ratio", r"short-term (liabilities|obligations|debts)[^.]{0,20}exceed"],
     "debt_service": [r"debt service", r"cover[^.]{0,20}debt (payments|obligations|repayments|service)", r"debt (payments|obligations|repayments)[^.]{0,30}(not|isn't|cannot|can't|unable)"],
     "cash_runway": [r"\d+ months", r"runway", r"burn"],
-    "control_change": [r"(appoint\w*|joined)[^.]{0,80}(20\d\d|board|last year|recent)", r"new (director|shareholder|owner|majority)", r"(change|shift)[^.]{0,30}(control|ownership|board)", r"ownership change"],
+    "control_change": [r"(appoint\w*|joined)[^.]{0,80}(20\d\d|board|last year|recent)", r"new (director|shareholder|owner|majority)", r"(change|shift)[^.]{0,30}(control|ownership|board)", r"ownership change", r"control[^.]{0,30}(shift|change)"],
 }
 SEVERITIES_SCORED = ("critical", "high")
 
@@ -81,8 +84,12 @@ def allowed_values(company: dict, facts: Facts) -> list[float]:
     walk(company)
     for y in facts.figures:
         walk({k: v for k, v in y.items() if k not in ("year", "year_end", "audit")})
-    for f in facts.flags:  # numbers worked out in flags.py (runway months, revenue change %, ...)
-        for m in NUMBER.finditer(f.text):
+    # Figures worked out in code and given to the model: red flags, the scorecard, the industry comparison.
+    computed = [f.text for f in facts.flags] + [scorecard(company, facts).table()]
+    if STANDINGS is not None:
+        computed.append(STANDINGS[company["registrationNumber"]].text())
+    for text in computed:
+        for m in NUMBER.finditer(text):
             values.append(to_value(m)[0])
     # ratios as percentages, e.g. grossProfitMargin 0.3007 -> 30.07%
     values += [v * 100 for v in values if -10 < v < 10]
@@ -97,6 +104,8 @@ def to_value(m: re.Match) -> tuple[float, float]:
     scale = {"m": 1e6, "million": 1e6, "mil": 1e6, "k": 1e3, "bil": 1e9, "billion": 1e9}.get((m.group("unit") or "").lower(), 1)
     value = float(raw) * scale
     tolerance = 0.5 * 10**-decimals * scale
+    if decimals == 0 and scale == 1 and raw.endswith("000"):  # "RM473,000" is rounded to the thousand
+        tolerance = 500
     return value, max(tolerance, 1e-9)
 
 
@@ -146,7 +155,7 @@ def score(version: str, details: bool = False) -> dict:
                 misses.append(f"{reg} missed [{f.severity}] {f.text}")
 
         # v0-v2 state an attention level; v3 states a risk level from the scorecard. Either must match the code's.
-        if version.startswith("v3"):
+        if version[:2] in ("v3", "v4"):
             level = re.search(r"Risk: (High|Medium|Low)", summary)
             expected = scorecard(company, facts).risk
         else:
