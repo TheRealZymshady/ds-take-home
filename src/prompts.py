@@ -100,3 +100,26 @@ def v1(company: dict) -> list[dict]:
 
 
 VERSIONS = {"v0": v0, "v1": v1}
+
+
+# v2: fixes from reading the v1 trial output.
+# - v1 printed "{High} attention." literally, so the level is now written into the prompt itself
+# - severity tags like "[critical]" leaked into the bullets
+# - "Gaps: None" was written even when the accounts were 15 months old
+# - it called liquidity "tight" with a current ratio of 1.20, i.e. a judgment the numbers didn't support
+V2_RULES = """
+- Don't copy the [critical]/[high]/[watch] tags into the summary. Order the bullets by seriousness instead.
+- The Gaps line must always say how old the latest accounts are, plus anything missing.
+- Only describe liquidity or debt as weak if a red flag says so. Otherwise give the figure without a judgment."""
+
+
+def v2(company: dict) -> list[dict]:
+    facts = company_flags(company)
+    level = attention_level(facts)
+    system = V1_SYSTEM.replace("**{Attention} attention.**", f"**{level} attention.**") + V2_RULES
+    messages = v1(company)
+    messages[0] = {"role": "system", "content": system}
+    return messages
+
+
+VERSIONS["v2"] = v2
