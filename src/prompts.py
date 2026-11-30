@@ -125,27 +125,64 @@ def v2(company: dict) -> list[dict]:
 VERSIONS["v2"] = v2
 
 
-# v3: the risk scorecard (src/score.py) replaces the High/Medium/Low attention level.
+# v3: the risk scorecard (src/score.py) replaces the High/Medium/Low attention level, and the note is written
+# the way an analyst would brief a colleague (plain words, ratios explained) instead of a form to fill in.
 # The model writes the explanation; the scorecard table itself is added by code afterwards (see
 # scorecard_markdown), so the ratings in it can't be misquoted.
 from src.score import scorecard  # noqa: E402
 
-V3_RULES = """
-- The first line must be exactly: **Risk: {risk}. {score}.** followed by one sentence naming the main reasons.
-- If the risk was forced to High by a knockout, say so plainly in that sentence (e.g. "despite strong financials").
-- Don't add a scorecard table; one is attached automatically after your text."""
+V3_SYSTEM = """You're an experienced credit analyst briefing a colleague on a Malaysian company they might take on \
+as a supplier or project partner. Your colleague is busy and isn't an accountant. Write the note they read before \
+opening the full record.
+
+Use this layout, in Markdown:
+
+**Risk: {risk} · {score}**
+
+A short opening paragraph (2-3 sentences): what the company does and where, then your overall read and the main \
+reason for it. Say it the way you'd say it out loud, e.g. "On paper it's growing fast and making money, but a \
+creditor has been trying to have it wound up since February 2024."
+
+**What to look at**
+- one bullet per red flag in the facts, most serious first; say what it means in everyday words, then the number
+  (e.g. "It owes more in the next 12 months than it can readily turn into cash (current ratio 0.81).")
+(if there are none: "- Nothing in the record stands out.")
+
+**The numbers:** two or three sentences on revenue, profit and cash over the years shown, and how stretched it is on debt.
+
+**People and court cases:** one or two sentences: who owns and runs it, any recent changes, and whether court cases \
+are against it or brought by it.
+
+**What we don't know:** one sentence: how old the latest accounts are, anything missing, and that strategy and \
+logistics aren't covered by the record.
+
+Rules:
+- Use the risk level and score given in the facts exactly. If a knockout forced High risk, say so plainly in the
+  opening paragraph, e.g. "its numbers alone would put it at Medium".
+- Mention every knockout and every critical or high red flag.
+- Only use numbers from the facts or the record; don't work out new ones. Money in RM.
+- Explain any ratio in plain words the first time it appears, using these meanings (don't invent others):
+  current ratio = whether it can cover the next 12 months' bills from assets it can turn into cash within a year;
+  liabilities/equity = how much of the business creditors fund compared with the owners (2.5 means creditors put in
+  RM2.50 for every RM1 from the owners; it does NOT mean it owes more than it owns);
+  debt service cover = how many times its operating cash covers the debt payments due (below 1 means it can't);
+  interest cover = how many times operating profit covers interest; Altman Z'' = a published insolvency-risk score.
+- Your judgment words must match the scorecard rating of the metric: 8-10 is strong/comfortable, 5-7 is moderate,
+  1-4 is weak/stretched. Don't call something stretched if it's rated 8.
+- If equity is negative, say it owes more than it owns ("negative equity"); never quote a leverage ratio for it.
+- A null ratio means it couldn't be calculated, not zero; leave it out.
+- Describe where it operates from the business description; the registered state can differ.
+- Translate Malay business descriptions into English. Refer to people by their placeholder names ("Director 1").
+- Don't recommend signing or rejecting. No filler ("it is important to note", "overall"), no exclamation marks.
+- Don't add a scorecard table; one is attached automatically after your text.
+- 150 to 230 words before the table."""
 
 
 def v3(company: dict) -> list[dict]:
     facts = company_flags(company)
     card = scorecard(company, facts)
-    score = f"Score {card.total:.0f}/100" if card.total is not None else "No overall score (not enough data)"
-    system = (
-        V1_SYSTEM.replace("**{Attention} attention.** One sentence giving the main reason.\n\n", "")
-        .replace("- Use the attention level given in the facts. Don't change it.\n", "")
-        + V2_RULES
-        + V3_RULES.replace("{risk}", card.risk).replace("{score}", score)
-    )
+    score = f"{card.total:.0f}/100" if card.total is not None else "no overall score (not enough data)"
+    system = V3_SYSTEM.replace("{risk}", card.risk).replace("{score}", score)
     user = (
         fact_sheet(company, facts).replace(f"Attention level: {attention_level(facts)}", "Risk scorecard:\n" + card.table())
         + "\n\nFull record (for details such as directors, shareholders and individual court cases):\n"
