@@ -1,0 +1,150 @@
+# Case study: company summaries for supplier vetting
+
+> **Draft. Edit before submitting.** Lines marked ✏️ need your own words or a check by you.
+
+All 50 companies were used. A pass over all of them fits comfortably in a free tier, and with 50 the red flags are
+varied enough to test against (2 companies being wound up, 2 with pending winding-up petitions, 2 audit disclaimers,
+3 with no accounts at all).
+
+**Models:** summaries are written by **Gemini 3.1 Flash-Lite** (Google AI Studio, free tier). A second model,
+**GPT-OSS-120B on Groq** (free tier), reviews them. Rules and scores are plain Python with no model.
+
+---
+
+## 1. What a good summary is for this team, and why
+
+The team vets companies before taking them on as suppliers or partners. They read the summary first to decide
+**"is this worth a closer look?"** That makes it a triage tool, and it sets what "good" means:
+
+1. **Lead with the risk and the reason.** The page header already shows the name and industry, so the first line
+   should be the verdict ("High risk") and why ("a creditor has been trying to wind it up since Feb 2024").
+2. **Never miss a serious warning sign.** For this reader, missing a pending winding-up petition is far worse than an
+   awkward sentence, so *recall of red flags* matters more than style.
+3. **Be faithful.** Every number must be in the record. No arithmetic invented by the model.
+4. **Judge against the right yardstick.** Fixed thresholds (e.g. a current ratio below 1) catch distress, but a
+   hotel and a consultancy have different "normal" margins and assets. So each company is also compared with its own
+   industry: a smaller company can be the strongest in its field, and the team should know that when picking a main
+   supplier.
+5. **Say what's missing.** No accounts, a skipped year, figures 12–21 months old, and the things the record can't
+   show (customers, churn, NPS, staff turnover, on-time delivery) are stated, not hidden. Silence would read as "fine".
+6. **Plain words, same shape every time.** Readers aren't all accountants. Ratios are explained in everyday words,
+   and the layout never changes, so people learn where to look.
+
+Three decisions behind this, and why:
+
+- **Knockouts override the numbers.** Being wound up, a pending winding-up petition, an audit disclaimer, a
+  going-concern warning, negative equity, or no accounts at all force High risk. The data shows why: **6 of the 7
+  knockout companies that can be scored would *not* be High risk on their numbers alone**. SYN-001389 scores 75/100
+  (Low) and has a winding-up petition pending; SYN-000545 scores 73 and is already being wound up. Ratios alone would
+  wave them through. These events come from ISA 570 (going concern), ISA 705 (audit opinions) and the Companies Act 2016.
+- **No accounts means not eligible.** A company with no financial statements can't be evaluated for strengths or
+  weaknesses, and with nothing audited its audit score is 1/10. So it doesn't meet the minimum requirement to be
+  taken on as a client until it provides audited accounts. Three companies (SYN-000302, -000333, -001203) are 11–28
+  years old with nothing on file.
+- **Being sued counts; suing doesn't.** Cases *against* the company (someone says it didn't pay or deliver) count
+  against it. Cases it *brings* are mostly it chasing its own customers, so they're context, not a red flag.
+
+✏️ *Add your own view on questions 1, 2, 4, 5 and 6 in `eval/decisions_draft.md` here, or delete the drafts you don't agree with.*
+
+## 2. What you built
+
+```
+data → checks → red flags → risk scorecard + industry view → prompt → Gemini → summary (+ scorecard table) → evaluation
+```
+
+The main design choice: **code works out the facts, and the model only writes.** The model never calculates a ratio,
+picks a risk level or hunts for the one bad field in 2,000 tokens. Python does that, consistently and checkably, and
+the model turns it into a note a busy person can read.
+
+| Step | File | What it does |
+|---|---|---|
+| Data checks | `src/data_checks.py` | Every set of accounts adds up, every ratio recomputes, no duplicates: **0 problems**. 27 quirks to handle (12 Malay descriptions, 4 missing years, registered state ≠ where it operates). `leverageRatio` turned out to be liabilities ÷ equity. |
+| Red flags | `src/flags.py` | Warning signs with their numbers, by severity (critical / high / watch). |
+| Risk scorecard | `src/score.py` | 22 metrics rated 1–10 against written thresholds, in 9 weighted areas, totalled out of 100: **75+ Low, 55–74 Medium, below 55 High**, with knockouts. The full standard and the source of every threshold is in `eval/health_score_standard.md`. |
+| Industry view | `src/industry.py` | Rank among industry peers, metrics vs the industry median, "industry leader" for the top scorer, and a business-model profile from the accounts. |
+| Prompts | `src/prompts.py` | v0 → v4 (below). |
+| Runner | `src/llm.py`, `src/summarise.py` | Calls the model, retries when it's busy, and saves every raw response in `runs/` so scores can be recomputed without calling it again. Writes `summaries/<version>.jsonl` for the viewer. |
+| Evaluation | `src/evaluate.py`, `src/judge.py` | See section 3. |
+
+**Scorecard areas (weight):** profitability and growth incl. ROE (15), cash flow (15), liquidity incl. net working
+capital (10), working capital and efficiency incl. asset turnover (10), debt incl. debt-to-equity and debt service
+cover (20), capital strength incl. Altman Z″ (10), audit (10), legal (5), board and ownership (5).
+**Result:** 19 Low, 13 Medium, 18 High (10 of them by knockout).
+
+**The prompt versions**, each fixing what reading the last one showed:
+
+| Version | What changed | Why |
+|---|---|---|
+| v0 | "Summarise this company for a vetting team" + the raw record | Baseline |
+| v1 | Fixed layout; red flags worked out in code and given to the model | v0 was long, buried the petition, and used "$" |
+| v2 | Fixes from reading v1 | v1 printed a template placeholder, leaked severity tags, said "no gaps" for 15-month-old accounts |
+| v3 | Plain-English analyst note; risk score up front; ratios explained in fixed everyday meanings; code adds the scorecard table | v1/v2 read like a form. The first v3 draft misread "liabilities 2.5× equity" as "owes more than it owns", so meanings are now given, not left to the model |
+| v4 | Industry view, the no-accounts rule, ROE / debt-to-equity / asset turnover, and naming the KPIs the record can't give | My own decisions on top of v3 |
+
+**Run it:** `uv sync`, set `GEMINI_API_KEY` (and `GROQ_API_KEY` for the reviewer), then
+`uv run python -m src.summarise v4`, `uv run python -m src.evaluate`, `uv run python -m src.judge v4`.
+`just up` opens the viewer, where any two versions can be compared side by side.
+
+**Two detours, kept honest.** Gemini was overloaded on the first attempt (most calls returned 503), so the runs moved
+to Qwen 3.8 27B on Groq. Then Qwen's free tier turned out to allow 200k tokens a day, which v0 alone used up, so
+every version was rerun on Gemini once it recovered. Mixing models within one comparison would have made it unfair.
+Both trial runs are kept in `runs/gemini_trial/` and `runs/qwen_trial/`.
+
+## 3. How you know whether it's good
+
+Three layers, because each catches what the others can't.
+
+**1. Automatic checks on all 50 companies** (`src/evaluate.py`, no model involved):
+
+{{EVAL_TABLE}}
+
+- *Flags caught*: of the critical and high red flags worked out in code, how many the summary mentions.
+- *Numbers not in the record*: RM amounts, percentages and ratios that don't match any value in the record (rounding
+  and truncation allowed). A likely hallucination or invented arithmetic.
+- *Risk level correct*: the stated level matches the one code worked out. (v0 has none by design; v1's is 0% because
+  of the placeholder bug, which is exactly how it was found.)
+
+**2. Checking the checker** (`eval/checker_audit.md`). The keyword checker first reported 5 misses for v3. Read by
+hand, all 5 were the checker's fault: the plain-English prompt makes the model paraphrase ("equity halved", "four
+active lawsuits"), and the patterns were written for v1's literal wording. Likewise, the first "unsupported numbers"
+in v0 were honest truncations (1.0853 → 1.08). So recall from the checker is a floor, not the truth.
+
+**3. A second model as reviewer** (`src/judge.py`): GPT-OSS-120B, a different model family from the writer, reads
+each summary against the record and lists factual errors and omissions. It ran on the same 10 companies for v0 and v4
+(chosen to cover every kind of red flag, plus clean companies as a control):
+
+{{JUDGE_TABLE}}
+
+**What the checks can't see.** They confirm a flag is *mentioned* and a number *exists*, not that the sentence is
+*right*. Example: v3's note for SYN-000545 says it "is currently subject to a winding-up petition", when it is already
+being wound up. Every flag is present and every number real, yet it understates the situation. The reviewer is there
+for this, but it was lenient in testing: it passed a v0 note that buried a pending petition halfway down.
+
+✏️ *Before submitting, read 5 of the v4 summaries next to their records (`eval/human_review.md`) and add a line here
+on what you found. A human check is the strongest evidence, and you'll be asked about it.*
+
+## 4. What you'd do next, and how you'd keep improving it
+
+- **Calibrate the scorecard on outcomes.** The weights and bands are reasoned from audit standards and lending
+  practice, not fitted, because there's no outcome data. With a history of which companies later defaulted or were
+  wound up, I'd fit them (e.g. logistic regression on the same metrics) and report how well the score separates them.
+- **Industry benchmarks from a bigger sample.** Peer groups here are 2–7 companies. With a few hundred per industry,
+  the thresholds could be set per industry instead of one scale for all.
+- **A real human evaluation set.** Have two people from the vetting team rate 30 summaries, measure how much they
+  agree with each other, and use that as the bar for the AI reviewer. Track it over time, not once.
+- **Better faithfulness checking.** Move from keyword patterns to checking each sentence against the facts it cites,
+  so errors like "facing a petition" vs "being wound up" get caught.
+- **Fill the gaps the record can't.** Customer KPIs (lifetime value vs acquisition cost, churn, NPS), on-time
+  delivery and staff turnover need data from the company itself. The summary already names them; the next step is a
+  questionnaire the team sends before a closer look.
+- **Keep it honest in production.** Re-run the evaluation on every prompt or model change before release, save every
+  response, and re-check a sample each month, since free-tier models change without notice (as Gemini's availability
+  did during this project).
+
+## Tools used
+
+- **Claude Code (Anthropic):** helped write and debug the Python, run the evaluations, and draft this document and the
+  scorecard standard. ✏️ *The design decisions (what counts as a red flag, the scorecard, knockouts, the
+  no-accounts rule, the industry view) are mine; edit this line so it's true for you.*
+- **Gemini 3.1 Flash-Lite** (Google AI Studio, free): writes the summaries.
+- **GPT-OSS-120B on Groq** (free): reviews them. **Qwen 3.8 27B on Groq** was used for a trial run.

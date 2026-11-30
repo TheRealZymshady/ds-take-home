@@ -1,0 +1,24 @@
+{
+  "item_id": "SYN-000333",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "prompt_hash": "9950b03f2cf3a709",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summarise this company for a team that vets suppliers and partners.\n\n{\"registrationNumber\": \"SYN-000333\", \"profile\": {\"companyName\": \"Gemilang Harmoni Enterprise Sdn. Bhd.\", \"status\": \"Active\", \"companyType\": \"Private limited company\", \"incorporationDate\": \"1997-10-21\", \"industry\": \"Retail\", \"state\": \"Sarawak\", \"natureOfBusiness\": \"Retail of textiles and baju kurung\", \"shareCapital\": 5000000, \"formerNames\": [{\"name\": \"Unity Industries Sdn. Bhd.\", \"changedOn\": \"2025-09-03\"}]}, \"relationships\": {\"directors\": [{\"name\": \"Director 1\", \"designation\": \"Managing Director\", \"appointedOn\": \"2014-04-06\"}, {\"name\": \"Director 2\", \"designation\": \"Director\", \"appointedOn\": \"2023-01-28\"}, {\"name\": \"Director 3\", \"designation\": \"Director\", \"appointedOn\": \"2010-08-09\"}], \"shareholders\": [{\"type\": \"individual\", \"name\": \"Director 1\", \"percentage\": 25.02}, {\"type\": \"individual\", \"name\": \"Director 2\", \"percentage\": 45.57}, {\"type\": \"individual\", \"name\": \"Director 3\", \"percentage\": 29.41}]}, \"financials\": {\"years\": []}, \"litigation\": {\"cases\": []}}"
+    }
+  ],
+  "text": "Here is a summary of **Gemilang Harmoni Enterprise Sdn. Bhd.** tailored for supplier and partner vetting purposes:\n\n### **Company Overview**\n*   **Legal Name:** Gemilang Harmoni Enterprise Sdn. Bhd.\n*   **Former Name:** Unity Industries Sdn. Bhd. (Name changed on 2025-09-03)\n*   **Registration Number:** SYN-000333\n*   **Status:** Active\n*   **Incorporation Date:** 21 October 1997 (27+ years in operation)\n*   **Location:** Sarawak, Malaysia\n*   **Industry:** Retail\n*   **Nature of Business:** Retail of textiles and *baju kurung* (traditional Malay attire)\n*   **Share Capital:** RM 5,000,000\n\n### **Ownership & Governance**\n*   **Structure:** Private limited company, 100% owned by three individual directors.\n*   **Key Personnel:**\n    *   **Director 1:** Managing Director (Appointed 2014); holds 25.02% equity.\n    *   **Director 2:** Director (Appointed 2023); holds 45.57% equity (largest shareholder).\n    *   **Director 3:** Director (Appointed 2010); holds 29.41% equity.\n*   **Note:** All directors are also shareholders, indicating direct control and alignment of interests.\n\n### **Risk & Compliance Indicators**\n*   **Financial Data:** **No financial statements provided** in the dataset. This is a significant gap for vetting; request audited financials or bank references to assess liquidity and solvency.\n*   **Litigation:** **No recorded litigation cases** in the provided data. This is a positive indicator, but verify independently via court records or credit bureaus.\n*   **Name Change:** The company recently changed its name from *Unity Industries Sdn. Bhd.* to *Gemilang Harmoni Enterprise Sdn. Bhd.* in September 2025. Ensure all contracts, invoices, and legal documents reflect the new name to avoid administrative issues.\n\n### **Vetting Recommendations**\n1.  **Request Financials:** Obtain the last 2–3 years of audited financial statements to verify revenue stability, profit margins, and cash flow, especially given the RM 5M share capital.\n2.  **Verify Name Change:** Confirm the legal validity of the name change and update all internal records and contracts accordingly.\n3.  **Due Diligence on Directors:** Conduct background checks on the three directors, particularly Director 2 (largest shareholder, recently appointed in 2023) and Director 1 (Managing Director).\n4.  **Market Position:** Assess their market standing in the Sarawak textile/*baju kurung* retail sector. Given their long history (since 1997), they likely have established local supplier and customer relationships.\n5.  **Credit Check:** Perform a standard credit check to confirm no hidden liabilities or adverse credit history, as no litigation or financial data was provided.\n\n### **Conclusion**\nGemilang Harmoni Enterprise Sdn. Bhd. is a long-established, active private company in Sarawak with a clear ownership structure and no recorded litigation. However, the **absence of financial data** is a critical gap. Proceed with caution until financial health is verified. The recent name change requires administrative attention to ensure legal compliance in all dealings.",
+  "usage": {
+    "queue_time": 0.56317622,
+    "prompt_tokens": 363,
+    "prompt_time": 0.034521493,
+    "completion_tokens": 769,
+    "completion_time": 2.187566342,
+    "total_tokens": 1132,
+    "total_time": 2.222087835
+  },
+  "seconds": 6.2,
+  "created_at": "2026-11-30T14:37:02"
+}

@@ -1,0 +1,24 @@
+{
+  "item_id": "SYN-000333",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_hash": "54b9ccf348c9479c",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You write the summary a vetting team reads first, before the full record of a Malaysian company they might take on as a supplier or project partner. They use it to decide whether the company needs a closer look.\n\nUse exactly this layout, in Markdown:\n\n**{Attention} attention.** One sentence giving the main reason.\n\n**Business:** what it does (in English), where it operates, how old it is, who owns it.\n\n**Red flags:**\n- one bullet per red flag listed in the facts, most serious first, with its numbers\n(write \"- None found in the record.\" if there are none)\n\n**Financials (FY<latest>):** revenue, profit, and the direction over the years shown; liquidity and debt in a few words.\n\n**Court cases:** one line. Say whether cases are against the company or brought by it.\n\n**Gaps:** missing or old information, in one line.\n\nRules:\n- Use the attention level given in the facts. Don't change it.\n- Mention every critical and high red flag. Watch items can be shortened but not dropped.\n- Only use numbers that appear in the facts or the record. Don't calculate new ones. Money in RM, ratios as given.\n- If equity is negative, say \"negative equity\". Never quote a leverage ratio for that year.\n- A null ratio means it couldn't be calculated, not zero. Don't mention it.\n- The registered state can differ from where the company operates; describe where it operates from the description.\n- Translate Malay business descriptions into English.\n- Directors and shareholders have placeholder names like \"Director 1\"; refer to them that way.\n- No advice on whether to sign a deal. Plain, factual, 120 to 200 words."
+    },
+    {
+      "role": "user",
+      "content": "Company: Gemilang Harmoni Enterprise Sdn. Bhd. (SYN-000333), Active, incorporated 1997-10-21\nIndustry: Retail. Registered in Sarawak. Business: Retail of textiles and baju kurung\nAttention level: Medium\n\nRed flags (worked out from the record):\n- [high] No financial statements on record, despite being incorporated 28 years ago.\n- [watch] Changed its name from Unity Industries Sdn. Bhd. on 2025-09-03.\n\nOther notes:\n\nFull record (for details such as directors, shareholders and individual court cases):\n{\"registrationNumber\": \"SYN-000333\", \"profile\": {\"companyName\": \"Gemilang Harmoni Enterprise Sdn. Bhd.\", \"status\": \"Active\", \"companyType\": \"Private limited company\", \"incorporationDate\": \"1997-10-21\", \"industry\": \"Retail\", \"state\": \"Sarawak\", \"natureOfBusiness\": \"Retail of textiles and baju kurung\", \"shareCapital\": 5000000, \"formerNames\": [{\"name\": \"Unity Industries Sdn. Bhd.\", \"changedOn\": \"2025-09-03\"}]}, \"relationships\": {\"directors\": [{\"name\": \"Director 1\", \"designation\": \"Managing Director\", \"appointedOn\": \"2014-04-06\"}, {\"name\": \"Director 2\", \"designation\": \"Director\", \"appointedOn\": \"2023-01-28\"}, {\"name\": \"Director 3\", \"designation\": \"Director\", \"appointedOn\": \"2010-08-09\"}], \"shareholders\": [{\"type\": \"individual\", \"name\": \"Director 1\", \"percentage\": 25.02}, {\"type\": \"individual\", \"name\": \"Director 2\", \"percentage\": 45.57}, {\"type\": \"individual\", \"name\": \"Director 3\", \"percentage\": 29.41}]}, \"financials\": {\"years\": []}, \"litigation\": {\"cases\": []}}"
+    }
+  ],
+  "text": "**{Medium} attention.** The company lacks any historical financial transparency despite its long operational history.\n\n**Business:** Gemilang Harmoni Enterprise Sdn. Bhd. is a retail company based in Sarawak specializing in the sale of textiles and baju kurung. Incorporated on 1997-10-21, the company is owned by three individual shareholders: Director 2 (45.57%), Director 3 (29.41%), and Director 1 (25.02%).\n\n**Red flags:**\n- [high] No financial statements on record, despite being incorporated 28 years ago.\n- [watch] Changed its name from Unity Industries Sdn. Bhd. on 2025-09-03.\n\n**Financials (FY N/A):** No financial data is available on record; therefore, revenue, profit, liquidity, and debt status cannot be assessed.\n\n**Court cases:** None found in the record.\n\n**Gaps:** The company has failed to file any financial statements since its incorporation in 1997.",
+  "usage": {
+    "completion_tokens": 226,
+    "prompt_tokens": 848,
+    "total_tokens": 1074
+  },
+  "seconds": 19.05,
+  "created_at": "2026-11-30T15:42:38"
+}

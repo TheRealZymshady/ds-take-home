@@ -1,0 +1,20 @@
+{
+  "item_id": "SYN-000333",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_hash": "3be283d0c51c9eb0",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summarise this company for a team that vets suppliers and partners.\n\n{\"registrationNumber\": \"SYN-000333\", \"profile\": {\"companyName\": \"Gemilang Harmoni Enterprise Sdn. Bhd.\", \"status\": \"Active\", \"companyType\": \"Private limited company\", \"incorporationDate\": \"1997-10-21\", \"industry\": \"Retail\", \"state\": \"Sarawak\", \"natureOfBusiness\": \"Retail of textiles and baju kurung\", \"shareCapital\": 5000000, \"formerNames\": [{\"name\": \"Unity Industries Sdn. Bhd.\", \"changedOn\": \"2025-09-03\"}]}, \"relationships\": {\"directors\": [{\"name\": \"Director 1\", \"designation\": \"Managing Director\", \"appointedOn\": \"2014-04-06\"}, {\"name\": \"Director 2\", \"designation\": \"Director\", \"appointedOn\": \"2023-01-28\"}, {\"name\": \"Director 3\", \"designation\": \"Director\", \"appointedOn\": \"2010-08-09\"}], \"shareholders\": [{\"type\": \"individual\", \"name\": \"Director 1\", \"percentage\": 25.02}, {\"type\": \"individual\", \"name\": \"Director 2\", \"percentage\": 45.57}, {\"type\": \"individual\", \"name\": \"Director 3\", \"percentage\": 29.41}]}, \"financials\": {\"years\": []}, \"litigation\": {\"cases\": []}}"
+    }
+  ],
+  "text": "### **Supplier/Partner Vetting Summary: Gemilang Harmoni Enterprise Sdn. Bhd.**\n\n**Overview**\n*   **Company Name:** Gemilang Harmoni Enterprise Sdn. Bhd. (formerly *Unity Industries Sdn. Bhd.*)\n*   **Registration Number:** SYN-000333\n*   **Status:** Active (Private Limited Company)\n*   **Incorporation Date:** October 21, 1997\n*   **Location:** Sarawak, Malaysia\n*   **Industry:** Retail (Textiles and *Baju Kurung*)\n*   **Share Capital:** RM 5,000,000\n\n**Key Observations for Vetting**\n\n1.  **Operational Longevity:** The company has been established for over 27 years, indicating a stable history in the retail sector.\n2.  **Recent Rebranding:** The company underwent a name change from \"Unity Industries Sdn. Bhd.\" to its current name on September 3, 2025. *Note: Due diligence should confirm the reason for this recent name change.*\n3.  **Ownership Structure:** The company is closely held by three individual shareholders who also serve as the Board of Directors:\n    *   **Director 2 (45.57%):** Majority shareholder.\n    *   **Director 3 (29.41%):** Longest-tenured director (appointed 2010).\n    *   **Director 1 (25.02%):** Managing Director (appointed 2014).\n4.  **Risk Indicators:**\n    *   **Financials:** No financial data is currently available in the provided profile. Requesting audited financial statements for the last 2–3 years is recommended.\n    *   **Litigation:** No active or historical litigation cases were reported in the provided data.\n    *   **Transparency:** The company appears to be a private, owner-managed entity with no external institutional shareholders.\n\n**Recommendation**\nThe company presents as a long-standing, stable retail entity. However, given the recent name change and lack of accessible financial records, the vetting team should:\n*   Verify the reason for the September 2025 name change.\n*   Request recent audited financial statements to assess liquidity and solvency.\n*   Conduct a standard credit check to confirm the absence of hidden liabilities or legal disputes.",
+  "usage": {
+    "completion_tokens": 508,
+    "prompt_tokens": 345,
+    "total_tokens": 853
+  },
+  "seconds": 1.62,
+  "created_at": "2026-11-30T15:41:05"
+}

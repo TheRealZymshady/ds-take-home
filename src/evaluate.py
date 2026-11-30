@@ -32,7 +32,7 @@ FLAG_PATTERNS = {
     "status": [rf"(status|currently|is|now)\W+(is\W+)?(in\W+)?['\"]?{WU}", r"being wound up", rf"(in|under)\s+(the\s+process\s+of\s+)?{WU}", r"liquidation"],
     "winding_up_pending": [rf"{WU} petition[^.]*pending", rf"pending[^.]*{WU} petition"],
     "winding_up_history": [rf"(earlier|previous|past|historical|prior|history|two|three|2|3|multiple|other)[^.]{{0,60}}{WU} petition", rf"{WU} petitions?[^.]{{0,80}}(withdrawn|settled|judgment)"],
-    "pending_suits": [r"pending[^.]{0,80}(tenancy|contract|debt|employment|construction|case|claim|suit|lawsuit)", r"(cases?|claims?|suits?)[^.]{0,40}pending"],
+    "pending_suits": [r"(pending|active|open|ongoing)[^.]{0,80}(tenancy|contract|debt|employment|construction|case|claim|suit|lawsuit)", r"(cases?|claims?|suits?)[^.]{0,40}pending"],
     "judgments_against": [r"judgments?"],
     "claim_exceeds_revenue": [],  # checked by amount below
     "audit_disclaimer": [r"disclaimer"],
@@ -40,12 +40,12 @@ FLAG_PATTERNS = {
     "audit_other": [r"audit"],
     "no_financials": [r"no financial (statements|accounts|records|data|information)", r"no accounts", r"financial (statements|accounts|data) (are |were )?(not available|unavailable|missing|absent)"],
     "negative_equity": [r"negative equity", r"liabilities exceed (its |total )?assets", r"insolven"],
-    "equity_erosion": [r"equity[^.]{0,30}(fell|declin|dropp|decreas|erod|shr[au]nk|fallen|collapsed)", r"(erosion|decline|drop|fall) (of|in) equity", r"equity[^.]{0,30}from RM[^.]{0,30}to RM"],
+    "equity_erosion": [r"equity[^.]{0,40}(fell|fall|declin|dropp|decreas|erod|shr[au]nk|fallen|collapsed|down|halv|plummet|plung|wiped)", r"(erosion|decline|drop|fall) (of|in) equity", r"equity[^.]{0,30}from RM[^.]{0,30}to RM"],
     "repeated_losses": [r"loss(es)?[^.]{0,50}(consecutive|running|three|two|\d years|each year|every year|all years)", r"(consecutive|running|persistent|successive|continued|continuing|widening|ongoing|recurring)[^.]{0,20}loss"],
     "low_liquidity": [r"current ratio", r"short-term (liabilities|obligations|debts)[^.]{0,20}exceed"],
     "debt_service": [r"debt service", r"cover[^.]{0,20}debt (payments|obligations|repayments|service)", r"debt (payments|obligations|repayments)[^.]{0,30}(not|isn't|cannot|can't|unable)"],
     "cash_runway": [r"\d+ months", r"runway", r"burn"],
-    "control_change": [r"(appointed|joined)[^.]{0,80}(20\d\d|board|last year|recent)", r"new (director|shareholder|owner|majority)", r"(change|shift)[^.]{0,20}(control|ownership)"],
+    "control_change": [r"(appoint\w*|joined)[^.]{0,80}(20\d\d|board|last year|recent)", r"new (director|shareholder|owner|majority)", r"(change|shift)[^.]{0,30}(control|ownership|board)", r"ownership change"],
 }
 SEVERITIES_SCORED = ("critical", "high")
 
@@ -86,6 +86,7 @@ def allowed_values(company: dict, facts: Facts) -> list[float]:
             values.append(to_value(m)[0])
     # ratios as percentages, e.g. grossProfitMargin 0.3007 -> 30.07%
     values += [v * 100 for v in values if -10 < v < 10]
+    values.append(1.0)  # "RM2.50 for every RM1": the unit the plain-English explanations compare against
     return [abs(v) for v in values]
 
 

@@ -1,0 +1,24 @@
+{
+  "item_id": "SYN-001203",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "prompt_hash": "4424e88ccbe2602e",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summarise this company for a team that vets suppliers and partners.\n\n{\"registrationNumber\": \"SYN-001203\", \"profile\": {\"companyName\": \"Pacific Seri Freight Sdn. Bhd.\", \"status\": \"Active\", \"companyType\": \"Private limited company\", \"incorporationDate\": \"2007-06-08\", \"industry\": \"Logistics\", \"state\": \"Selangor\", \"natureOfBusiness\": \"Cold chain transport and storage of frozen goods\", \"shareCapital\": 5000000, \"formerNames\": []}, \"relationships\": {\"directors\": [{\"name\": \"Director 1\", \"designation\": \"Managing Director\", \"appointedOn\": \"2010-12-12\"}, {\"name\": \"Director 2\", \"designation\": \"Director\", \"appointedOn\": \"2018-06-21\"}], \"shareholders\": [{\"type\": \"company\", \"name\": \"Gemilang Holdings Sdn. Bhd.\", \"registrationNumber\": \"SYN-008766\", \"incorporatedIn\": \"Malaysia\", \"percentage\": 70.0}, {\"type\": \"individual\", \"name\": \"Director 2\", \"percentage\": 19.45}, {\"type\": \"individual\", \"name\": \"Director 1\", \"percentage\": 10.55}]}, \"financials\": {\"years\": []}, \"litigation\": {\"cases\": [{\"caseNumber\": \"CASE-2023-0273\", \"role\": \"plaintiff\", \"caseType\": \"Breach of contract\", \"court\": \"Magistrates' Court (Selangor)\", \"filedOn\": \"2023-09-24\", \"status\": \"Settled\", \"claimAmount\": 22500.0}]}}"
+    }
+  ],
+  "text": "**Supplier Vetting Summary: Pacific Seri Freight Sdn. Bhd.**\n\n**Company Overview**\n*   **Name:** Pacific Seri Freight Sdn. Bhd. (Reg. No: SYN-001203)\n*   **Status:** Active Private Limited Company\n*   **Incorporated:** June 8, 2007 (17+ years in operation)\n*   **Location:** Selangor, Malaysia\n*   **Industry:** Logistics\n*   **Core Business:** Cold chain transport and storage of frozen goods.\n*   **Share Capital:** MYR 5,000,000\n\n**Ownership & Governance**\n*   **Major Shareholder:** Gemilang Holdings Sdn. Bhd. (70% ownership) – A Malaysian corporate entity.\n*   **Individual Shareholders:**\n    *   Director 2 (19.45%)\n    *   Director 1 (10.55%)\n*   **Directors:**\n    *   Director 1: Managing Director (Appointed Dec 2010)\n    *   Director 2: Director (Appointed Jun 2018)\n*   **Note:** No former names recorded. Ownership structure is stable with a dominant corporate parent and two long-standing individual directors.\n\n**Financial & Legal Risk Assessment**\n*   **Financial Data:** **No financial statements provided** in the dataset. *Recommendation: Request audited financials for the last 3–5 years to assess liquidity, profitability, and debt levels.*\n*   **Litigation History:**\n    *   **1 Case:** Breach of contract (Plaintiff)\n    *   **Court:** Magistrates' Court (Selangor)\n    *   **Filed:** September 24, 2023\n    *   **Status:** Settled\n    *   **Claim Amount:** MYR 22,500\n    *   **Risk Note:** The case was settled and the amount is relatively low. As the plaintiff, they were seeking recovery, not being sued for damages. This suggests minor contractual disputes rather than systemic operational failures or liability issues.\n\n**Key Considerations for Partnership**\n1.  **Experience:** 17+ years in cold chain logistics indicates established operations and industry knowledge.\n2.  **Corporate Backing:** 70% ownership by Gemilang Holdings Sdn. Bhd. may provide additional financial stability or resources. Verify Gemilang Holdings’ own financial health if possible.\n3.  **Data Gap:** Absence of financial data is a significant gap. Do not proceed without reviewing their recent financial statements.\n4.  **Legal Record:** Clean record aside from one minor, settled breach of contract claim as a plaintiff. No history of being sued for negligence, safety violations, or major contract breaches.\n\n**Recommendation:**\n**Conditional Approval Pending Financial Review.** The company appears stable and experienced in its niche. However, due to the lack of financial data, request and review their latest audited accounts before finalizing any partnership or supplier agreement.",
+  "usage": {
+    "queue_time": 0.181833661,
+    "prompt_tokens": 419,
+    "prompt_time": 0.030869954,
+    "completion_tokens": 661,
+    "completion_time": 1.426820261,
+    "total_tokens": 1080,
+    "total_time": 1.457690215
+  },
+  "seconds": 7.03,
+  "created_at": "2026-11-30T14:59:47"
+}
