@@ -46,7 +46,11 @@ def chat(provider: str, model: str, messages: list[dict], temperature: float = 0
     request = urllib.request.Request(
         f"{p.base_url}/chat/completions",
         data=body,
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        headers={
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+            "User-Agent": "company-summaries/0.1",  # Groq blocks the default Python-urllib agent
+        },
     )
 
     delay = 5.0
