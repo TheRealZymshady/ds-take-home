@@ -1,0 +1,78 @@
+{
+  "SYN-000217": {
+    "factual_errors": [],
+    "missing": [
+      "FY2024 audit opinion is unqualified (clean), indicating the most recent accounts are verified",
+      "Debt‑to‑equity (1.53) and asset turnover (0.88) are worse than the industry medians (0.68 and 1.43 respectively)",
+      "Quick ratio is also low at 0.96, matching the current ratio",
+      "Leverage ratio (liabilities/equity 2.65) is significantly above the industry median of 0.68"
+    ],
+    "attention_level_ok": true,
+    "clarity": 5,
+    "verdict": "pass"
+  },
+  "SYN-000302": {
+    "factual_errors": [],
+    "missing": [
+      "Share capital amount (RM 500,000)",
+      "Explicit note that there is no independent director (board composition detail)",
+      "Director appointment dates (could be relevant for governance assessment)"
+    ],
+    "attention_level_ok": true,
+    "clarity": 4,
+    "verdict": "pass"
+  },
+  "SYN-000397": {
+    "factual_errors": [],
+    "missing": [
+      "Exact shareholding percentages (ownership concentration) for each director",
+      "Mention of the dismissed construction dispute case (CASE-2021-8320) which is not an active liability",
+      "Quick ratio value (2.55) and net working capital amount (RM1.65M) which are part of the liquidity assessment"
+    ],
+    "attention_level_ok": true,
+    "clarity": 5,
+    "verdict": "pass"
+  },
+  "SYN-000640": {
+    "factual_errors": [
+      "The summary states a return on equity of 15.5%, but the record shows ROE around 14.7%."
+    ],
+    "missing": [
+      "Industry ranking (3 of 5 scored companies).",
+      "Comparison of debt‑to‑equity (0.77) to the industry median (0.51), indicating higher leverage than peers.",
+      "The company’s asset‑heavy nature (≈74% of assets are long‑term property, plant and equipment).",
+      "Liquidity is below the industry median (current ratio 1.42 vs median 1.54).",
+      "Number of court actions where the company is the plaintiff (four debt‑recovery cases against customers)."
+    ],
+    "attention_level_ok": true,
+    "clarity": 5,
+    "verdict": "fail"
+  },
+  "SYN-001102": {
+    "factual_errors": [],
+    "missing": [
+      "The summary does not note that the company’s current ratio (1.17) is below the industry median (1.35).",
+      "It does not mention that the debt‑to‑equity ratio (0.62) is higher than the industry median (0.45).",
+      "The record states that about 66% of assets are long‑term (property, plant, equipment); the summary only says the business is asset‑heavy without giving the proportion."
+    ],
+    "attention_level_ok": true,
+    "clarity": 5,
+    "verdict": "pass"
+  },
+  "SYN-001455": {
+    "factual_errors": [],
+    "missing": [
+      "Trend of debt service coverage ratio (0.52 in FY2022, 0.87 in FY2023, now 0.97) – shows improvement but still below 1",
+      "Negative free cash flow in FY2022 and FY2023 (only FY2024 turned positive)",
+      "Cash conversion cycle worsening to ~102 days in FY2024",
+      "Details on debt maturity schedule and any covenant compliance issues",
+      "Potential related‑party transactions (e.g., Director 1’s 40% shareholding and director role)",
+      "Depth of parent (Mega Holdings) support – guarantee or funding capacity not described",
+      "Planned capital expenditures or investment needs beyond the FY2024 figures",
+      "Environmental or regulatory permits relevant to civil engineering projects"
+    ],
+    "attention_level_ok": true,
+    "clarity": 5,
+    "verdict": "pass"
+  }
+}

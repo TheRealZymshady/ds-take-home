@@ -123,10 +123,29 @@ active lawsuits"), and the patterns were written for v1's literal wording. Likew
 in v0 were honest truncations (1.0853 → 1.08). So recall from the checker is a floor, not the truth.
 
 **3. A second model as reviewer** (`src/judge.py`): GPT-OSS-120B, a different model family from the writer, reads
-each summary against the record and lists factual errors and omissions. It ran on the same 10 companies for v0 and v4
-(chosen to cover every kind of red flag, plus clean companies as a control):
+each summary against the evidence and lists factual errors and omissions. It ran on the same 10 companies for v0 and v4,
+chosen to cover every kind of red flag, plus clean companies as a control (`eval/judge_*.json`):
 
-{{JUDGE_TABLE}}
+| Version | What the reviewer saw | Reviewed | Passed | Factual errors flagged | Risk level reasonable | Clarity |
+|---|---|---|---|---|---|---|
+| v0 | the record | 10 | 7 | 3 | 8/10 | 4.7/5 |
+| v4 | the record only | 9 | 0 | 29 | 5/9 | 3.9/5 |
+| v4 | the same evidence the writer had | 6 | 5 | 1 | 6/6 | 4.8/5 |
+
+How to read it:
+- **v0's 3 "errors":** 2 are real (it called a quick ratio of 0.63 the current ratio, and said a ratio was "consistently
+  above 1" when it was 0.84 in 2022). The third is the reviewer's own mistake (it put the record date in 2026).
+- **v4 against the record only:** almost all 29 were figures worked out in code (Altman Z″, scorecard ratings,
+  industry ranks and medians) that the reviewer couldn't see, so it called them unsupported. Several were also its own
+  errors, e.g. it gave SYN-000067's current ratio as 1.13 when the record gives 0.81. **The reviewer has to see the same
+  evidence as the writer**, so it was rerun that way.
+- **v4 with the writer's evidence:** 5 of 6 pass. The one flag is return on equity, measured here on *average*
+  equity, which the reviewer recomputed on year-end equity: a definition difference, not an error. Four companies
+  couldn't be reviewed on the free tier: two requests were over Groq's 8,000-token limit, and two answers came back
+  without the JSON verdict.
+
+So the reviewer is useful for catching real slips (v0's ratio mix-ups), but it makes mistakes of its own and needs
+the same evidence as the writer. On its own, its pass rate isn't proof of quality.
 
 **What the checks can't see.** They confirm a flag is *mentioned* and a number *exists*, not that the sentence is
 *right*. Example: v3's note for SYN-000545 says it "is currently subject to a winding-up petition", when it is already
