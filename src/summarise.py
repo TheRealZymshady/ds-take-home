@@ -1,9 +1,12 @@
 """Write summaries for every company with one prompt version, and save them for the viewer.
 
-    GROQ_API_KEY=... uv run python -m src.summarise v1
+    GEMINI_API_KEY=... uv run python -m src.summarise v1
 
-The writer is Qwen on Groq. Gemini 3.1 Flash-Lite was the first choice, but on the day of the runs it was
-overloaded (most calls returned 503, one company took 4 minutes of retries); its trial outputs are in runs/gemini_trial/.
+The writer is Gemini 3.1 Flash-Lite. Two detours on the way, kept for the record:
+- Gemini was overloaded on the first attempt (most calls returned 503), so the runs moved to Qwen 3.8 27B on Groq;
+  those trial outputs are in runs/gemini_trial/.
+- Qwen on Groq's free tier allows 200k tokens a day, which v0 alone used up, so every version was rerun on Gemini
+  once it recovered. The Qwen outputs are in runs/qwen_trial/.
 
     uv run python -m src.summarise v1 --only SYN-001389 SYN-000545   # a few companies
 
@@ -18,8 +21,8 @@ from src.data_checks import load
 from src.llm import ROOT, LLMError, cached_chat
 from src.prompts import POSTPROCESS, VERSIONS
 
-DEFAULT_PROVIDER = "groq"
-DEFAULT_MODEL = "qwen/qwen3.8-27b"
+DEFAULT_PROVIDER = "gemini"
+DEFAULT_MODEL = "gemini-3.1-flash-lite"
 
 
 def main() -> None:
@@ -29,7 +32,7 @@ def main() -> None:
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--name", help="output name, defaults to the version (e.g. v1_groq to compare models)")
     parser.add_argument("--only", nargs="*", help="registration numbers to run")
-    parser.add_argument("--pause", type=float, default=30.0, help="seconds between calls, to stay under rate limits")
+    parser.add_argument("--pause", type=float, default=2.0, help="seconds between calls, to stay under rate limits")
     args = parser.parse_args()
 
     name = args.name or args.version
