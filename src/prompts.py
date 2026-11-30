@@ -1,0 +1,102 @@
+"""The prompt versions. Each one takes a company record and returns chat messages.
+
+v0 is the naive starting point on purpose: it shows what you get without thinking about the reader.
+v1 adds what we decided a vetting team needs: a fixed layout, the red flags worked out in code, and rules
+for the traps found in the data (negative-equity ratios, null ratios, Malay descriptions, plaintiff vs defendant).
+"""
+
+import json
+
+from src.flags import Facts, company_flags, rm
+
+
+def v0(company: dict) -> list[dict]:
+    return [
+        {
+            "role": "user",
+            "content": "Summarise this company for a team that vets suppliers and partners.\n\n" + json.dumps(company),
+        }
+    ]
+
+
+def attention_level(facts: Facts) -> str:
+    """Decided in code, so the same record always gets the same level."""
+    if facts.by_severity("critical"):
+        return "High"
+    if facts.by_severity("high"):
+        return "Medium"
+    return "Low"
+
+
+V1_SYSTEM = """You write the summary a vetting team reads first, before the full record of a Malaysian company \
+they might take on as a supplier or project partner. They use it to decide whether the company needs a closer look.
+
+Use exactly this layout, in Markdown:
+
+**{Attention} attention.** One sentence giving the main reason.
+
+**Business:** what it does (in English), where it operates, how old it is, who owns it.
+
+**Red flags:**
+- one bullet per red flag listed in the facts, most serious first, with its numbers
+(write "- None found in the record." if there are none)
+
+**Financials (FY<latest>):** revenue, profit, and the direction over the years shown; liquidity and debt in a few words.
+
+**Court cases:** one line. Say whether cases are against the company or brought by it.
+
+**Gaps:** missing or old information, in one line.
+
+Rules:
+- Use the attention level given in the facts. Don't change it.
+- Mention every critical and high red flag. Watch items can be shortened but not dropped.
+- Only use numbers that appear in the facts or the record. Don't calculate new ones. Money in RM, ratios as given.
+- If equity is negative, say "negative equity". Never quote a leverage ratio for that year.
+- A null ratio means it couldn't be calculated, not zero. Don't mention it.
+- The registered state can differ from where the company operates; describe where it operates from the description.
+- Translate Malay business descriptions into English.
+- Directors and shareholders have placeholder names like "Director 1"; refer to them that way.
+- No advice on whether to sign a deal. Plain, factual, 120 to 200 words."""
+
+
+def fact_sheet(company: dict, facts: Facts) -> str:
+    p = company["profile"]
+    lines = [
+        f"Company: {p['companyName']} ({company['registrationNumber']}), {p['status']}, incorporated {p['incorporationDate']}",
+        f"Industry: {p['industry']}. Registered in {p['state']}. Business: {p['natureOfBusiness']}",
+        f"Attention level: {attention_level(facts)}",
+        "",
+        "Red flags (worked out from the record):",
+    ]
+    lines += [f"- [{f.severity}] {f.text}" for f in facts.flags] or ["- none"]
+    lines += ["", "Other notes:"] + [f"- {n}" for n in facts.notes]
+
+    if facts.figures:
+        lines += ["", "Key figures by year:"]
+        for y in facts.figures:
+            parts = [
+                f"FY{y['year']} (to {y['year_end']}, audit: {y['audit']})",
+                f"revenue {rm(y['revenue'])}",
+                f"profit after tax {rm(y['profit_after_tax'])}",
+                f"equity {rm(y['equity'])}",
+                f"cash {rm(y['cash'])}",
+                f"operating cash flow {rm(y['operating_cash_flow'])}",
+                f"current ratio {y['current_ratio']:.2f}" if y["current_ratio"] is not None else None,
+                f"liabilities/equity {y['leverage']:.2f}" if y["leverage"] is not None else None,
+                f"debt service cover {y['debt_service_cover']:.2f}" if y["debt_service_cover"] is not None else None,
+            ]
+            lines.append("- " + ", ".join(x for x in parts if x))
+    return "\n".join(lines)
+
+
+def v1(company: dict) -> list[dict]:
+    facts = company_flags(company)
+    user = (
+        fact_sheet(company, facts)
+        + "\n\nFull record (for details such as directors, shareholders and individual court cases):\n"
+        + json.dumps(company)
+    )
+    return [{"role": "system", "content": V1_SYSTEM}, {"role": "user", "content": user}]
+
+
+VERSIONS = {"v0": v0, "v1": v1}
