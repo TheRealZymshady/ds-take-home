@@ -30,7 +30,7 @@ The team vets companies before taking them on as suppliers or partners. They rea
 6. **Plain words, same shape every time.** Readers aren't all accountants. Ratios are explained in everyday words,
    and the layout never changes, so people learn where to look.
 
-Four decisions behind this, and why:
+Five decisions behind this, and why:
 
 - **Knockouts override the numbers.** Being wound up, a pending winding-up petition, an audit disclaimer, a
   going-concern warning, negative equity, no accounts at all, or a weak board force High risk. The data shows why:
@@ -47,6 +47,15 @@ Four decisions behind this, and why:
   below 6/10 forces High risk. That rule moved three companies to High: SYN-000029 (a new 58% owner joined the board
   in Nov 2025), SYN-000510 (the 97% owner joined in the last year) and SYN-001472 (a two-person board, one director
   new, one owner holding 94%, no independent director).
+- **The future counts more than the past.** The accounts describe the past (12–21 months old here). The board, a
+  recent change of control, open court cases and the direction of revenue say more about the future. So if the board
+  changed recently, the note says the numbers were earned under the previous board and may not carry on. And a
+  company that's the best in its industry, with Low risk and a strong board, is flagged as a **main supplier
+  candidate** even if its revenue is modest. Every company ends with one of five decisions: Preferred (main supplier
+  candidate) 8, Suitable 13, Acceptable with conditions 9, Look closer 15, Not eligible 5. I checked this reasoning
+  against audit standards (`eval/decisions_draft.md`, question 9). ISA 570 and ISA 240 back it up, but a board change
+  isn't automatically bad, and our board data is only an indicator, which is why a weak board means "look closer",
+  not "reject".
 - **Being sued counts; suing doesn't.** Cases *against* the company (someone says it didn't pay or deliver) count
   against it. Cases it *brings* are mostly it chasing its own customers, so they're context, not a red flag.
 
@@ -67,6 +76,7 @@ the model turns it into a note a busy person can read.
 | Data checks | `src/data_checks.py` | Every set of accounts adds up, every ratio recomputes, no duplicates: **0 problems**. 27 quirks to handle (12 Malay descriptions, 4 missing years, registered state ≠ where it operates). `leverageRatio` turned out to be liabilities ÷ equity. |
 | Red flags | `src/flags.py` | Warning signs with their numbers, by severity (critical / high / watch). |
 | Risk scorecard | `src/score.py` | 22 metrics rated 1–10 against written thresholds, in 9 weighted areas, totalled out of 100: **75+ Low, 55–74 Medium, below 55 High**, with knockouts. The full standard and the source of every threshold is in `eval/health_score_standard.md`. |
+| Decision | `src/decision.py` | Turns risk, board and industry standing into one of five decisions, and writes the "looking ahead" read. |
 | Industry view | `src/industry.py` | Rank among industry peers, metrics vs the industry median, "industry leader" for the top scorer, and a business-model profile from the accounts. |
 | Prompts | `src/prompts.py` | v0 → v4 (below). |
 | Runner | `src/llm.py`, `src/summarise.py` | Calls the model, retries when it's busy, and saves every raw response in `runs/` so scores can be recomputed without calling it again. Writes `summaries/<version>.jsonl` for the viewer. |
@@ -87,9 +97,10 @@ cover (15), capital strength incl. Altman Z″ (10), audit (10), legal (5), **bo
 | v3 | Plain-English analyst note; risk score up front; ratios explained in fixed everyday meanings; code adds the scorecard table | v1/v2 read like a form. The first v3 draft misread "liabilities 2.5× equity" as "owes more than it owns", so meanings are now given, not left to the model |
 | v4 | Industry view, the no-accounts rule, ROE / debt-to-equity / asset turnover, and naming the KPIs the record can't give | My own decisions on top of v3 |
 | v5 | The board as a primary factor: its own section in the note, 15 points, five ratings, and the below-6 rule | My decision: the board makes the decisions, so a weak board means an unstable future |
+| v6 | A decision up front, a "Looking ahead" section that keeps future signals apart from past results, more on business model and customers, written like a colleague explaining it | My decision: weigh evidence by what it says about the future, and name the best in each industry as a main supplier candidate |
 
 **Run it:** `uv sync`, set `GEMINI_API_KEY` (and `GROQ_API_KEY` for the reviewer), then
-`uv run python -m src.summarise v5`, `uv run python -m src.evaluate`, `uv run python -m src.judge v5`.
+`uv run python -m src.summarise v6`, `uv run python -m src.evaluate`, `uv run python -m src.judge v6`.
 `just up` opens the viewer, where any two versions can be compared side by side.
 
 **Two detours, kept honest.** Gemini was overloaded on the first attempt (most calls returned 503), so the runs moved

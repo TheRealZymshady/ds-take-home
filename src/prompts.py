@@ -277,3 +277,41 @@ def v5(company: dict) -> list[dict]:
 
 VERSIONS["v5"] = v5
 POSTPROCESS["v5"] = scorecard_markdown
+
+
+# v6: the decision (src/decision.py). Weighs what points to the future (the board, a change of control, open court
+# cases, trends) separately from past results, and names a main-supplier candidate when a company is the best in
+# its industry with a strong board. Both are the project owner's decisions.
+from src.decision import decide  # noqa: E402
+
+V6_RULES = """
+- Add a line straight under the risk line: **Decision: {decision}.** followed by the reason in one sentence, using
+  the decision given in the facts exactly.
+- Add a section after "Against its industry": **Looking ahead:** two or three sentences that keep what points to
+  the future (the board, any recent change of control, open court cases, the direction of revenue and profit)
+  apart from past results. If the board changed recently, say plainly that the numbers were earned under the
+  previous board and may not carry on. Use the outlook given in the facts.
+- In "Against its industry", say what kind of business it is (its business model) and what its accounts suggest
+  about its customers, and whether it is the strongest in its industry, even if its revenue is modest.
+- Write it the way a colleague would explain it across the desk: short sentences, everyday words."""
+
+
+def v6(company: dict) -> list[dict]:
+    from src.data_checks import load
+    from src.flags import company_flags
+    from src.score import scorecard
+
+    global _STANDINGS
+    if _STANDINGS is None:
+        _STANDINGS = industry_standings(load())
+    facts = company_flags(company)
+    decision = decide(company, facts, scorecard(company, facts), _STANDINGS[company["registrationNumber"]])
+    messages = v5(company)
+    messages[0] = {"role": "system", "content": messages[0]["content"] + V6_RULES.replace("{decision}", decision.label)}
+    messages[1] = {"role": "user", "content": messages[1]["content"].replace(
+        "\n\nIndustry standing:", "\n\n" + decision.text() + "\n\nIndustry standing:", 1)}
+    return messages
+
+
+VERSIONS["v6"] = v6
+POSTPROCESS["v6"] = scorecard_markdown

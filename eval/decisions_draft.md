@@ -103,3 +103,29 @@ decisions. If the board scores low, the company's future isn't stable, so the bo
 (directors' experience, board stability, change of control, independent oversight, key-person dependence), and a
 board rating below 6/10 forces High risk. That rule newly moved SYN-000029, SYN-000510 and SYN-001472 to High.
 In each, one person owns most of the company and either joined the board in the last year or sits on a two-person board.)*
+
+---
+
+## 9. (Added by you) Not all evidence weighs the same: the board tells you the future, the accounts tell you the past
+
+**Your view:** take the severity of each kind of data into account. The board shows where the company is heading: a
+good board can make it better or keep performance going. If the board is bad but every other metric is good, the
+good metrics are no use, because they could be past performance under a board that has since changed, so we can't
+trust the future if the current board is bad. And when choosing a main supplier or client, take into account if a
+company is the best in its industry, even when its revenue isn't the highest.
+
+**Checked from an auditor's point of view:**
+- *Supported:* ISA 570 lists a change in key management as an event that can cast doubt on going concern, so a new
+  board does weaken what past results say about the future. ISA 240 names "domination of management by a single
+  person … without compensating controls" as a fraud risk factor, which is the key-person concern. ISA 315 expects
+  the auditor to understand governance before relying on anything else.
+- *Refinement:* a board change isn't automatically bad (new owners can bring capital or a turnaround). It means "the
+  past may not repeat", not "the future will be worse". And the record only shows tenure, designations and
+  ownership, not competence or track record, so the board rating is an indicator, not proof.
+- *Refinement:* an auditor wouldn't discard good audited accounts because of the board alone; they'd weigh both. So a
+  weak board forces High risk, which means "look closer", not an automatic rejection.
+
+*(Built into `src/decision.py` and prompt v6: each company gets a decision (Preferred main-supplier candidate,
+Suitable, Acceptable with conditions, Look closer, Not eligible) and a "Looking ahead" section that keeps the
+forward-looking evidence apart from past results, and says when the numbers were earned under a previous board.
+"Preferred" needs Low risk, a board of 8+/10 and first place in an industry of three or more: 8 companies.)*
