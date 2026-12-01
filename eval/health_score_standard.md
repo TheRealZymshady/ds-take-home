@@ -1,6 +1,15 @@
 # Risk scorecard: the standard
 
-Every v3 summary carries a risk level (Low / Medium / High) and a score out of 100. Code calculates both
+**In short:**
+- Each company is rated 1–10 on 26 measures, grouped into 9 areas, and totalled out of 100.
+- **75+ is Low risk, 55–74 Medium, under 55 High.**
+- Some events force High risk whatever the score: being wound up, a pending winding-up petition, an audit disclaimer,
+  a going-concern warning, negative equity, no accounts, or a board rated below 6/10.
+- The board is weighted as a primary factor, because it makes the decisions.
+- Every threshold below says where it comes from.
+
+
+Every summary from v3 on carries a risk level (Low / Medium / High) and a score out of 100. Code calculates both
 (`src/score.py`) from the record, so the same record always gets the same result and every rating can be traced
 to a threshold below.
 
