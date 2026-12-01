@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Company vetting</title>
 <style>
-  /* Styled like a finance firm's financial report: serif headings and figures, sans-serif text,
-     white paper, navy as the house colour, cool greys, ruled lines, muted status colours. */
+  /* Styled after a printed credit / due-diligence report: paper, ink, ruled lines, muted status inks. */
   :root {
-    --ink: #14213d; --muted: #5c636e; --line: #dde1e7; --rule: #14213d; --bg: #f4f5f7; --card: #ffffff; --side: #ffffff;
-    --good: #1e6b45; --good-bg: #edf5f0; --mid: #9a5b00; --mid-bg: #fbf3e6; --bad: #b3261e; --bad-bg: #fbeceb;
-    --pref: #14386b; --pref-bg: #eaeff6; --grey: #5c636e; --grey-bg: #eef0f2;
-    --serif: Georgia, "Times New Roman", serif; --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --ink: #1c1b19; --muted: #6b675f; --line: #d8d4cb; --rule: #1c1b19; --bg: #f4f2ed; --card: #fffefb; --side: #ebe8e1;
+    --good: #2f6b3a; --good-bg: #eef3ec; --mid: #9a6b12; --mid-bg: #f6f0e2; --bad: #9b2f22; --bad-bg: #f6ebe8;
+    --pref: #23466e; --pref-bg: #ebf0f5; --grey: #5f5b53; --grey-bg: #ecebe7;
+    --serif: Georgia, "Times New Roman", serif; --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 var(--sans); color: var(--ink); background: var(--bg);
@@ -20,12 +19,12 @@
 
   /* ---------- side index ---------- */
   nav.side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
-  .brand { padding: 20px 18px 4px; font: 700 18px/1.2 var(--serif); color: var(--pref); }
+  .brand { padding: 20px 18px 4px; font: 700 18px/1.2 var(--serif); }
   .brand::after { content: "Supplier & partner vetting"; display: block; font: 12px var(--sans); color: var(--muted); margin-top: 3px; }
   .picker { padding: 12px 16px 12px; display: grid; gap: 6px; border-bottom: 1px solid var(--line); }
-  .picker input, .picker select { width: 100%; padding: 7px 9px; border-radius: 2px; border: 1px solid #c4c9d0; background: var(--card); }
+  .picker input, .picker select { width: 100%; padding: 7px 9px; border-radius: 2px; border: 1px solid #bdb8ad; background: var(--card); }
   .picker .row { display: grid; grid-template-columns: 1fr 34px 34px; gap: 4px; }
-  .picker button { border: 1px solid #c4c9d0; background: var(--card); border-radius: 2px; cursor: pointer; }
+  .picker button { border: 1px solid #bdb8ad; background: var(--card); border-radius: 2px; cursor: pointer; }
   .picker button:hover { background: #fff; border-color: var(--ink); }
   .current { margin: 12px 16px 6px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
   .current .nm { font: 700 15px/1.3 var(--serif); }
@@ -35,8 +34,8 @@
   .navgroup h4 { margin: 14px 10px 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
   .navgroup button { display: flex; width: 100%; align-items: center; gap: 10px; text-align: left; background: none; border: 0; border-left: 3px solid transparent;
                      padding: 6px 10px; cursor: pointer; font-size: 14px; }
-  .navgroup button:hover { background: var(--bg); }
-  .navgroup button.on { border-left-color: var(--pref); font-weight: 600; background: var(--pref-bg); color: var(--pref); }
+  .navgroup button:hover { background: #e3dfd6; }
+  .navgroup button.on { border-left-color: var(--ink); font-weight: 700; background: var(--card); }
   .navgroup button .ct { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* ---------- page ---------- */
@@ -103,7 +102,7 @@
   .bars summary:hover .name { text-decoration: underline; }
   .bars .name { font-weight: 600; font-size: 14px; }
   .bars .name small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
-  .bar { height: 8px; background: var(--grey-bg); }
+  .bar { height: 8px; background: #ebe8e1; }
   .bar i { display: block; height: 100%; }
   .val { text-align: right; font: 700 18px var(--serif); font-variant-numeric: tabular-nums; }
   .val small { color: var(--muted); font: 12px var(--sans); }
@@ -121,8 +120,8 @@
   @media (max-width: 900px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .count { padding: 14px 18px; cursor: pointer; border-right: 1px solid var(--line); border-bottom: 3px solid transparent; }
   .count:last-child { border-right: 0; }
-  .count:hover { background: var(--bg); }
-  .count.on { border-bottom-color: var(--pref); background: var(--pref-bg); }
+  .count:hover { background: #faf9f5; }
+  .count.on { border-bottom-color: var(--ink); background: #faf9f5; }
   .count .v { font: 700 34px/1 var(--serif); }
   .count .k { font-size: 13px; font-weight: 600; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
   .count .k::before { content: ""; width: 9px; height: 9px; background: currentColor; }
@@ -131,20 +130,20 @@
   .count.Preferred, .count.Suitable, .count.Acceptable, .count.Look, .count.Not { background: var(--card); }
   .count.Preferred::before, .count.Suitable::before, .count.Acceptable::before, .count.Look::before, .count.Not::before { content: none; }
   .stack { display: flex; height: 6px; margin-bottom: 20px; }
-  .rowlink { cursor: pointer; } .rowlink:hover td { background: var(--bg); }
-  .minibar { display: inline-block; width: 64px; height: 6px; background: var(--grey-bg); vertical-align: middle; margin-right: 8px; }
+  .rowlink { cursor: pointer; } .rowlink:hover td { background: #faf9f5; }
+  .minibar { display: inline-block; width: 64px; height: 6px; background: #ebe8e1; vertical-align: middle; margin-right: 8px; }
   .minibar i { display: block; height: 100%; }
 
   /* compare */
-  .addcmp { border: 1px solid var(--pref); color: var(--pref); background: var(--card); border-radius: 2px; padding: 5px 12px; cursor: pointer; font-size: 13px; font-weight: 600; float: right; }
-  .addcmp:hover { background: var(--pref); color: #fff; }
-  .addcmp.in { background: var(--pref); color: #fff; }
+  .addcmp { border: 1px solid var(--ink); background: var(--card); border-radius: 2px; padding: 5px 12px; cursor: pointer; font-size: 13px; font-weight: 600; float: right; }
+  .addcmp:hover { background: var(--ink); color: var(--card); }
+  .addcmp.in { background: var(--ink); color: var(--card); }
   .cmpgrid td, .cmpgrid th { text-align: right; font-variant-numeric: tabular-nums; } .cmpgrid td:first-child, .cmpgrid th:first-child { text-align: left; color: var(--muted); width: 200px; }
   .cmpgrid th { text-transform: none; letter-spacing: 0; vertical-align: bottom; }
   .best { font-weight: 800; color: var(--good); }
   .best::after { content: " ◆"; font-size: 10px; }
   .worst { color: var(--bad); }
-  .cmpgrid .cbar { display: block; height: 4px; background: var(--grey-bg); margin-top: 3px; }
+  .cmpgrid .cbar { display: block; height: 4px; background: #ebe8e1; margin-top: 3px; }
   .cmpgrid .cbar i { display: block; height: 100%; margin-left: auto; }
   .remove { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 12px; text-decoration: underline; padding: 0; }
   input.pick { width: 16px; height: 16px; cursor: pointer; accent-color: var(--ink); }
@@ -155,9 +154,9 @@
   .checklist .fig { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
 
   /* summary text: reads like a memo */
-  .summary { font: 15px/1.7 var(--sans); overflow-wrap: anywhere; max-width: 76ch; }
+  .summary { font: 16px/1.7 var(--serif); overflow-wrap: anywhere; max-width: 72ch; }
   .summary p { margin: 0 0 12px; } .summary ul, .summary ol { margin: 0 0 12px; padding-left: 22px; }
-  .vsel { padding: 3px 8px; border: 1px solid #c4c9d0; border-radius: 2px; font-size: 13px; background: var(--card); }
+  .vsel { padding: 3px 8px; border: 1px solid #bdb8ad; border-radius: 2px; font-size: 13px; background: var(--card); }
 </style>
 </head>
 <body>
