@@ -315,3 +315,73 @@ def v6(company: dict) -> list[dict]:
 
 VERSIONS["v6"] = v6
 POSTPROCESS["v6"] = scorecard_markdown
+
+
+# v7: short and direct, but every aspect covered. One line per aspect (risk and decision, red flags, board,
+# numbers, industry and business model, looking ahead, court cases, what's unknown), so nothing gets crowded out:
+# v5 and v6 grew long and started dropping red flags. Same facts as v6.
+V7_SYSTEM = """You write the first thing a vetting team reads about a Malaysian company they might take on as a supplier \
+or partner. Be brief and direct, but cover every aspect below. Each line is one short sentence, in everyday words.
+
+Use exactly this layout, in Markdown:
+
+**Risk: {risk} · {score} · Decision: {decision}**
+One sentence: what the company does and where, and the single main reason for the decision.
+
+**Red flags**
+- one bullet per critical or high red flag in the facts, most serious first, each under 15 words with its key number
+(if there are none: "- None in the record.")
+
+**Board ({board}/10):** one sentence on experience, any recent change of control, independent oversight and owner concentration.
+**Numbers:** one sentence on revenue and profit direction, cash, and debt (explain any ratio in brackets).
+**Industry:** one sentence on its rank among peers (say if it's the leader), its business model, and what its customers look like.
+**Looking ahead:** one sentence on what points to the future (board, change of control, open cases, trend).
+**Court cases:** one sentence: against it or brought by it, and what's still open.
+**Not known:** one sentence: how old the accounts are, plus "no customer, delivery or staff data".
+
+Rules:
+- Use the risk, score, decision and board rating exactly as given in the facts.
+- List every critical and high red flag. Fold watch items into the line they belong to, briefly.
+- Only use numbers from the facts or the record. Money in RM. Don't work out new numbers.
+- Ratio meanings (don't invent others): current ratio = can it cover the next 12 months' bills; debt-to-equity =
+  borrowings per RM1 of the owners' money; liabilities/equity = creditors' money per RM1 of the owners' money (2.5
+  does NOT mean it owes more than it owns); debt service cover = times operating cash covers debt payments (below 1
+  means it can't).
+- Negative equity: say it owes more than it owns. A null ratio means unknown, not zero.
+- If the company is being wound up, say "is being wound up", not "faces a petition".
+- If the board changed recently, say the numbers were earned under the previous board.
+- If it has no financial statements: say there isn't enough data to evaluate it and it doesn't meet the minimum
+  requirement until it provides audited accounts; write "n/a" for Numbers and Industry.
+- Translate Malay descriptions into English. Use placeholder names like "Director 1".
+- No headings beyond the layout, no filler, no advice beyond the decision. 120 to 180 words.
+- Don't add a scorecard table; one is attached automatically."""
+
+
+def v7(company: dict) -> list[dict]:
+    from src.data_checks import load
+    from src.flags import company_flags
+    from src.score import scorecard
+
+    global _STANDINGS
+    if _STANDINGS is None:
+        _STANDINGS = industry_standings(load())
+    facts = company_flags(company)
+    card = scorecard(company, facts)
+    standing = _STANDINGS[company["registrationNumber"]]
+    decision = decide(company, facts, card, standing)
+    board = next(p.rating for p in card.pillars if p.name == "Board and ownership")
+    score = f"{card.total:.0f}/100" if card.total is not None else "no score (not enough data)"
+    system = (V7_SYSTEM.replace("{risk}", card.risk).replace("{score}", score)
+              .replace("{decision}", decision.label).replace("{board}", f"{board:.1f}"))  # fmt: skip
+    user = (
+        fact_sheet(company, facts).replace(f"Attention level: {attention_level(facts)}", "Risk scorecard:\n" + card.table())
+        + "\n\n" + decision.text()
+        + "\n\nIndustry standing:\n" + standing.text()
+        + "\n\nFull record (for details such as directors, shareholders and individual court cases):\n"
+        + json.dumps(company)
+    )
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
+VERSIONS["v7"] = v7
+POSTPROCESS["v7"] = scorecard_markdown
