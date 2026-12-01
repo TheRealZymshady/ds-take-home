@@ -70,8 +70,13 @@
   .knock { margin-top: 12px; padding: 8px 0 0; border-top: 1px dashed var(--line); font-size: 14px; color: var(--bad); }
 
   /* ---------- key figures (a ruled figures panel, not cards) ---------- */
-  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); background: var(--card); border: 1px solid var(--line); margin-bottom: 20px; }
-  .tile { padding: 12px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; margin: 0 -1px -1px 0; }
+  .tiles { --cols: 5; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: 1fr;
+           background: var(--card); border: 1px solid var(--line); margin-bottom: 20px; overflow: hidden; }
+  .tiles.cols-3 { --cols: 3; } .tiles.cols-4 { --cols: 4; }
+  @media (max-width: 1100px) { .tiles, .tiles.cols-3, .tiles.cols-4 { --cols: 2; } }
+  .tile { padding: 14px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; margin: 0 -1px -1px 0;
+          display: flex; flex-direction: column; }
+  .tile .s { margin-top: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tile .k { font-size: 12px; color: var(--muted); }
   .tile .v { font: 700 26px/1.15 var(--serif); margin: 3px 0 3px; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
   .tile .v small { font: 13px var(--sans); color: var(--muted); }
@@ -289,10 +294,10 @@ function tiles(a, c) {
   const tile = (k, v, s, cls) => `<div class="tile ${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
   const out = [];
   const s = a.score;
-  out.push(`<div class="tile ${RISK[a.risk]}"><div class="k">Score</div><div class="v">${s == null ? "n/a" : Math.round(s)}<small> /100</small></div>
-    ${s == null ? `<div class="s">Not enough data</div>` : `<div class="track"><div class="marker" style="left:${s}%"></div></div><div class="small muted">${a.knockouts.length ? "On the numbers alone" : "55 Medium · 75 Low"}</div>`}</div>`);
+  out.push(`<div class="tile ${RISK[a.risk]}"><div class="k">Score</div><div class="v">${s == null ? "n/a" : `${Math.round(s)}<small> /100</small>`}</div>
+    ${s == null ? `<div class="s">Not enough data</div>` : `<div class="track"><div class="marker" style="left:${s}%"></div></div><div class="s muted" style="font-weight:400">${a.knockouts.length ? "On the numbers alone" : "55 Medium · 75 Low"}</div>`}</div>`);
   out.push(tile("Risk", esc(a.risk), a.knockouts.length ? "Forced by a knockout" : "From the score", RISK[a.risk]));
-  out.push(tile("Board", board == null ? "n/a" : `${board.toFixed(1)}<small> /10</small>`, `${bandWord(board)} · primary factor`, band(board)));
+  out.push(tile("Board", board == null ? "n/a" : `${board.toFixed(1)}<small> /10</small>`, `${bandWord(board)} · key factor`, band(board)));
   out.push(tile("Red flags", `${crit + high}`, crit ? `${crit} critical, ${high} high` : high ? `${high} high` : "None serious", crit ? "bad" : high ? "mid" : "good"));
   const ind = a.industry;
   out.push(tile("Industry rank", ind.rank == null ? "n/a" : `${ind.rank}<small> of ${ind.peers}</small>`, ind.leader ? "Industry leader" : esc(ind.industry), ind.leader ? "info" : ind.rank == null ? "" : ind.rank <= Math.ceil(ind.peers / 2) ? "good" : "mid"));
@@ -300,15 +305,17 @@ function tiles(a, c) {
     const st = last.statements, growth = first && first !== last && first.statements.revenue ? st.revenue / first.statements.revenue - 1 : null;
     out.push(tile(`Revenue FY${last.financialYear}`, rmShort(st.revenue), growth == null ? "One year only" : `${growth >= 0 ? "▲" : "▼"} ${Math.abs(growth * 100).toFixed(0)}% since FY${first.financialYear}`, growth == null ? "" : growth >= 0 ? "good" : "bad"));
     out.push(tile("Profit after tax", rmShort(st.profitAfterTax), st.profitAfterTax >= 0 ? "Profitable" : "Loss-making", st.profitAfterTax >= 0 ? "good" : "bad"));
-    out.push(tile("Cash", rmShort(st.cash), st.operatingCashFlow >= 0 ? `Operations made ${rmShort(st.operatingCashFlow)}` : `Operations used ${rmShort(-st.operatingCashFlow)}`, st.operatingCashFlow >= 0 ? "good" : "bad"));
+    out.push(tile("Cash", rmShort(st.cash), st.operatingCashFlow >= 0 ? `+${rmShort(st.operatingCashFlow)} from operations` : `${rmShort(-st.operatingCashFlow)} burned`, st.operatingCashFlow >= 0 ? "good" : "bad"));
     const de = st.totalEquity > 0 ? st.borrowings / st.totalEquity : null;
     out.push(tile("Debt-to-equity", de == null ? "n/a" : de.toFixed(2), de == null ? "Negative equity" : de <= 0.5 ? "Low debt" : de <= 1.5 ? "Moderate debt" : "High debt", de == null ? "bad" : de <= 0.5 ? "good" : de <= 1.5 ? "mid" : "bad"));
     const dscr = last.ratiosAndMetrics.capitalStructure.debtServiceCoverageRatio;
-    out.push(tile("Debt service cover", dscr == null ? "n/a" : `${dscr.toFixed(2)}<small>x</small>`, dscr == null ? "" : dscr >= 1.25 ? "Covers its debt payments" : dscr >= 1 ? "Only just covers them" : "Can't cover them", dscr == null ? "" : dscr >= 1.25 ? "good" : dscr >= 1 ? "mid" : "bad"));
+    out.push(tile("Debt service cover", dscr == null ? "n/a" : `${dscr.toFixed(2)}<small>x</small>`, dscr == null ? "" : dscr >= 1.25 ? "Covers its debt" : dscr >= 1 ? "Only just covers it" : "Can't cover its debt", dscr == null ? "" : dscr >= 1.25 ? "good" : dscr >= 1 ? "mid" : "bad"));
   } else {
     out.push(tile("Financial statements", "None", "Can't be evaluated", "bad"));
   }
-  return `<div class="tiles">${out.join("")}</div>`;
+  // An even grid: 10 figures in two rows of 5, or 6 in two rows of 3.
+  const cols = out.length % 5 === 0 ? 5 : out.length % 4 === 0 ? 4 : 3;
+  return `<div class="tiles cols-${cols}">${out.join("")}</div>`;
 }
 
 function banner(a) {
@@ -348,7 +355,7 @@ function scorecardPage(a, c) {
 function industryPage(a, c) {
   const ind = a.industry;
   const rows = ind.vs_median.map((v) => [esc(v.metric), `<b>${esc(v.value)}</b>`, esc(v.median), v.side === "better" ? `<span class="up">▲ better</span>` : `<span class="down">▼ worse</span>`]);
-  return head(c) + `<div class="tiles">
+  return head(c) + `<div class="tiles cols-3">
       <div class="tile ${ind.leader ? "info" : ""}"><div class="k">Rank in ${esc(ind.industry)}</div><div class="v">${ind.rank == null ? "n/a" : `${ind.rank}<small> of ${ind.peers}</small>`}</div><div class="s">${ind.leader ? "Industry leader" : "Small peer group, indicative"}</div></div>
       <div class="tile good"><div class="k">Better than median on</div><div class="v">${ind.vs_median.filter((v) => v.side === "better").length}<small> metrics</small></div></div>
       <div class="tile bad"><div class="k">Worse than median on</div><div class="v">${ind.vs_median.filter((v) => v.side !== "better").length}<small> metrics</small></div></div></div>
