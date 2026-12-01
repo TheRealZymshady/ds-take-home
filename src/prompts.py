@@ -353,6 +353,7 @@ Rules:
 - If it has no financial statements: say there isn't enough data to evaluate it and it doesn't meet the minimum
   requirement until it provides audited accounts; write "n/a" for Numbers and Industry.
 - Translate Malay descriptions into English. Use placeholder names like "Director 1".
+- The decision is a recommendation for the team, not something already done: never say "selected" or "approved".
 - No headings beyond the layout, no filler, no advice beyond the decision. 120 to 180 words.
 - Don't add a scorecard table; one is attached automatically."""
 
