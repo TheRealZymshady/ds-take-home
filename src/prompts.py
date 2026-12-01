@@ -255,3 +255,25 @@ def v4(company: dict) -> list[dict]:
 
 VERSIONS["v4"] = v4
 POSTPROCESS["v4"] = scorecard_markdown
+
+
+# v5: the board as a primary factor (project owner's decision). The board makes the decisions, so a weak board means
+# an unstable future: it now has 15 of the 100 points, five ratings of its own, and a rating below 6/10 forces High
+# risk (src/score.py). The note gives the board its own section, ahead of the numbers.
+V5_RULES = """
+- Replace "People and court cases" with two sections placed straight after "What to look at":
+  **The board:** two or three sentences on the people who make the decisions: how long the directors have been on the
+  board, any recent appointments or change of control, whether there's an independent director, and how much rides
+  on one owner. Give the board's rating out of 10 from the scorecard and what it means. If the board rule forced High
+  risk, say so plainly: a weak board makes the company's future decisions hard to rely on.
+  **Court cases:** one sentence: whether cases are against it or brought by it."""
+
+
+def v5(company: dict) -> list[dict]:
+    messages = v4(company)
+    messages[0] = {"role": "system", "content": messages[0]["content"] + V5_RULES}
+    return messages
+
+
+VERSIONS["v5"] = v5
+POSTPROCESS["v5"] = scorecard_markdown

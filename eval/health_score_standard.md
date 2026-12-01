@@ -48,7 +48,8 @@ The bands *between* those anchor points (e.g. EBITDA margin 10% = 7/10) are my j
 | Disclaimer of opinion on any year | ISA 705: the numbers are unverified |
 | Material uncertainty about going concern | ISA 570 |
 | Negative equity | ISA 570: net liability position |
-| No financial statements at all | Nothing can be verified |
+| No financial statements at all | Nothing can be verified (my rule: doesn't meet the minimum requirement) |
+| Board rating below 6/10 | My rule: the board makes the decisions, so a weak board makes the future unstable (ISA 570 also lists loss or change of key management) |
 
 ### Pillars and weights
 
@@ -57,15 +58,17 @@ The bands *between* those anchor points (e.g. EBITDA margin 10% = 7/10) are my j
 | Profitability and growth | 15 | EBITDA margin, net margin, return on equity, yearly revenue growth |
 | Cash flow | 15 | Operating cash flow margin, free cash flow margin |
 | Liquidity | 10 | Current ratio, quick ratio, net working capital (as a share of revenue) |
-| Working capital and efficiency | 10 | Days customers take to pay, days inventory is held, days it takes to pay suppliers, asset turnover |
-| Debt | 20 | Debt-to-equity (borrowings/equity), borrowings/EBITDA, interest cover, debt service cover |
+| Working capital and efficiency | 5 | Days customers take to pay, days inventory is held, days it takes to pay suppliers, asset turnover |
+| Debt | 15 | Debt-to-equity (borrowings/equity), borrowings/EBITDA, interest cover, debt service cover |
 | Capital strength | 10 | Change in equity over the years shown, Altman Z″ |
 | Audit and reporting | 10 | Audit opinions |
 | Legal | 5 | Court cases against it |
-| Board and ownership | 5 | Control changes, ownership concentration, independent directors |
+| **Board and ownership** | **15** | Directors' experience, board stability, change of control, independent oversight, key-person dependence |
 
-Debt carries the most weight because, for a supplier or partner, the main way a relationship fails is the company
-being unable to pay its debts. Legal and board are weighted lightly *because* their worst cases are already knockouts.
+**The board is a primary factor** (my decision): the board makes the company's decisions, so a weak board means its
+future is unstable however good its numbers look. It carries 15 points, has five ratings of its own, and a board rating
+below 6/10 forces High risk. Debt carries 15 as well, because for a supplier or partner the main way a relationship
+fails is the company being unable to pay its debts. Legal is weighted lightly *because* its worst cases are knockouts.
 
 ### Rating tables (1–10)
 
@@ -111,9 +114,18 @@ adverse 4; going-concern uncertainty 3; disclaimer, or no accounts at all, 1.
 judgment entered against it, −2 for earlier winding-up petitions, −2 for a settled or lost claim bigger than a year's
 revenue (minimum 1). A pending winding-up petition is 1. Cases the company *brought* don't count against it.
 
-**Board and ownership:** start at 10; −3 if a 25%+ shareholder joined the board in the last 12 months (or −2 for
-2+ new directors without a control change); −2 if one person owns 75% or more (key-person dependency); −1 for a name
-change in the last 2 years; −1 if no director is designated independent.
+**Board and ownership** (five ratings, averaged; the record date is 31 Dec 2025):
+
+| Rating | 10 | 8 | 6 | 5 | 4 | 3 | 2 |
+|---|---|---|---|---|---|---|---|
+| Directors' average time on the board | ≥ 10 yrs | ≥ 5 yrs | ≥ 3 yrs | | ≥ 1 yr | | under 1 yr |
+| Share of directors appointed in the last 12 months | none | ≤ 20% | | ≤ 40% | | ≤ 60% | (1 above 60%; −1 for a recent name change) |
+| Change of control (a 25%+ owner joined the board in the last 12 months) | no | | | | | | yes |
+| Independent oversight | an independent director | | | none, 3+ directors | none, 2 directors | | |
+| Key-person dependence (largest owner) | under 50% | owned by a company | | | 75% or more | | |
+
+Key-person dependence rates 7 when the largest individual owner holds 50–74%. A company owned by a holding company
+rates 8, since decisions sit with the parent.
 
 ## Not assessable from the record
 
@@ -143,9 +155,9 @@ being guessed:
 
 | Risk | Count | Typical reasons |
 |---|---|---|
-| High | 18 | 10 by knockout (winding up, pending petitions, disclaimers, negative equity, no accounts); 8 on score: sustained losses, cash burn, debt cover below 1 |
-| Medium | 13 | Thin margins, debt service cover around 1, slow payment cycles |
-| Low | 19 | Profitable, cash-generative, clean audits, no cases against them |
+| High | 20 | 14 by knockout (winding up, pending petitions, disclaimers, going-concern doubt, negative equity, no accounts, weak board); 6 on score: sustained losses, cash burn, debt cover below 1 |
+| Medium | 9 | Thin margins, debt service cover around 1, slow payment cycles |
+| Low | 21 | Profitable, cash-generative, clean audits, no cases against them |
 
 Two companies show why the knockouts exist: **SYN-000545** (being wound up) and **SYN-001389** (pending winding-up
 petition) score **75/100 and 73/100 on their numbers alone** (Low and Medium). On their ratios they look healthy.

@@ -49,13 +49,16 @@ PILLARS = {
     "Profitability and growth": (15, ["ebitda_margin", "net_margin", "roe", "revenue_growth"]),
     "Cash flow": (15, ["ocf_margin", "fcf_margin"]),
     "Liquidity": (10, ["current_ratio", "quick_ratio", "working_capital_to_revenue"]),
-    "Working capital and efficiency": (10, ["receivable_days", "inventory_days", "payable_days", "asset_turnover"]),
-    "Debt": (20, ["debt_to_equity", "borrowings_to_ebitda", "interest_cover", "debt_service_cover"]),
+    "Working capital and efficiency": (5, ["receivable_days", "inventory_days", "payable_days", "asset_turnover"]),
+    "Debt": (15, ["debt_to_equity", "borrowings_to_ebitda", "interest_cover", "debt_service_cover"]),
     "Capital strength": (10, ["equity_change", "altman_z"]),
     "Audit and reporting": (10, ["audit"]),
     "Legal": (5, ["litigation"]),
-    "Board and ownership": (5, ["governance"]),
+    # The board makes the decisions, so it's weighted as a primary factor (project owner's decision), and a weak
+    # board forces High risk on its own (BOARD_MIN below).
+    "Board and ownership": (15, ["board_experience", "board_stability", "board_control", "board_oversight", "key_person"]),
 }
+BOARD_MIN = 6.0  # a board rating below this (in practice, two or more serious board concerns) forces High risk
 
 RISK_LEVELS = [(75, "Low"), (55, "Medium"), (0, "High")]
 
@@ -249,35 +252,58 @@ def litigation_rating(company: dict, facts: Facts) -> Metric:
     return Metric("litigation", None, max(rating, 1), shown)
 
 
-def governance_rating(company: dict, facts: Facts) -> Metric:
-    codes = {f.code for f in facts.flags}
+def board_metrics(company: dict, facts: Facts) -> dict[str, Metric]:
+    """Five ratings of the board, the people who make the company's decisions."""
+    from src.flags import RECORD_DATE, days_before_record
+
     rel = company["relationships"]
-    rating = 10
-    notes = []
-    if "control_change" in codes:
-        rating -= 3
-        notes.append("control changed in the last year")
-    elif "board_turnover" in codes:
-        rating -= 2
-        notes.append("several new directors")
+    directors = rel["directors"]
+    years_on_board = [days_before_record(d["appointedOn"]) / 365 for d in directors]
+    m: dict[str, Metric] = {}
+
+    # Experience: how long, on average, the directors have run the company.
+    avg = sum(years_on_board) / len(years_on_board)
+    exp = next((r for bound, r in [(10, 10), (5, 8), (3, 6), (1, 4)] if avg >= bound), 2)
+    m["board_experience"] = Metric("board_experience", avg, exp, f"directors' average time on the board {avg:.1f} years")
+
+    # Stability: share of the board appointed in the 12 months before the record date.
+    new = sum(1 for y in years_on_board if y <= 1)
+    share = new / len(directors)
+    stab = next((r for bound, r in [(0, 10), (0.2, 8), (0.4, 5), (0.6, 3)] if share <= bound), 1)
+    if any(f.code == "recent_rename" for f in facts.flags):
+        stab = max(stab - 1, 1)
+    m["board_stability"] = Metric("board_stability", share, stab,
+                                  f"{new} of {len(directors)} directors appointed in the last 12 months")  # fmt: skip
+
+    # Control: did a 25%+ owner join the board in the last year?
+    changed = any(f.code == "control_change" for f in facts.flags)
+    m["board_control"] = Metric("board_control", None, 2 if changed else 10,
+                                "a major owner joined the board in the last year" if changed else "no recent change of control")  # fmt: skip
+
+    # Independent oversight: is anyone on the board there to check the owners?
+    has_independent = any("independent" in d["designation"].lower() for d in directors)
+    if has_independent:
+        ovs, text = 10, "has an independent director"
+    else:
+        ovs, text = (5, "no independent director") if len(directors) >= 3 else (4, f"{len(directors)} directors, none independent")
+    m["board_oversight"] = Metric("board_oversight", None, ovs, text)
+
+    # Key-person dependence: how much rides on one owner.
     top = max(rel["shareholders"], key=lambda s: s["percentage"])
-    if top["type"] == "individual" and top["percentage"] >= 75:
-        rating -= 2
-        notes.append(f"one person owns {top['percentage']:g}%")
-    if "recent_rename" in codes:
-        rating -= 1
-        notes.append("renamed recently")
-    if not any("independent" in d["designation"].lower() for d in rel["directors"]):
-        rating -= 1
-        notes.append("no independent director")
-    return Metric("governance", None, max(rating, 1), ", ".join(notes) or "stable board, spread ownership")
+    if top["type"] == "company":
+        kp, text = 8, f"{top['percentage']:g}% owned by {top['name']} (decisions sit with the parent)"
+    else:
+        kp = 4 if top["percentage"] >= 75 else 7 if top["percentage"] >= 50 else 10
+        text = f"largest owner {top['name']} holds {top['percentage']:g}%"
+    m["key_person"] = Metric("key_person", top["percentage"] / 100, kp, text)
+    return m
 
 
 def scorecard(company: dict, facts: Facts) -> Scorecard:
     metrics = financial_metrics(company)
     metrics["audit"] = audit_rating(facts, bool(company["financials"]["years"]))
     metrics["litigation"] = litigation_rating(company, facts)
-    metrics["governance"] = governance_rating(company, facts)
+    metrics.update(board_metrics(company, facts))
 
     pillars = [Pillar(name, weight, [metrics[k] for k in keys if k in metrics]) for name, (weight, keys) in PILLARS.items()]
     scored = [p for p in pillars if p.points is not None]
@@ -285,6 +311,10 @@ def scorecard(company: dict, facts: Facts) -> Scorecard:
     total = 100 * sum(p.points for p in scored) / assessed if assessed >= 50 else None
 
     knockouts = [reason for code, reason in KNOCKOUTS.items() if any(f.code == code for f in facts.flags)]
+    board = next(p for p in pillars if p.name == "Board and ownership")
+    if board.rating is not None and board.rating < BOARD_MIN:
+        # Rule set by the project owner: the board makes the decisions, so a weak board means an unstable future.
+        knockouts.append(f"its board rates only {board.rating:.1f}/10, too weak to rely on the company's future decisions")
     if not company["financials"]["years"]:
         # Rule set by the project owner: without accounts there's nothing to evaluate strengths or weaknesses
         # against, and the audit rating is 1/10, so the company doesn't meet the minimum requirement to be a client.

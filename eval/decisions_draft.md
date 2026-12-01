@@ -91,3 +91,15 @@ be taken into account when choosing a main supplier or client.
 industry median on each key metric, an "industry leader" mark for the top scorer in an industry of 3 or more, and a
 business-model profile read from its accounts. Limits: peer groups here are 2–7 companies, and the record has no
 customer data, so customers are inferred from payment days and debt-recovery cases only.)*
+
+---
+
+## 8. (Added by you) The board is a primary decision factor
+
+**Your view:** when deciding on a company, take its board into account as a key metric, because the board makes the
+decisions. If the board scores low, the company's future isn't stable, so the board is a primary factor in the decision.
+
+*(Built into `src/score.py` and prompt v5: the board now carries 15 of the 100 points with five ratings of its own
+(directors' experience, board stability, change of control, independent oversight, key-person dependence), and a
+board rating below 6/10 forces High risk. That rule newly moved SYN-000029, SYN-000510 and SYN-001472 to High.
+In each, one person owns most of the company and either joined the board in the last year or sits on a two-person board.)*

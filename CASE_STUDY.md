@@ -30,17 +30,23 @@ The team vets companies before taking them on as suppliers or partners. They rea
 6. **Plain words, same shape every time.** Readers aren't all accountants. Ratios are explained in everyday words,
    and the layout never changes, so people learn where to look.
 
-Three decisions behind this, and why:
+Four decisions behind this, and why:
 
 - **Knockouts override the numbers.** Being wound up, a pending winding-up petition, an audit disclaimer, a
-  going-concern warning, negative equity, or no accounts at all force High risk. The data shows why: **6 of the 7
-  knockout companies that can be scored would *not* be High risk on their numbers alone**. SYN-001389 scores 75/100
-  (Low) and has a winding-up petition pending; SYN-000545 scores 73 and is already being wound up. Ratios alone would
+  going-concern warning, negative equity, no accounts at all, or a weak board force High risk. The data shows why:
+  **9 of the 11 knockout companies that can be scored would *not* be High risk on their numbers alone**. SYN-001389
+  scores 77/100 (Low) and has a winding-up petition pending; SYN-000545 scores 69 and is already being wound up. Ratios alone would
   wave them through. These events come from ISA 570 (going concern), ISA 705 (audit opinions) and the Companies Act 2016.
 - **No accounts means not eligible.** A company with no financial statements can't be evaluated for strengths or
   weaknesses, and with nothing audited its audit score is 1/10. So it doesn't meet the minimum requirement to be
   taken on as a client until it provides audited accounts. Three companies (SYN-000302, -000333, -001203) are 11–28
   years old with nothing on file.
+- **The board is a primary factor.** The board makes the company's decisions, so if it scores low, the company's
+  future isn't stable, however good the numbers are. It carries 15 of the 100 points, with five ratings (directors'
+  experience, board stability, change of control, independent oversight, key-person dependence), and a board rating
+  below 6/10 forces High risk. That rule moved three companies to High: SYN-000029 (a new 58% owner joined the board
+  in Nov 2025), SYN-000510 (the 97% owner joined in the last year) and SYN-001472 (a two-person board, one director
+  new, one owner holding 94%, no independent director).
 - **Being sued counts; suing doesn't.** Cases *against* the company (someone says it didn't pay or deliver) count
   against it. Cases it *brings* are mostly it chasing its own customers, so they're context, not a red flag.
 
@@ -67,9 +73,9 @@ the model turns it into a note a busy person can read.
 | Evaluation | `src/evaluate.py`, `src/judge.py` | See section 3. |
 
 **Scorecard areas (weight):** profitability and growth incl. ROE (15), cash flow (15), liquidity incl. net working
-capital (10), working capital and efficiency incl. asset turnover (10), debt incl. debt-to-equity and debt service
-cover (20), capital strength incl. Altman Z″ (10), audit (10), legal (5), board and ownership (5).
-**Result:** 19 Low, 13 Medium, 18 High (10 of them by knockout).
+capital (10), working capital and efficiency incl. asset turnover (5), debt incl. debt-to-equity and debt service
+cover (15), capital strength incl. Altman Z″ (10), audit (10), legal (5), **board and ownership (15)**.
+**Result:** 21 Low, 9 Medium, 20 High (14 of them by knockout).
 
 **The prompt versions**, each fixing what reading the last one showed:
 
@@ -80,9 +86,10 @@ cover (20), capital strength incl. Altman Z″ (10), audit (10), legal (5), boar
 | v2 | Fixes from reading v1 | v1 printed a template placeholder, leaked severity tags, said "no gaps" for 15-month-old accounts |
 | v3 | Plain-English analyst note; risk score up front; ratios explained in fixed everyday meanings; code adds the scorecard table | v1/v2 read like a form. The first v3 draft misread "liabilities 2.5× equity" as "owes more than it owns", so meanings are now given, not left to the model |
 | v4 | Industry view, the no-accounts rule, ROE / debt-to-equity / asset turnover, and naming the KPIs the record can't give | My own decisions on top of v3 |
+| v5 | The board as a primary factor: its own section in the note, 15 points, five ratings, and the below-6 rule | My decision: the board makes the decisions, so a weak board means an unstable future |
 
 **Run it:** `uv sync`, set `GEMINI_API_KEY` (and `GROQ_API_KEY` for the reviewer), then
-`uv run python -m src.summarise v4`, `uv run python -m src.evaluate`, `uv run python -m src.judge v4`.
+`uv run python -m src.summarise v5`, `uv run python -m src.evaluate`, `uv run python -m src.judge v5`.
 `just up` opens the viewer, where any two versions can be compared side by side.
 
 **Two detours, kept honest.** Gemini was overloaded on the first attempt (most calls returned 503), so the runs moved
