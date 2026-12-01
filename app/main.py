@@ -1,5 +1,6 @@
 """The viewer: shows each company's record next to the summaries your system wrote. It only reads files."""
 
+import json
 import re
 from pathlib import Path
 from typing import Literal
@@ -12,6 +13,8 @@ from pydantic.alias_generators import to_camel
 ROOT = Path(__file__).resolve().parent.parent
 COMPANIES = ROOT / "data" / "companies.jsonl"
 SUMMARIES = ROOT / "summaries"
+ASSESSMENT = ROOT / "eval" / "assessment.json"  # written by `uv run python -m src.pipeline`
+SCORES = ROOT / "eval" / "scores.json"  # written by `uv run python -m src.evaluate`
 
 
 class Model(BaseModel):
@@ -105,6 +108,12 @@ class SummaryLine(Model):
     summary: str
 
 
+class AssessmentHeadline(Model):
+    risk: str
+    score: float | None
+    decision: str
+
+
 class SummaryVersion(Model):
     summaries: dict[str, str]
     invalid_lines: list[int]
@@ -161,6 +170,41 @@ def get_version(version: str) -> SummaryVersion:
             continue
         summaries[row.registration_number] = row.summary
     return SummaryVersion(summaries=summaries, invalid_lines=invalid_lines)
+
+
+def read_json(path: Path) -> object:
+    if not path.is_file():
+        raise HTTPException(404, f"No {path.relative_to(ROOT)} yet: run `uv run python -m src.pipeline --no-llm`")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def assessment() -> dict[str, dict[str, object]]:
+    data = read_json(ASSESSMENT)
+    if not isinstance(data, dict):
+        raise HTTPException(500, "eval/assessment.json isn't an object")
+    return {str(k): v for k, v in data.items() if isinstance(v, dict)}
+
+
+@app.get("/api/assessment")
+def list_assessment() -> dict[str, AssessmentHeadline]:
+    """Risk, score and decision for every company, for the list on the left."""
+    return {reg: AssessmentHeadline.model_validate(a) for reg, a in assessment().items()}
+
+
+@app.get("/api/assessment/{registration_number}")
+def get_assessment(registration_number: str) -> dict[str, object]:
+    """The full scorecard, red flags, industry standing and decision for one company."""
+    found = assessment().get(registration_number)
+    if found is None:
+        raise HTTPException(404, f"No assessment for {registration_number}")
+    return found
+
+
+@app.get("/api/scores")
+def get_scores() -> list[object]:
+    """Automatic quality checks for each summary version."""
+    data = read_json(SCORES)
+    return data if isinstance(data, list) else []
 
 
 app.mount("/", StaticFiles(directory=ROOT / "app" / "static", html=True), name="static")

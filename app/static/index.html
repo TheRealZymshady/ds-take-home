@@ -30,11 +30,21 @@
   .summary ol { list-style: decimal; padding-left: 20px; }
   .version { margin: 0 0 8px; font-size: 12px; color: #616e7c; text-transform: uppercase; letter-spacing: 0.04em; }
   .warn { color: #b44d12; }
+  .badge { display: inline-block; border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 600; margin-right: 4px; white-space: nowrap; }
+  .r-High { background: #fde8e8; color: #9b1c1c; } .r-Medium { background: #fdf6b2; color: #723b13; } .r-Low { background: #def7ec; color: #03543f; }
+  .d-pref { background: #e1effe; color: #1e429f; } .d-no { background: #e5e7eb; color: #374151; }
+  .decision { border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; border: 1px solid #e4e7eb; background: #fff; }
+  .decision b { font-size: 16px; }
+  .heat { display: inline-block; min-width: 34px; text-align: center; border-radius: 4px; padding: 0 4px; }
+  .h-good { background: #def7ec; } .h-mid { background: #fdf6b2; } .h-bad { background: #fde8e8; }
+  .quality { font-size: 12px; color: #616e7c; margin: 0 0 8px; }
+  .sev-critical { color: #9b1c1c; font-weight: 600; } .sev-high { color: #b44d12; font-weight: 600; } .sev-watch { color: #616e7c; }
 </style>
 </head>
 <body>
 <aside>
   <input id="filter" placeholder="Filter companies">
+  <select id="decisionFilter"><option value="">All decisions</option></select>
   <ul id="companies"></ul>
 </aside>
 <main id="company"><p class="muted">Pick a company.</p></main>
@@ -79,10 +89,31 @@ function markdown(text) {
   return html;
 }
 
-let current = null, tab = "overview";
+let current = null, tab = "risk";
 const versions = {};
+let heads = {}, detail = null, scores = [];
+const heat = (r) => r == null ? "" : `<span class="heat ${r >= 7.5 ? "h-good" : r >= 5 ? "h-mid" : "h-bad"}">${num(r)}</span>`;
+const decisionClass = (d) => d.startsWith("Preferred") ? "d-pref" : d === "Not eligible" ? "d-no" : "";
 
 const tabs = {
+  risk: () => {
+    const a = detail;
+    if (!a) return `<p class="muted">No assessment yet. Run <code>uv run python -m src.pipeline --no-llm</code>, then refresh.</p>`;
+    const ind = a.industry;
+    let html = `<div class="decision"><span class="badge r-${esc(a.risk)}">${esc(a.risk)} risk</span>`
+      + `<span class="muted">${a.score == null ? "no overall score (not enough data)" : "score " + num(a.score) + "/100"}</span>`
+      + `<p style="margin:6px 0 0"><b>${esc(a.decision)}</b></p><p style="margin:4px 0 0">${esc(a.decision_reason)}</p></div>`;
+    html += `<h3>Looking ahead</h3><ul style="list-style:disc;padding-left:20px">${a.outlook.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>`;
+    if (a.knockouts.length) html += `<h3>Forced to High risk because</h3><ul style="list-style:disc;padding-left:20px">${a.knockouts.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>`;
+    html += `<h3>Scorecard</h3>` + table(["Area", "Weight", "Rating", "Based on"], a.pillars.map((p) => [esc(p.area), p.weight, heat(p.rating) || "n/a",
+      `<span style="text-align:left;display:block">${p.metrics.map((m) => `${esc(m.metric)} (${m.rating})`).join("; ") || "not in the record"}</span>`]));
+    html += `<h3>Red flags</h3>` + (a.flags.length ? `<ul>${a.flags.map((f) => `<li><span class="sev-${esc(f.severity)}">${esc(f.severity)}</span> ${esc(f.flag)}</li>`).join("")}</ul>` : `<p class="muted">None found in the record.</p>`);
+    html += `<h3>Against its industry</h3><p>${esc(ind.industry)}: ${ind.rank == null ? "not ranked (no accounts)" : `ranks ${ind.rank} of ${ind.peers}`}${ind.leader ? " · <b>industry leader</b>" : ""} <span class="muted">(small peer group, so indicative)</span></p>`;
+    if (ind.vs_median.length) html += table(["Metric", "This company", "Industry median", ""], ind.vs_median.map((v) => [esc(v.metric), esc(v.value), esc(v.median), v.side === "better" ? "better" : "worse"]));
+    html += `<h3>Business model, from the accounts</h3><p>${esc(ind.business_model.join(" "))}</p>`;
+    html += `<h3>Not assessable from the record</h3><ul style="list-style:disc;padding-left:20px">${a.not_assessable.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
+    return html;
+  },
   overview: (c) => {
     const p = c.profile, parents = c.relationships.shareholders.filter((s) => s.type === "company");
     return rows([["Registration number", esc(c.registrationNumber)], ["Status", esc(p.status)], ["Company type", esc(p.companyType)],
@@ -108,7 +139,7 @@ const tabs = {
     ? table(["Case", "Role", "Type", "Court", "Filed", "Status", "Claim"], c.litigation.cases.map((k) => [esc(k.caseNumber), esc(k.role), esc(k.caseType), esc(k.court), esc(k.filedOn), esc(k.status), money(k.claimAmount)]))
     : `<p class="muted">No court cases on record.</p>`,
 };
-const tabNames = { overview: "Overview & Relationships", directors: "Directors & Shareholders", financials: "Financials", litigation: "Litigation" };
+const tabNames = { risk: "Risk & decision", overview: "Overview & Relationships", directors: "Directors & Shareholders", financials: "Financials", litigation: "Litigation" };
 
 function renderCompany() {
   if (!current) return;
@@ -130,13 +161,17 @@ async function renderSummaries() {
     const data = await loadVersion(v);
     const text = current && data.summaries[current.registrationNumber];
     const warn = data.invalidLines.length ? `<p class="warn">Couldn't read line(s) ${data.invalidLines.join(", ")} of summaries/${esc(v)}.jsonl.</p>` : "";
-    out.push(`<div class="summary"><div class="version">${esc(v)}</div>${warn}${text ? markdown(text) : `<p class="muted">No summary for this company in this version.</p>`}</div>`);
+    const q = scores.find((s) => s.version === v);
+    const quality = q ? `<p class="quality">All ${q.companies} companies: ${Math.round(q.critical_recall * 100)}% critical and ${Math.round(q.high_recall * 100)}% high red flags caught, ${q.unsupported_numbers} numbers not in the record, ${Math.round(q.avg_words)} words on average.</p>` : "";
+    out.push(`<div class="summary"><div class="version">${esc(v)}</div>${quality}${warn}${text ? markdown(text) : `<p class="muted">No summary for this company in this version.</p>`}</div>`);
   }
   $("summaries").innerHTML = out.join("") || `<p class="muted">No summaries yet. Write one line per company to <code>summaries/&lt;version&gt;.jsonl</code>, then refresh.</p>`;
 }
 
 async function selectCompany(reg) {
   current = await (await fetch(`/api/companies/${encodeURIComponent(reg)}`)).json();
+  const r = await fetch(`/api/assessment/${encodeURIComponent(reg)}`);
+  detail = r.ok ? await r.json() : null;
   document.querySelectorAll("li.company").forEach((li) => li.classList.toggle("active", li.dataset.reg === reg));
   renderCompany();
   renderSummaries();
@@ -144,11 +179,21 @@ async function selectCompany(reg) {
 
 async function init() {
   const list = await (await fetch("/api/companies")).json();
-  $("companies").innerHTML = list.map((c) => `<li class="company" data-reg="${esc(c.registrationNumber)}">${esc(c.companyName)}<small>${esc(c.registrationNumber)} · ${esc(c.industry)}</small></li>`).join("");
+  const ar = await fetch("/api/assessment");
+  heads = ar.ok ? await ar.json() : {};
+  const sr = await fetch("/api/scores");
+  scores = sr.ok ? await sr.json() : [];
+  const badge = (reg) => { const h = heads[reg]; return h ? `<span class="badge r-${esc(h.risk)}">${esc(h.risk)}</span><span class="badge ${decisionClass(h.decision)}">${esc(h.decision.replace(" (main supplier candidate)", ""))}</span>` : ""; };
+  $("companies").innerHTML = list.map((c) => `<li class="company" data-reg="${esc(c.registrationNumber)}" data-decision="${esc(heads[c.registrationNumber]?.decision ?? "")}">${esc(c.companyName)}<small>${badge(c.registrationNumber)}${esc(c.registrationNumber)} · ${esc(c.industry)}</small></li>`).join("");
+  const decisions = [...new Set(Object.values(heads).map((h) => h.decision))].sort();
+  $("decisionFilter").innerHTML = `<option value="">All decisions</option>` + decisions.map((d) => `<option>${esc(d)}</option>`).join("");
   $("companies").querySelectorAll("li").forEach((li) => li.onclick = () => selectCompany(li.dataset.reg));
-  $("filter").oninput = (e) => $("companies").querySelectorAll("li").forEach((li) => li.hidden = !li.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
+  const applyFilters = () => $("companies").querySelectorAll("li").forEach((li) => li.hidden =
+    !li.textContent.toLowerCase().includes($("filter").value.toLowerCase()) || ($("decisionFilter").value && li.dataset.decision !== $("decisionFilter").value));
+  $("filter").oninput = $("decisionFilter").onchange = applyFilters;
   const vs = await (await fetch("/api/summaries")).json();
   $("versionA").innerHTML = vs.map((v) => `<option>${esc(v)}</option>`).join("") || `<option value="">none yet</option>`;
+  if (vs.length) $("versionA").value = vs[vs.length - 1];  // newest version first
   $("versionB").innerHTML = `<option value="">nothing</option>` + vs.map((v) => `<option>${esc(v)}</option>`).join("");
   $("versionA").onchange = $("versionB").onchange = renderSummaries;
   if (list.length) selectCompany(list[0].registrationNumber);
