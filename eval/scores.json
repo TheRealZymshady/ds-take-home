@@ -64,5 +64,16 @@
     "avg_words": 276.94,
     "attention_correct": 1.0,
     "dollar_sign": 0
+  },
+  {
+    "version": "v6",
+    "companies": 50,
+    "critical_recall": 1.0,
+    "high_recall": 0.9473684210526315,
+    "unsupported_numbers": 0,
+    "unsupported_rate": 0.0,
+    "avg_words": 323.46,
+    "attention_correct": 1.0,
+    "dollar_sign": 0
   }
 ]

@@ -50,3 +50,9 @@ wrong status for SYN-000545, wasn't flagged by the checker at all.
 The checker reported 4 missed flags and 1 unsupported number. By hand: 3 misses are real (SYN-000148's fall in equity,
 SYN-001212's judgment, SYN-001389's earlier petitions). For SYN-000545 the note does say two of its three directors
 are new, which covers the change. "Under RM100k" for a profit of RM96,805 is correct.
+
+## v6
+
+Checker: 3 missed flags. By hand: 2 are real (the earlier winding-up petitions for SYN-000545 and SYN-001389). For
+SYN-000545 the note does say two of its three directors were appointed in the last 12 months, which covers the change
+of control.
