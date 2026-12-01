@@ -50,7 +50,7 @@ On Mac or Linux with `just` installed, the same steps are `just setup`, `just as
 - **Decision:** the decision, the key numbers, what to watch, and red flags for one company.
 - **Scorecard:** each area rated out of 10. Click an area to see the figures behind it.
 - **Summary:** the written summary, with the numbers and a "check these first" list above it.
-- **Summary versions:** what each prompt version (v0 to v7) changed, and two versions side by side.
+- **Company record:** profile, directors and shareholders, financials and court cases, as filed.
 
 ## Writing new summaries (optional, needs a free Gemini key)
 

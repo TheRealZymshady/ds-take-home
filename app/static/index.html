@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Company vetting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-  /* Styled after a printed credit / due-diligence report: paper, ink, ruled lines, muted status inks. */
+  /* Formal corporate style: near-black on white, cool greys, one deep blue accent, muted status colours,
+     one neutral sans-serif throughout. Ruled lines and square corners, like a printed report. */
   :root {
-    --ink: #1c1b19; --muted: #6b675f; --line: #d8d4cb; --rule: #1c1b19; --bg: #f4f2ed; --card: #fffefb; --side: #ebe8e1;
-    --good: #2f6b3a; --good-bg: #eef3ec; --mid: #9a6b12; --mid-bg: #f6f0e2; --bad: #9b2f22; --bad-bg: #f6ebe8;
-    --pref: #23466e; --pref-bg: #ebf0f5; --grey: #5f5b53; --grey-bg: #ecebe7;
-    --serif: Georgia, "Times New Roman", serif; --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --ink: #141414; --muted: #5c636e; --line: #e2e5e9; --rule: #141414; --bg: #f5f6f8; --card: #ffffff; --side: #ffffff;
+    --good: #1e6b45; --good-bg: #edf5f0; --mid: #9a5b00; --mid-bg: #fbf3e6; --bad: #b3261e; --bad-bg: #fbeceb;
+    --pref: #1c4f8c; --pref-bg: #ebf1f8; --grey: #5c636e; --grey-bg: #eef0f2;
+    --serif: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; --sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 var(--sans); color: var(--ink); background: var(--bg);
@@ -19,31 +22,31 @@
 
   /* ---------- side index ---------- */
   nav.side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
-  .brand { padding: 20px 18px 4px; font: 700 18px/1.2 var(--serif); }
+  .brand { padding: 20px 18px 4px; font: 700 17px/1.2 var(--serif); letter-spacing: -0.01em; }
   .brand::after { content: "Supplier & partner vetting"; display: block; font: 12px var(--sans); color: var(--muted); margin-top: 3px; }
   .picker { padding: 12px 16px 12px; display: grid; gap: 6px; border-bottom: 1px solid var(--line); }
-  .picker input, .picker select { width: 100%; padding: 7px 9px; border-radius: 2px; border: 1px solid #bdb8ad; background: var(--card); }
+  .picker input, .picker select { width: 100%; padding: 7px 9px; border-radius: 2px; border: 1px solid #c4c9d0; background: var(--card); }
   .picker .row { display: grid; grid-template-columns: 1fr 34px 34px; gap: 4px; }
-  .picker button { border: 1px solid #bdb8ad; background: var(--card); border-radius: 2px; cursor: pointer; }
+  .picker button { border: 1px solid #c4c9d0; background: var(--card); border-radius: 2px; cursor: pointer; }
   .picker button:hover { background: #fff; border-color: var(--ink); }
   .current { margin: 12px 16px 6px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
-  .current .nm { font: 700 15px/1.3 var(--serif); }
+  .current .nm { font: 600 15px/1.3 var(--serif); }
   .current .meta { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--muted); }
-  .current .sc { margin-left: auto; font: 700 22px var(--serif); color: var(--ink); }
+  .current .sc { margin-left: auto; font: 600 22px var(--serif); color: var(--ink); }
   .navgroup { padding: 4px 8px 20px; }
   .navgroup h4 { margin: 14px 10px 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
   .navgroup button { display: flex; width: 100%; align-items: center; gap: 10px; text-align: left; background: none; border: 0; border-left: 3px solid transparent;
                      padding: 6px 10px; cursor: pointer; font-size: 14px; }
-  .navgroup button:hover { background: #e3dfd6; }
-  .navgroup button.on { border-left-color: var(--ink); font-weight: 700; background: var(--card); }
+  .navgroup button:hover { background: var(--bg); }
+  .navgroup button.on { border-left-color: var(--pref); font-weight: 600; background: var(--pref-bg); color: var(--pref); }
   .navgroup button .ct { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* ---------- page ---------- */
   main { overflow-y: auto; padding: 28px 36px 56px; min-width: 0; }
-  .pagetitle { font: 700 28px/1.15 var(--serif); margin: 0; }
+  .pagetitle { font: 600 26px/1.2 var(--serif); margin: 0; letter-spacing: -0.015em; }
   .pagesub { color: var(--muted); margin: 6px 0 22px; padding-bottom: 14px; border-bottom: 2px solid var(--rule); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 2px; padding: 18px 22px; min-width: 0; }
-  .card h2 { font: 700 17px/1.3 var(--serif); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 10px; }
+  .card h2 { font: 600 16px/1.3 var(--serif); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 10px; }
   .muted { color: var(--muted); } .small { font-size: 13px; }
   /* status: a small square of ink beside the word, as in printed reports */
   .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -56,14 +59,14 @@
   th { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--rule); }
   td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .scroll { overflow-x: auto; }
-  h3 { font: 700 15px var(--serif); margin: 20px 0 6px; }
+  h3 { font: 600 15px var(--serif); margin: 20px 0 6px; }
 
   /* ---------- decision ---------- */
   .banner { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--grey); padding: 18px 22px; margin-bottom: 20px; }
   .banner.Preferred { border-left-color: var(--pref); } .banner.Suitable { border-left-color: var(--good); } .banner.Acceptable { border-left-color: var(--mid); }
   .banner.Look { border-left-color: var(--bad); } .banner.Not { border-left-color: var(--grey); }
   .banner .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; color: var(--muted); }
-  .banner .decision { font: 700 30px/1.15 var(--serif); margin: 4px 0 8px; }
+  .banner .decision { font: 600 28px/1.2 var(--serif); margin: 4px 0 8px; letter-spacing: -0.015em; }
   .banner.Preferred .decision { color: var(--pref); } .banner.Suitable .decision { color: var(--good); } .banner.Acceptable .decision { color: var(--mid); }
   .banner.Look .decision { color: var(--bad); } .banner.Not .decision { color: var(--grey); }
   .banner .why { max-width: 80ch; }
@@ -73,7 +76,7 @@
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); background: var(--card); border: 1px solid var(--line); margin-bottom: 20px; }
   .tile { padding: 12px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; margin: 0 -1px -1px 0; }
   .tile .k { font-size: 12px; color: var(--muted); }
-  .tile .v { font: 700 26px/1.15 var(--serif); margin: 3px 0 3px; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .tile .v { font: 600 24px/1.2 var(--serif); margin: 3px 0 3px; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
   .tile .v small { font: 13px var(--sans); color: var(--muted); }
   .tile .s { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
   .tile .s::before { content: ""; width: 8px; height: 8px; background: var(--line); flex: none; }
@@ -102,9 +105,9 @@
   .bars summary:hover .name { text-decoration: underline; }
   .bars .name { font-weight: 600; font-size: 14px; }
   .bars .name small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
-  .bar { height: 8px; background: #ebe8e1; }
+  .bar { height: 8px; background: var(--grey-bg); }
   .bar i { display: block; height: 100%; }
-  .val { text-align: right; font: 700 18px var(--serif); font-variant-numeric: tabular-nums; }
+  .val { text-align: right; font: 600 17px var(--serif); font-variant-numeric: tabular-nums; }
   .val small { color: var(--muted); font: 12px var(--sans); }
   .metrics { display: grid; gap: 4px; padding: 0 0 12px 226px; }
   .metric { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; border-bottom: 1px dotted var(--line); padding: 2px 0; }
@@ -120,9 +123,9 @@
   @media (max-width: 900px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .count { padding: 14px 18px; cursor: pointer; border-right: 1px solid var(--line); border-bottom: 3px solid transparent; }
   .count:last-child { border-right: 0; }
-  .count:hover { background: #faf9f5; }
-  .count.on { border-bottom-color: var(--ink); background: #faf9f5; }
-  .count .v { font: 700 34px/1 var(--serif); }
+  .count:hover { background: var(--bg); }
+  .count.on { border-bottom-color: var(--pref); background: var(--pref-bg); }
+  .count .v { font: 600 32px/1 var(--serif); }
   .count .k { font-size: 13px; font-weight: 600; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
   .count .k::before { content: ""; width: 9px; height: 9px; background: currentColor; }
   .count.Preferred .v, .count.Preferred .k { color: var(--pref); } .count.Suitable .v, .count.Suitable .k { color: var(--good); }
@@ -130,33 +133,33 @@
   .count.Preferred, .count.Suitable, .count.Acceptable, .count.Look, .count.Not { background: var(--card); }
   .count.Preferred::before, .count.Suitable::before, .count.Acceptable::before, .count.Look::before, .count.Not::before { content: none; }
   .stack { display: flex; height: 6px; margin-bottom: 20px; }
-  .rowlink { cursor: pointer; } .rowlink:hover td { background: #faf9f5; }
-  .minibar { display: inline-block; width: 64px; height: 6px; background: #ebe8e1; vertical-align: middle; margin-right: 8px; }
+  .rowlink { cursor: pointer; } .rowlink:hover td { background: var(--bg); }
+  .minibar { display: inline-block; width: 64px; height: 6px; background: var(--grey-bg); vertical-align: middle; margin-right: 8px; }
   .minibar i { display: block; height: 100%; }
 
   /* compare */
-  .addcmp { border: 1px solid var(--ink); background: var(--card); border-radius: 2px; padding: 5px 12px; cursor: pointer; font-size: 13px; font-weight: 600; float: right; }
-  .addcmp:hover { background: var(--ink); color: var(--card); }
-  .addcmp.in { background: var(--ink); color: var(--card); }
+  .addcmp { border: 1px solid var(--pref); color: var(--pref); background: var(--card); border-radius: 2px; padding: 5px 12px; cursor: pointer; font-size: 13px; font-weight: 600; float: right; }
+  .addcmp:hover { background: var(--pref); color: #fff; }
+  .addcmp.in { background: var(--pref); color: #fff; }
   .cmpgrid td, .cmpgrid th { text-align: right; font-variant-numeric: tabular-nums; } .cmpgrid td:first-child, .cmpgrid th:first-child { text-align: left; color: var(--muted); width: 200px; }
   .cmpgrid th { text-transform: none; letter-spacing: 0; vertical-align: bottom; }
   .best { font-weight: 800; color: var(--good); }
   .best::after { content: " ◆"; font-size: 10px; }
   .worst { color: var(--bad); }
-  .cmpgrid .cbar { display: block; height: 4px; background: #ebe8e1; margin-top: 3px; }
+  .cmpgrid .cbar { display: block; height: 4px; background: var(--grey-bg); margin-top: 3px; }
   .cmpgrid .cbar i { display: block; height: 100%; margin-left: auto; }
   .remove { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 12px; text-decoration: underline; padding: 0; }
   input.pick { width: 16px; height: 16px; cursor: pointer; accent-color: var(--ink); }
   .checklist { margin: 0; padding: 0; list-style: none; counter-reset: c; }
   .checklist li { counter-increment: c; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--line); }
   .checklist li:last-child { border-bottom: 0; }
-  .checklist li::before { content: counter(c) "."; font: 700 14px var(--serif); color: var(--muted); }
+  .checklist li::before { content: counter(c) "."; font: 600 14px var(--serif); color: var(--muted); }
   .checklist .fig { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
 
   /* summary text: reads like a memo */
-  .summary { font: 16px/1.7 var(--serif); overflow-wrap: anywhere; max-width: 72ch; }
+  .summary { font: 15px/1.7 var(--sans); overflow-wrap: anywhere; max-width: 76ch; }
   .summary p { margin: 0 0 12px; } .summary ul, .summary ol { margin: 0 0 12px; padding-left: 22px; }
-  .vsel { padding: 3px 8px; border: 1px solid #bdb8ad; border-radius: 2px; font-size: 13px; background: var(--card); }
+  .vsel { padding: 3px 8px; border: 1px solid #c4c9d0; border-radius: 2px; font-size: 13px; background: var(--card); }
 </style>
 </head>
 <body>
@@ -194,17 +197,6 @@ const bandWord = (r) => r == null ? "n/a" : r >= 7.5 ? "Strong" : r >= 5 ? "Mode
 const bandColor = (r) => r == null ? "var(--line)" : r >= 7.5 ? "var(--good)" : r >= 5 ? "var(--mid)" : "var(--bad)";
 const bandBg = (r) => r == null ? "var(--grey-bg)" : r >= 7.5 ? "var(--good-bg)" : r >= 5 ? "var(--mid-bg)" : "var(--bad-bg)";
 
-// What each prompt version changed. v0 is the first attempt; the newest one is what the team would read.
-const VERSION_INFO = {
-  v0: "First attempt: “summarise this company” with the raw record",
-  v1: "Fixed layout, red flags worked out by code",
-  v2: "Bug fixes from reading v1",
-  v3: "Plain English, risk score up front",
-  v4: "Adds the industry view and the no-accounts rule",
-  v5: "Adds the board as a primary factor",
-  v6: "Adds the decision and a “looking ahead” section",
-  v7: "Short and direct: one line per aspect",
-};
 
 // Just enough Markdown for a summary. HTML is escaped first; the scorecard table code appends is dropped,
 // because the scorecard has its own page.
@@ -231,9 +223,8 @@ const PAGES = [
   ["Overview", [["portfolio", "Portfolio overview"], ["compare", "Compare companies"]]],
   ["This company", [["decision", "Decision"], ["scorecard", "Scorecard"], ["industry", "Industry & business model"], ["summary", "Summary"]]],
   ["Company record", [["profile", "Profile"], ["people", "Directors & shareholders"], ["financials", "Financials"], ["court", "Court cases"]]],
-  ["Method", [["versions", "Summary versions"]]],
 ];
-const state = { page: "decision", reg: null, company: null, detail: null, filter: "", version: null, cmpA: null, cmpB: null, compare: [] };
+const state = { page: "decision", reg: null, company: null, detail: null, filter: "", version: null, compare: [] };
 const MAX_COMPARE = 4;
 function toggleCompare(reg) {
   const i = state.compare.indexOf(reg);
@@ -242,7 +233,7 @@ function toggleCompare(reg) {
   else { state.compare.shift(); state.compare.push(reg); }  // keep the newest four
   renderNav();
 }
-let list = [], heads = {}, versions = [], scores = [];
+let list = [], heads = {}, versions = [];
 const cache = {};
 async function getJSON(url) { const r = await fetch(url); return r.ok ? r.json() : null; }
 async function summariesFor(v) { if (!v) return null; if (!cache[v]) cache[v] = await getJSON(`/api/summaries/${encodeURIComponent(v)}`); return cache[v]; }
@@ -371,27 +362,8 @@ function industryPage(a, c) {
 
 async function summaryPage(a, c) {
   const v = state.version, data = await summariesFor(v), text = data?.summaries?.[state.reg];
-  const q = scores.find((s) => s.version === v);
-  return head(c) + tiles(a, c) + checklist(a) + `<div class="card" style="max-width:900px"><h2>Summary <span class="tag Preferred">${esc(v || "none")}</span>
-    <span class="small muted" style="font-weight:400">${esc(VERSION_INFO[v] || "")}</span></h2>
-    ${q ? `<p class="small muted" style="margin:-4px 0 14px">Quality across all companies: <b>${Math.round(q.high_recall * 100)}%</b> of serious red flags mentioned · <b>${q.unsupported_numbers}</b> numbers not in the record · <b>${Math.round(q.avg_words)}</b> words on average.</p>` : ""}
+  return head(c) + tiles(a, c) + checklist(a) + `<div class="card" style="max-width:900px"><h2>Summary</h2>
     <div class="summary">${text ? markdown(text) : `<p class="muted">No summary for this company yet.</p>`}</div></div>`;
-}
-
-async function versionsPage() {
-  const rows = versions.map((v) => {
-    const q = scores.find((s) => s.version === v);
-    return [`<b>${esc(v)}</b>`, esc(VERSION_INFO[v] || ""), q ? `${Math.round(q.high_recall * 100)}%` : "–", q ? q.unsupported_numbers : "–", q ? Math.round(q.avg_words) : "–"];
-  });
-  const pick = (id, val) => `<select class="vsel" id="${id}">${versions.map((x) => `<option ${x === val ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>`;
-  const col = async (v, id) => {
-    const t = (await summariesFor(v))?.summaries?.[state.reg];
-    return `<div class="card"><h2>${pick(id, v)} <span class="small muted" style="font-weight:400">${esc(VERSION_INFO[v] || "")}</span></h2><div class="summary">${t ? markdown(t) : `<p class="muted">No summary in this version.</p>`}</div></div>`;
-  };
-  return `<h1 class="pagetitle">Summary versions</h1><p class="pagesub">Each version is an improved set of instructions to the AI, based on what reading the previous one showed. The newest is the one the team would read.</p>
-    <div class="card" style="margin-bottom:18px">${table(["Version", "What changed", "Serious flags mentioned", "Numbers not in record", "Avg words"], rows, [2, 3, 4])}</div>
-    <p class="small muted">Compare two versions for <b>${esc(state.company?.profile.companyName || "")}</b>:</p>
-    <div class="grid2">${await col(state.cmpA, "cmpA")}${await col(state.cmpB, "cmpB")}</div>`;
 }
 
 const record = {
@@ -480,7 +452,6 @@ async function render() {
   let html;
   if (state.page === "portfolio") html = portfolioPage();
   else if (state.page === "compare") html = await comparePage();
-  else if (state.page === "versions") html = await versionsPage();
   else if (!c) html = `<p class="muted">Pick a company on the left.</p>`;
   else if (record[state.page]) html = head(c) + `<div class="card"><h2>${recordTitles[state.page]}</h2>${record[state.page](c)}</div>`;
   else if (!a) html = head(c) + `<div class="card">No assessment yet. Run <code>uv run python -m src.pipeline --no-llm</code>, then refresh.</div>`;
@@ -497,9 +468,6 @@ async function render() {
   $("main").querySelectorAll(".remove").forEach((b) => b.onclick = () => { toggleCompare(b.dataset.reg); render(); });
   $("main").querySelectorAll(".open").forEach((b) => b.onclick = () => { state.page = "decision"; select(b.dataset.reg); });
   const clear = $("clear"); if (clear) clear.onclick = (e) => { e.preventDefault(); state.filter = ""; render(); };
-  const on = (id, fn) => { const el = $(id); if (el) el.onchange = fn; };
-  on("cmpA", (e) => { state.cmpA = e.target.value; render(); });
-  on("cmpB", (e) => { state.cmpB = e.target.value; render(); });
 }
 
 async function select(reg) {
@@ -517,10 +485,10 @@ function step(delta) {
 }
 
 async function init() {
-  [list, heads, versions, scores] = await Promise.all([getJSON("/api/companies"), getJSON("/api/assessment"), getJSON("/api/summaries"), getJSON("/api/scores")]);
-  list ||= []; heads ||= {}; versions ||= []; scores ||= [];
+  [list, heads, versions] = await Promise.all([getJSON("/api/companies"), getJSON("/api/assessment"), getJSON("/api/summaries")]);
+  list ||= []; heads ||= {}; versions ||= [];
   const newest = versions[versions.length - 1] || null;
-  state.version = newest; state.cmpA = versions[0] || null; state.cmpB = newest;
+  state.version = newest;  // the team reads the latest summary
   $("search").oninput = () => { renderPicker(); const first = $("company").value; if (first && first !== state.reg) select(first); };
   $("company").onchange = (e) => select(e.target.value);
   $("prev").onclick = () => step(-1);
