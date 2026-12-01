@@ -7,12 +7,12 @@ Why this exists (the project owner's reasoning, checked from an auditor's side i
 - A company with modest revenue can still be the strongest in its industry, which matters when choosing a *main*
   supplier or client.
 
-Decisions, best first:
-- Preferred (main supplier candidate): Low risk, a strong board (8+/10), and the best in its industry (of 3+).
-- Suitable: Low risk.
-- Acceptable with conditions: Medium risk. Go ahead only once the flagged points are checked.
-- Look closer: High risk. Don't take on without a closer review.
-- Not eligible: being wound up, or no financial statements at all.
+Recommendations, best first (standard credit and due-diligence wording):
+- Preferred counterparty: Low risk, a strong board (8+/10), and the best in its sector (of 3+). A main-supplier candidate.
+- Approve: Low risk.
+- Approve with conditions: Medium risk. Proceed only once the matters raised are resolved.
+- Refer for enhanced due diligence: High risk. Not to be taken on without an enhanced review.
+- Decline: being wound up, or no financial statements at all.
 """
 
 from dataclasses import dataclass
@@ -76,26 +76,27 @@ def decide(company: dict, facts: Facts, card: Scorecard, standing: Standing) -> 
     look = outlook(company, facts, card)
 
     if "status" in codes:
-        return Decision("Not eligible", "It is being wound up.", look)
+        return Decision("Decline", "The company is in liquidation (winding up).", look)
     if not company["financials"]["years"]:
-        return Decision("Not eligible", "There are no financial statements, so it can't be evaluated; it needs to "
-                        "provide audited accounts first.", look)  # fmt: skip
+        return Decision("Decline", "No financial statements are on record, so the company can't be assessed; audited "
+                        "accounts are required before it can be considered.", look)  # fmt: skip
     if card.risk == "High":
-        why = "; ".join(card.knockouts) if card.knockouts else f"its score is {card.total:.0f}/100"
-        return Decision("Look closer", f"High risk because {why}. Don't take it on without a closer review.", look)
+        why = "; ".join(card.knockouts) if card.knockouts else f"its risk score is {card.total:.0f}/100"
+        return Decision("Refer for enhanced due diligence", f"High risk because {why}. Not to be onboarded without an "
+                        "enhanced review.", look)  # fmt: skip
     if card.risk == "Medium":
-        return Decision("Acceptable with conditions", f"Medium risk ({card.total:.0f}/100): go ahead only once the "
-                        "flagged points are checked.", look)  # fmt: skip
+        return Decision("Approve with conditions", f"Medium risk ({card.total:.0f}/100): proceed only once the matters "
+                        "raised are resolved.", look)  # fmt: skip
 
     top_of_industry = standing.rank == 1 and standing.peers >= 3
     if board is not None and board >= STRONG_BOARD and top_of_industry:
-        return Decision("Preferred (main supplier candidate)",
-                        f"Low risk ({card.total:.0f}/100), a strong board ({board:.1f}/10), and the strongest of "
-                        f"{standing.peers} in {standing.industry} in this sample.", look)  # fmt: skip
+        return Decision("Preferred counterparty",
+                        f"Low risk ({card.total:.0f}/100), strong governance ({board:.1f}/10), and ranked first of "
+                        f"{standing.peers} in {standing.industry} in this sample: a main-supplier candidate.", look)  # fmt: skip
     held_back = []
     if not top_of_industry:
-        held_back.append("it isn't the strongest in its industry here")
+        held_back.append("it doesn't rank first in its sector here")
     if board is None or board < STRONG_BOARD:
-        held_back.append(f"its board rates {board:.1f}/10, below the 8 needed for a main supplier")
-    return Decision("Suitable", f"Low risk ({card.total:.0f}/100). Not a main-supplier pick because "
+        held_back.append(f"its governance rates {board:.1f}/10, below the 8 required for a preferred counterparty")
+    return Decision("Approve", f"Low risk ({card.total:.0f}/100). Not a preferred counterparty because "
                     + " and ".join(held_back) + ".", look)  # fmt: skip

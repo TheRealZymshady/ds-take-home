@@ -38,15 +38,15 @@ The team reads the summary first to decide one thing: **is this company worth a 
   court cases say more about what happens next. If the board changed recently, the summary says the numbers were
   earned under the old board.
 - **The best in an industry gets credit.** Low risk, a strong board (8+/10) and first place in its industry make a
-  company a **main supplier candidate**, even with modest revenue.
+  company a **preferred counterparty** (main-supplier candidate), even with modest revenue.
 - **Being sued counts. Suing doesn't.** Cases the company brings are usually it chasing its own customers.
 
-Every company ends with one decision: **Preferred** 8 · **Suitable** 13 · **Acceptable with conditions** 9 ·
-**Look closer** 15 · **Not eligible** 5.
+Every company ends with one recommendation: **Preferred counterparty** 8 · **Approve** 13 · **Approve with conditions** 9 ·
+**Refer for enhanced due diligence** 15 · **Decline** 5.
 
 **Checked from an auditor's side** (`eval/decisions_draft.md`, question 9): ISA 570 and ISA 240 support putting the
 board first. But a board change isn't automatically bad, and our board data only covers tenure, independence and
-ownership. That's why a weak board means "look closer", not "reject".
+ownership. That's why a weak board means "refer for enhanced due diligence", not "decline".
 
 ✏️ *Add your own view on the remaining questions in `eval/decisions_draft.md`, or delete the drafts you disagree with.*
 
@@ -65,7 +65,7 @@ level. Python does that, the same way every time.
 | Red flags | `src/flags.py` | Warning signs with their numbers. |
 | Scorecard | `src/score.py` | 26 measures rated 1–10, in 9 weighted areas, total out of 100. 75+ Low, 55–74 Medium, under 55 High. Rules and sources: `eval/health_score_standard.md`. |
 | Industry view | `src/industry.py` | Rank among peers, comparison with the industry median, business model from the accounts. |
-| Decision | `src/decision.py` | One of five decisions, plus a "looking ahead" read. |
+| Recommendation | `src/decision.py` | One of five recommendations (Preferred counterparty, Approve, Approve with conditions, Refer for enhanced due diligence, Decline), plus a forward-looking assessment. |
 | Prompts | `src/prompts.py` | v0 to v6. |
 | Runner | `src/summarise.py` | Calls the model, retries when busy, saves every response in `runs/`. |
 | Evaluation | `src/evaluate.py`, `src/judge.py` | Section 3. |

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Company vetting</title>
+<title>Counterparty due diligence</title>
 <style>
   /* Styled after a printed credit / due-diligence report: paper, ink, ruled lines, muted status inks. */
   :root {
@@ -20,7 +20,7 @@
   /* ---------- side index ---------- */
   nav.side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
   .brand { padding: 20px 18px 4px; font: 700 18px/1.2 var(--serif); }
-  .brand::after { content: "Supplier & partner vetting"; display: block; font: 12px var(--sans); color: var(--muted); margin-top: 3px; }
+  .brand::after { content: "Supplier and partner credit assessment"; display: block; font: 12px var(--sans); color: var(--muted); margin-top: 3px; }
   .picker { padding: 12px 16px 12px; display: grid; gap: 6px; border-bottom: 1px solid var(--line); }
   .picker input, .picker select { width: 100%; padding: 7px 9px; border-radius: 2px; border: 1px solid #bdb8ad; background: var(--card); }
   .picker .row { display: grid; grid-template-columns: 1fr 34px 34px; gap: 4px; }
@@ -28,7 +28,10 @@
   .picker button:hover { background: #fff; border-color: var(--ink); }
   .current { margin: 12px 16px 6px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
   .current .nm { font: 700 15px/1.3 var(--serif); }
-  .current .meta { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .current .meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; margin-top: 6px; font-size: 13px; color: var(--muted); align-items: end; }
+  .current .meta .tag { white-space: normal; }
+  .current .meta .rk { grid-column: 1; }
+  .current .sc { grid-column: 2; grid-row: 1 / span 2; }
   .current .sc { margin-left: auto; font: 700 22px var(--serif); color: var(--ink); }
   .navgroup { padding: 4px 8px 20px; }
   .navgroup h4 { margin: 14px 10px 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
@@ -93,7 +96,7 @@
 
   /* lists */
   ul.clean { list-style: none; margin: 0; padding: 0; }
-  ul.clean li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--line); }
   ul.clean li:last-child { border-bottom: 0; }
   .sev { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
   .sev.critical { color: var(--bad); } .sev.high { color: var(--mid); } .sev.watch { color: var(--muted); }
@@ -146,7 +149,7 @@
   .cmpgrid td, .cmpgrid th { text-align: right; font-variant-numeric: tabular-nums; } .cmpgrid td:first-child, .cmpgrid th:first-child { text-align: left; color: var(--muted); width: 200px; }
   .cmpgrid th { text-transform: none; letter-spacing: 0; vertical-align: bottom; }
   .best { font-weight: 800; color: var(--good); }
-  .best::after { content: " ◆"; font-size: 10px; }
+  .best .num::after { content: " ◆"; font-size: 10px; }
   .worst { color: var(--bad); }
   .cmpgrid .cbar { display: block; height: 4px; background: #ebe8e1; margin-top: 3px; }
   .cmpgrid .cbar i { display: block; height: 100%; margin-left: auto; }
@@ -166,7 +169,7 @@
 </head>
 <body>
 <nav class="side">
-  <div class="brand">Company vetting</div>
+  <div class="brand">Counterparty due diligence</div>
   <div class="picker">
     <input id="search" placeholder="Search a company…" aria-label="Search a company">
     <div class="row">
@@ -189,13 +192,17 @@ const num = (n) => n == null ? "–" : Number(n).toLocaleString("en-MY", { maxim
 const words = (key) => key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
 const table = (head, rows, numeric = []) => `<div class="scroll"><table><tr>${head.map((h, i) => `<th class="${numeric.includes(i) ? "n" : ""}">${h}</th>`).join("")}</tr>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${numeric.includes(i) ? "n" : ""}">${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
 
-const DECISIONS = ["Preferred (main supplier candidate)", "Suitable", "Acceptable with conditions", "Look closer", "Not eligible"];
+const DECISIONS = ["Preferred counterparty", "Approve", "Approve with conditions", "Refer for enhanced due diligence", "Decline"];
+// Recommendation -> colour class used throughout (blue, green, amber, red, grey).
+const DCLASS = { "Preferred counterparty": "Preferred", "Approve": "Suitable", "Approve with conditions": "Acceptable",
+                 "Refer for enhanced due diligence": "Look", "Decline": "Not" };
 const DCOLOR = { Preferred: "var(--pref)", Suitable: "var(--good)", Acceptable: "var(--mid)", Look: "var(--bad)", Not: "var(--grey)" };
-const dclass = (d) => (d || "").split(" ")[0];
-const dshort = (d) => (d || "").replace(" (main supplier candidate)", "");
+const dclass = (d) => DCLASS[d] || "Not";
+const dshort = (d) => d || "";
+const SEVERITY = { critical: "Critical", high: "Significant", watch: "Observation" };
 const RISK = { Low: "good", Medium: "mid", High: "bad" };
 const band = (r) => r == null ? "" : r >= 7.5 ? "good" : r >= 5 ? "mid" : "bad";
-const bandWord = (r) => r == null ? "n/a" : r >= 7.5 ? "Strong" : r >= 5 ? "Moderate" : "Weak";
+const bandWord = (r) => r == null ? "n/a" : r >= 7.5 ? "Strong" : r >= 5 ? "Adequate" : "Weak";
 const bandColor = (r) => r == null ? "var(--line)" : r >= 7.5 ? "var(--good)" : r >= 5 ? "var(--mid)" : "var(--bad)";
 const bandBg = (r) => r == null ? "var(--grey-bg)" : r >= 7.5 ? "var(--good-bg)" : r >= 5 ? "var(--mid-bg)" : "var(--bad-bg)";
 
@@ -222,9 +229,9 @@ function markdown(text) {
 }
 
 const PAGES = [
-  ["Overview", [["portfolio", "Portfolio overview"], ["compare", "Compare companies"]]],
-  ["This company", [["decision", "Decision"], ["scorecard", "Scorecard"], ["industry", "Industry & business model"], ["summary", "Summary"]]],
-  ["Company record", [["profile", "Profile"], ["people", "Directors & shareholders"], ["financials", "Financials"], ["court", "Court cases"]]],
+  ["Portfolio", [["portfolio", "Portfolio summary"], ["compare", "Peer comparison"]]],
+  ["Counterparty assessment", [["decision", "Recommendation"], ["scorecard", "Risk scorecard"], ["industry", "Sector benchmarking"], ["summary", "Analyst summary"]]],
+  ["Company records", [["profile", "Corporate profile"], ["people", "Directors and shareholding"], ["financials", "Financial statements"], ["court", "Litigation"]]],
 ];
 const state = { page: "decision", reg: null, company: null, detail: null, filter: "", version: null, compare: [] };
 const MAX_COMPARE = 4;
@@ -256,7 +263,7 @@ function renderCurrent() {
   const h = heads[state.reg];
   if (!state.company || !h) { $("current").innerHTML = ""; return; }
   $("current").innerHTML = `<div class="nm">${esc(state.company.profile.companyName)}</div>
-    <div class="meta"><span class="tag ${dclass(h.decision)}">${esc(dshort(h.decision))}</span><span>${esc(h.risk)} risk</span>
+    <div class="meta"><span class="tag ${dclass(h.decision)}">${esc(dshort(h.decision))}</span><span class="rk">${esc(h.risk)} risk</span>
     <span class="sc">${h.score == null ? "n/a" : Math.round(h.score)}</span></div>`;
 }
 
@@ -281,10 +288,10 @@ function portfolioPage() {
       <td><span class="tag ${({ Low: "Suitable", Medium: "Acceptable", High: "Look" })[h.risk] || "Not"}">${esc(h.risk)}</span></td>
       <td class="n"><span class="minibar">${s == null ? "" : `<i style="width:${s}%;background:${bandColor(s / 10)}"></i>`}</span><b>${s == null ? "n/a" : Math.round(s)}</b></td></tr>`;
   }).join("");
-  return `<h1 class="pagetitle">Portfolio overview</h1><p class="pagesub">All ${list.length} companies by decision. Click a number to filter, a company to open it, or tick up to ${MAX_COMPARE} to compare them side by side.</p>
+  return `<h1 class="pagetitle">Portfolio summary</h1><p class="pagesub">${list.length} counterparties by recommendation. Select a figure to filter, a company to open its assessment, or tick up to ${MAX_COMPARE} for a peer comparison.</p>
     <div class="counts">${cards}</div><div class="stack">${stack}</div>
     <div class="card">${state.filter ? `<p class="small" style="margin-top:0">Showing <b>${esc(dshort(state.filter))}</b> · <a href="#" id="clear">show all</a></p>` : ""}
-    <div class="scroll"><table><tr><th title="Tick to compare">Compare</th><th>Company</th><th>Industry</th><th>Decision</th><th>Risk</th><th class="n">Score /100</th></tr>${rows}</table></div></div>`;
+    <div class="scroll"><table><tr><th title="Tick to compare">Compare</th><th>Counterparty</th><th>Sector</th><th>Recommendation</th><th>Risk rating</th><th class="n">Risk score /100</th></tr>${rows}</table></div></div>`;
 }
 
 function tiles(a, c) {
@@ -294,24 +301,24 @@ function tiles(a, c) {
   const tile = (k, v, s, cls) => `<div class="tile ${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
   const out = [];
   const s = a.score;
-  out.push(`<div class="tile ${RISK[a.risk]}"><div class="k">Score</div><div class="v">${s == null ? "n/a" : `${Math.round(s)}<small> /100</small>`}</div>
-    ${s == null ? `<div class="s">Not enough data</div>` : `<div class="track"><div class="marker" style="left:${s}%"></div></div><div class="s muted" style="font-weight:400">${a.knockouts.length ? "On the numbers alone" : "55 Medium · 75 Low"}</div>`}</div>`);
-  out.push(tile("Risk", esc(a.risk), a.knockouts.length ? "Forced by a knockout" : "From the score", RISK[a.risk]));
-  out.push(tile("Board", board == null ? "n/a" : `${board.toFixed(1)}<small> /10</small>`, `${bandWord(board)} · key factor`, band(board)));
-  out.push(tile("Red flags", `${crit + high}`, crit ? `${crit} critical, ${high} high` : high ? `${high} high` : "None serious", crit ? "bad" : high ? "mid" : "good"));
+  out.push(`<div class="tile ${RISK[a.risk]}"><div class="k">Risk score</div><div class="v">${s == null ? "n/a" : `${Math.round(s)}<small> /100</small>`}</div>
+    ${s == null ? `<div class="s">Insufficient data</div>` : `<div class="track"><div class="marker" style="left:${s}%"></div></div><div class="s muted" style="font-weight:400">${a.knockouts.length ? "Before overriding factors" : "55 Medium · 75 Low"}</div>`}</div>`);
+  out.push(tile("Risk rating", esc(a.risk), a.knockouts.length ? "Set by an overriding factor" : "Per risk score", RISK[a.risk]));
+  out.push(tile("Governance (board)", board == null ? "n/a" : `${board.toFixed(1)}<small> /10</small>`, `${bandWord(board)} · primary factor`, band(board)));
+  out.push(tile("Adverse findings", `${crit + high}`, crit ? `${crit} critical, ${high} significant` : high ? `${high} significant` : "None material", crit ? "bad" : high ? "mid" : "good"));
   const ind = a.industry;
-  out.push(tile("Industry rank", ind.rank == null ? "n/a" : `${ind.rank}<small> of ${ind.peers}</small>`, ind.leader ? "Industry leader" : esc(ind.industry), ind.leader ? "info" : ind.rank == null ? "" : ind.rank <= Math.ceil(ind.peers / 2) ? "good" : "mid"));
+  out.push(tile("Sector ranking", ind.rank == null ? "n/a" : `${ind.rank}<small> of ${ind.peers}</small>`, ind.leader ? "Sector leader" : esc(ind.industry), ind.leader ? "info" : ind.rank == null ? "" : ind.rank <= Math.ceil(ind.peers / 2) ? "good" : "mid"));
   if (last) {
     const st = last.statements, growth = first && first !== last && first.statements.revenue ? st.revenue / first.statements.revenue - 1 : null;
-    out.push(tile(`Revenue FY${last.financialYear}`, rmShort(st.revenue), growth == null ? "One year only" : `${growth >= 0 ? "▲" : "▼"} ${Math.abs(growth * 100).toFixed(0)}% since FY${first.financialYear}`, growth == null ? "" : growth >= 0 ? "good" : "bad"));
-    out.push(tile("Profit after tax", rmShort(st.profitAfterTax), st.profitAfterTax >= 0 ? "Profitable" : "Loss-making", st.profitAfterTax >= 0 ? "good" : "bad"));
-    out.push(tile("Cash", rmShort(st.cash), st.operatingCashFlow >= 0 ? `+${rmShort(st.operatingCashFlow)} from operations` : `${rmShort(-st.operatingCashFlow)} burned`, st.operatingCashFlow >= 0 ? "good" : "bad"));
+    out.push(tile(`Revenue FY${last.financialYear}`, rmShort(st.revenue), growth == null ? "Single year on record" : `${growth >= 0 ? "▲" : "▼"} ${Math.abs(growth * 100).toFixed(0)}% since FY${first.financialYear}`, growth == null ? "" : growth >= 0 ? "good" : "bad"));
+    out.push(tile("Profit after tax (PAT)", rmShort(st.profitAfterTax), st.profitAfterTax >= 0 ? "Profit-making" : "Loss-making", st.profitAfterTax >= 0 ? "good" : "bad"));
+    out.push(tile("Cash and equivalents", rmShort(st.cash), st.operatingCashFlow >= 0 ? `Operating cash flow +${rmShort(st.operatingCashFlow)}` : `Operating cash flow -${rmShort(-st.operatingCashFlow)}`, st.operatingCashFlow >= 0 ? "good" : "bad"));
     const de = st.totalEquity > 0 ? st.borrowings / st.totalEquity : null;
-    out.push(tile("Debt-to-equity", de == null ? "n/a" : de.toFixed(2), de == null ? "Negative equity" : de <= 0.5 ? "Low debt" : de <= 1.5 ? "Moderate debt" : "High debt", de == null ? "bad" : de <= 0.5 ? "good" : de <= 1.5 ? "mid" : "bad"));
+    out.push(tile("Gearing (debt/equity)", de == null ? "n/a" : `${de.toFixed(2)}<small>x</small>`, de == null ? "Negative equity" : de <= 0.5 ? "Low gearing" : de <= 1.5 ? "Moderate gearing" : "High gearing", de == null ? "bad" : de <= 0.5 ? "good" : de <= 1.5 ? "mid" : "bad"));
     const dscr = last.ratiosAndMetrics.capitalStructure.debtServiceCoverageRatio;
-    out.push(tile("Debt service cover", dscr == null ? "n/a" : `${dscr.toFixed(2)}<small>x</small>`, dscr == null ? "" : dscr >= 1.25 ? "Covers its debt" : dscr >= 1 ? "Only just covers it" : "Can't cover its debt", dscr == null ? "" : dscr >= 1.25 ? "good" : dscr >= 1 ? "mid" : "bad"));
+    out.push(tile("Debt service cover (DSCR)", dscr == null ? "n/a" : `${dscr.toFixed(2)}<small>x</small>`, dscr == null ? "" : dscr >= 1.25 ? "Adequate cover" : dscr >= 1 ? "Marginal cover" : "Insufficient cover", dscr == null ? "" : dscr >= 1.25 ? "good" : dscr >= 1 ? "mid" : "bad"));
   } else {
-    out.push(tile("Financial statements", "None", "Can't be evaluated", "bad"));
+    out.push(tile("Financial statements", "None filed", "Cannot be assessed", "bad"));
   }
   // An even grid: 10 figures in two rows of 5, or 6 in two rows of 3.
   const cols = out.length % 5 === 0 ? 5 : out.length % 4 === 0 ? 4 : 3;
@@ -319,14 +326,14 @@ function tiles(a, c) {
 }
 
 function banner(a) {
-  const knock = a.knockouts.length ? `<div class="knock"><b>Forced to High risk:</b> ${a.knockouts.map(esc).join("; ")}</div>` : "";
-  return `<section class="banner ${dclass(a.decision)}"><div class="label">Decision</div><div class="decision">${esc(a.decision)}</div><div class="why">${esc(a.decision_reason)}</div>${knock}</section>`;
+  const knock = a.knockouts.length ? `<div class="knock"><b>Overriding factor:</b> ${a.knockouts.map(esc).join("; ")}</div>` : "";
+  return `<section class="banner ${dclass(a.decision)}"><div class="label">Recommendation</div><div class="decision">${esc(a.decision)}</div><div class="why">${esc(a.decision_reason)}</div>${knock}</section>`;
 }
 
 function flagsCard(a) {
   const order = { critical: 0, high: 1, watch: 2 };
   const flags = a.flags.slice().sort((x, y) => order[x.severity] - order[y.severity]);
-  return `<div class="card"><h2>Red flags</h2>${flags.length ? `<ul class="clean">${flags.map((f) => `<li><span class="sev ${esc(f.severity)}">${esc(f.severity)}</span><span>${esc(f.flag)}</span></li>`).join("")}</ul>` : `<p class="muted" style="margin:0">Nothing in the record stands out.</p>`}</div>`;
+  return `<div class="card"><h2>Adverse findings</h2>${flags.length ? `<ul class="clean">${flags.map((f) => `<li><span class="sev ${esc(f.severity)}">${esc(SEVERITY[f.severity] || f.severity)}</span><span>${esc(f.flag)}</span></li>`).join("")}</ul>` : `<p class="muted" style="margin:0">No adverse findings in the record.</p>`}</div>`;
 }
 
 function head(c) {
@@ -335,38 +342,38 @@ function head(c) {
 }
 
 function decisionPage(a, c) {
-  return head(c) + banner(a) + tiles(a, c) + `<div class="grid2"><div class="card"><h2>Looking ahead</h2><ul class="ahead">${a.outlook.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></div>${flagsCard(a)}</div>`;
+  return head(c) + banner(a) + tiles(a, c) + `<div class="grid2"><div class="card"><h2>Forward-looking assessment</h2><ul class="ahead">${a.outlook.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></div>${flagsCard(a)}</div>`;
 }
 
 function scorecardPage(a, c) {
   const rows = a.pillars.map((p) => {
     const r = p.rating;
-    return `<details><summary><div class="name">${esc(p.area)}${p.area.startsWith("Board") ? `<span class="primary">primary</span>` : ""}<small>weight ${p.weight} of 100 · ${bandWord(r)}</small></div>
+    return `<details><summary><div class="name">${esc(p.area)}${p.area.startsWith("Board") ? `<span class="primary">primary factor</span>` : ""}<small>weight ${p.weight} of 100 · ${bandWord(r)}</small></div>
       <div class="bar"><i style="width:${r == null ? 0 : r * 10}%;background:${bandColor(r)}"></i></div>
       <div class="val">${r == null ? `<small>n/a</small>` : `${r.toFixed(1)}<small> /10</small>`}</div></summary>
       <div class="metrics">${p.metrics.map((m) => `<div class="metric"><span>${esc(m.metric)}</span><span class="pill" style="color:${bandColor(m.rating)}">${m.rating}</span></div>`).join("") || `<span class="small muted">Not in the record.</span>`}</div></details>`;
   }).join("");
   const total = a.score == null ? "n/a" : `${Math.round(a.score)} /100`;
-  return head(c) + `<div class="card"><h2>Scorecard · ${total} · ${esc(a.risk)} risk <span class="small muted" style="font-weight:400">· click an area to see the figures behind it</span></h2>
+  return head(c) + `<div class="card"><h2>Risk scorecard · ${total} · ${esc(a.risk)} risk <span class="small muted" style="font-weight:400">· select an area to see the underlying measures</span></h2>
     <div class="bars">${rows}</div><p class="small muted" style="margin:12px 0 0">Bars: green 7.5+ strong · amber 5–7.4 moderate · red under 5 weak.
-    Not in the record: ${a.not_assessable.map((n) => esc(n.split(" (")[0])).join(" · ")}.</p></div>`;
+    Outside the scope of the record: ${a.not_assessable.map((n) => esc(n.split(" (")[0])).join(" · ")}.</p></div>`;
 }
 
 function industryPage(a, c) {
   const ind = a.industry;
   const rows = ind.vs_median.map((v) => [esc(v.metric), `<b>${esc(v.value)}</b>`, esc(v.median), v.side === "better" ? `<span class="up">▲ better</span>` : `<span class="down">▼ worse</span>`]);
   return head(c) + `<div class="tiles cols-3">
-      <div class="tile ${ind.leader ? "info" : ""}"><div class="k">Rank in ${esc(ind.industry)}</div><div class="v">${ind.rank == null ? "n/a" : `${ind.rank}<small> of ${ind.peers}</small>`}</div><div class="s">${ind.leader ? "Industry leader" : "Small peer group, indicative"}</div></div>
-      <div class="tile good"><div class="k">Better than median on</div><div class="v">${ind.vs_median.filter((v) => v.side === "better").length}<small> metrics</small></div></div>
-      <div class="tile bad"><div class="k">Worse than median on</div><div class="v">${ind.vs_median.filter((v) => v.side !== "better").length}<small> metrics</small></div></div></div>
-    <div class="grid2"><div class="card"><h2>Against the industry median</h2>${rows.length ? `<div class="cmp">${table(["Metric", "This company", "Median", ""], rows, [1, 2])}</div>` : `<p class="muted">No accounts to compare.</p>`}</div>
-    <div class="card"><h2>Business model, from the accounts</h2><ul class="ahead">${ind.business_model.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-    <p class="small muted" style="margin:12px 0 0">The record has no customer data, so customers are read from payment days and court cases only.</p></div></div>`;
+      <div class="tile ${ind.leader ? "info" : ""}"><div class="k">Ranking in ${esc(ind.industry)}</div><div class="v">${ind.rank == null ? "n/a" : `${ind.rank}<small> of ${ind.peers}</small>`}</div><div class="s">${ind.leader ? "Sector leader" : "Small peer group; indicative"}</div></div>
+      <div class="tile good"><div class="k">Above sector median</div><div class="v">${ind.vs_median.filter((v) => v.side === "better").length}<small> measures</small></div></div>
+      <div class="tile bad"><div class="k">Below sector median</div><div class="v">${ind.vs_median.filter((v) => v.side !== "better").length}<small> measures</small></div></div></div>
+    <div class="grid2"><div class="card"><h2>Benchmark against sector median</h2>${rows.length ? `<div class="cmp">${table(["Measure", "Counterparty", "Sector median", ""], rows, [1, 2])}</div>` : `<p class="muted">No financial statements to benchmark.</p>`}</div>
+    <div class="card"><h2>Business profile (derived from financial statements)</h2><ul class="ahead">${ind.business_model.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+    <p class="small muted" style="margin:12px 0 0">The record contains no customer data; the customer profile is inferred from receivable days and debt-recovery litigation only.</p></div></div>`;
 }
 
 async function summaryPage(a, c) {
   const v = state.version, data = await summariesFor(v), text = data?.summaries?.[state.reg];
-  return head(c) + tiles(a, c) + checklist(a) + `<div class="card" style="max-width:900px"><h2>Summary</h2>
+  return head(c) + tiles(a, c) + checklist(a) + `<div class="card" style="max-width:900px"><h2>Analyst summary</h2>
     <div class="summary">${text ? markdown(text) : `<p class="muted">No summary for this company yet.</p>`}</div></div>`;
 }
 
@@ -374,7 +381,7 @@ const record = {
   profile: (c) => {
     const p = c.profile, parents = c.relationships.shareholders.filter((s) => s.type === "company");
     return table(["", ""], [["Status", esc(p.status)], ["Company type", esc(p.companyType)], ["Incorporated", esc(p.incorporationDate)],
-      ["Industry", esc(p.industry)], ["Registered in", esc(p.state)], ["Business", esc(p.natureOfBusiness)], ["Share capital", money(p.shareCapital)],
+      ["Sector", esc(p.industry)], ["Registered office (state)", esc(p.state)], ["Principal activity", esc(p.natureOfBusiness)], ["Share capital", money(p.shareCapital)],
       ["Former names", p.formerNames.map((f) => `${esc(f.name)} (until ${esc(f.changedOn)})`).join("<br>") || "None"],
       ["Corporate shareholders", parents.map((s) => `${esc(s.name)}, ${num(s.percentage)}%`).join("<br>") || "None"]]);
   },
@@ -395,60 +402,60 @@ const record = {
     ? table(["Case", "Role", "Type", "Status", "Filed", "Claim"], c.litigation.cases.map((k) => [esc(k.caseNumber), esc(k.role), esc(k.caseType), esc(k.status), esc(k.filedOn), money(k.claimAmount)]), [5])
     : `<p class="muted">No court cases on record.</p>`,
 };
-const recordTitles = { profile: "Profile", people: "Directors & shareholders", financials: "Financials", court: "Court cases" };
+const recordTitles = { profile: "Corporate profile", people: "Directors and shareholding", financials: "Financial statements", court: "Litigation" };
 
 // The few things to check first, each with its number, most serious first.
 function checklist(a) {
   const items = [];
-  a.knockouts.forEach((k) => items.push([`Forced to High risk: ${k}`, "knockout", "var(--bad)"]));
+  a.knockouts.forEach((k) => items.push([`Overriding factor: ${k}`, "overriding", "var(--bad)"]));
   // A critical flag that a knockout already covers isn't listed twice.
   const same = [[/wound up/i, /status is/i], [/going concern/i, /going concern/i], [/petition against it is pending/i, /still pending/i],
                 [/disclaim/i, /disclaimer/i], [/negative equity/i, /negative equity/i]];
   const covered = (flag) => same.some(([k, f]) => f.test(flag) && a.knockouts.some((x) => k.test(x)));
   a.flags.filter((f) => f.severity === "critical" && !covered(f.flag)).forEach((f) => items.push([f.flag, "critical", "var(--bad)"]));
-  a.flags.filter((f) => f.severity === "high").forEach((f) => items.push([f.flag, "high", "var(--mid)"]));
-  a.pillars.filter((p) => p.rating != null && p.rating < 5).forEach((p) => items.push([`${p.area} is weak`, `${p.rating.toFixed(1)}/10`, "var(--bad)"]));
+  a.flags.filter((f) => f.severity === "high").forEach((f) => items.push([f.flag, "significant", "var(--mid)"]));
+  a.pillars.filter((p) => p.rating != null && p.rating < 5).forEach((p) => items.push([`${p.area}: below the adequate threshold`, `${p.rating.toFixed(1)}/10`, "var(--bad)"]));
   const shown = items.slice(0, 8);
-  return `<div class="card" style="margin-bottom:18px"><h2>Check these first <span class="small muted" style="font:13px var(--sans)">${items.length} item${items.length === 1 ? "" : "s"}, most serious first</span></h2>
+  return `<div class="card" style="margin-bottom:18px"><h2>Key matters for review <span class="small muted" style="font:13px var(--sans)">${items.length} matter${items.length === 1 ? "" : "s"}, in order of significance</span></h2>
     ${shown.length ? `<ol class="checklist">${shown.map(([t, fig, bg]) => `<li><span>${esc(t)}</span><span class="fig" style="color:${bg}">${esc(fig)}</span></li>`).join("")}</ol>`
-      : `<p class="muted" style="margin:0">Nothing serious to check: no knockouts, no serious red flags, and no area below 5/10.</p>`}</div>`;
+      : `<p class="muted" style="margin:0">No key matters: no overriding factors, no critical or significant findings, and no area below 5/10.</p>`}</div>`;
 }
 
 // Side-by-side comparison. Each row highlights the best value, so the difference shows at a glance.
 async function comparePage() {
-  if (!state.compare.length) return `<h1 class="pagetitle">Compare companies</h1><p class="pagesub">Nothing to compare yet.</p>
-    <div class="card">Tick up to ${MAX_COMPARE} companies in <b>Portfolio overview</b>, or press <b>+ Add to comparison</b> on any company page.</div>`;
+  if (!state.compare.length) return `<h1 class="pagetitle">Peer comparison</h1><p class="pagesub">No counterparties selected.</p>
+    <div class="card">Tick up to ${MAX_COMPARE} counterparties in <b>Portfolio summary</b>, or select <b>+ Add to comparison</b> on any assessment.</div>`;
   const data = await Promise.all(state.compare.map(async (reg) => [reg, await getJSON(`/api/companies/${encodeURIComponent(reg)}`), await getJSON(`/api/assessment/${encodeURIComponent(reg)}`)]));
   const cols = data.filter(([, c, a]) => c && a);
   const latest = (c) => { const y = c.financials.years; return y.length ? y[y.length - 1] : null; };
   const pick = { high: (vals) => Math.max(...vals), low: (vals) => Math.min(...vals) };
   // row: label, value getter, display, which is best ("high" | "low" | null)
   const rows = [
-    ["Decision", (c, a) => DECISIONS.indexOf(a.decision), (c, a) => `<span class="tag ${dclass(a.decision)}">${esc(dshort(a.decision))}</span>`, "low"],
-    ["Risk", (c, a) => ({ Low: 0, Medium: 1, High: 2 })[a.risk], (c, a) => esc(a.risk), "low"],
-    ["Score /100", (c, a) => a.score, (c, a) => a.score == null ? "n/a" : Math.round(a.score), "high"],
-    ["Board /10", (c, a) => a.pillars.find((p) => p.area.startsWith("Board"))?.rating, (c, a) => (a.pillars.find((p) => p.area.startsWith("Board"))?.rating ?? 0).toFixed(1), "high"],
-    ["Serious red flags", (c, a) => a.flags.filter((f) => f.severity !== "watch").length, (c, a) => a.flags.filter((f) => f.severity !== "watch").length, "low"],
-    ["Industry rank", (c, a) => a.industry.rank == null ? null : a.industry.rank / a.industry.peers, (c, a) => a.industry.rank == null ? "n/a" : `${a.industry.rank} of ${a.industry.peers} ${esc(a.industry.industry)}`, "low"],
-    ["Revenue", (c) => latest(c)?.statements.revenue, (c) => rmShort(latest(c)?.statements.revenue), "high"],
-    ["Profit after tax", (c) => latest(c)?.statements.profitAfterTax, (c) => rmShort(latest(c)?.statements.profitAfterTax), "high"],
-    ["Cash", (c) => latest(c)?.statements.cash, (c) => rmShort(latest(c)?.statements.cash), "high"],
-    ["Debt-to-equity", (c) => { const s = latest(c)?.statements; return s && s.totalEquity > 0 ? s.borrowings / s.totalEquity : null; }, (c) => { const s = latest(c)?.statements; return s && s.totalEquity > 0 ? (s.borrowings / s.totalEquity).toFixed(2) : "n/a"; }, "low"],
-    ["Debt service cover", (c) => latest(c)?.ratiosAndMetrics.capitalStructure.debtServiceCoverageRatio, (c) => { const d = latest(c)?.ratiosAndMetrics.capitalStructure.debtServiceCoverageRatio; return d == null ? "n/a" : d.toFixed(2) + "x"; }, "high"],
+    ["Recommendation", (c, a) => DECISIONS.indexOf(a.decision), (c, a) => `<span class="tag ${dclass(a.decision)}">${esc(dshort(a.decision))}</span>`, "low"],
+    ["Risk rating", (c, a) => ({ Low: 0, Medium: 1, High: 2 })[a.risk], (c, a) => esc(a.risk), "low"],
+    ["Risk score /100", (c, a) => a.score, (c, a) => a.score == null ? "n/a" : Math.round(a.score), "high"],
+    ["Governance /10", (c, a) => a.pillars.find((p) => p.area.startsWith("Board"))?.rating, (c, a) => (a.pillars.find((p) => p.area.startsWith("Board"))?.rating ?? 0).toFixed(1), "high"],
+    ["Critical and significant findings", (c, a) => a.flags.filter((f) => f.severity !== "watch").length, (c, a) => a.flags.filter((f) => f.severity !== "watch").length, "low"],
+    ["Sector ranking", (c, a) => a.industry.rank == null ? null : a.industry.rank / a.industry.peers, (c, a) => a.industry.rank == null ? "n/a" : `${a.industry.rank} of ${a.industry.peers} ${esc(a.industry.industry)}`, "low"],
+    ["Revenue (latest FY)", (c) => latest(c)?.statements.revenue, (c) => rmShort(latest(c)?.statements.revenue), "high"],
+    ["Profit after tax (PAT)", (c) => latest(c)?.statements.profitAfterTax, (c) => rmShort(latest(c)?.statements.profitAfterTax), "high"],
+    ["Cash and equivalents", (c) => latest(c)?.statements.cash, (c) => rmShort(latest(c)?.statements.cash), "high"],
+    ["Gearing (debt/equity)", (c) => { const s = latest(c)?.statements; return s && s.totalEquity > 0 ? s.borrowings / s.totalEquity : null; }, (c) => { const s = latest(c)?.statements; return s && s.totalEquity > 0 ? (s.borrowings / s.totalEquity).toFixed(2) : "n/a"; }, "low"],
+    ["Debt service cover (DSCR)", (c) => latest(c)?.ratiosAndMetrics.capitalStructure.debtServiceCoverageRatio, (c) => { const d = latest(c)?.ratiosAndMetrics.capitalStructure.debtServiceCoverageRatio; return d == null ? "n/a" : d.toFixed(2) + "x"; }, "high"],
   ];
   const areaRows = cols[0][2].pillars.map((p0, i) => [p0.area + " /10", (c, a) => a.pillars[i].rating,
-    (c, a) => { const r = a.pillars[i].rating; return r == null ? "n/a" : `${r.toFixed(1)}<span class="cbar"><i style="width:${r * 10}%;background:${bandColor(r)}"></i></span>`; }, "high"]);
+    (c, a) => { const r = a.pillars[i].rating; return r == null ? "n/a" : `<span class="num">${r.toFixed(1)}</span><span class="cbar"><i style="width:${r * 10}%;background:${bandColor(r)}"></i></span>`; }, "high"]);
   const line = ([label, get, show, better]) => {
     const vals = cols.map(([, c, a]) => get(c, a));
     const valid = vals.filter((v) => v != null && !Number.isNaN(v));
     const best = better && valid.length > 1 ? pick[better](valid) : null;
     const worst = better && valid.length > 1 ? pick[better === "high" ? "low" : "high"](valid) : null;
-    return `<tr><td>${label}</td>${cols.map(([, c, a], i) => `<td class="${vals[i] === best && best !== worst ? "best" : vals[i] === worst && best !== worst ? "worst" : ""}">${show(c, a)}</td>`).join("")}</tr>`;
+    return `<tr><td>${label}</td>${cols.map(([, c, a], i) => `<td class="${vals[i] === best && best !== worst ? "best" : vals[i] === worst && best !== worst ? "worst" : ""}">${String(show(c, a)).includes("cbar") ? show(c, a) : `<span class="num">${show(c, a)}</span>`}</td>`).join("")}</tr>`;
   };
   const header = `<tr><th></th>${cols.map(([reg, c]) => `<th><b style="color:var(--ink)">${esc(c.profile.companyName)}</b><div class="small muted" style="font-weight:400;text-transform:none;letter-spacing:0">${esc(c.profile.industry)}</div>
     <button class="remove open" data-reg="${esc(reg)}">open</button> · <button class="remove" data-reg="${esc(reg)}">remove</button></th>`).join("")}</tr>`;
-  return `<h1 class="pagetitle">Compare companies</h1><p class="pagesub">Green marks the best value in each row, red the weakest. Tick more companies in Portfolio overview (up to ${MAX_COMPARE}).</p>
-    <div class="card scroll"><table class="cmpgrid">${header}${rows.map(line).join("")}<tr><td colspan="${cols.length + 1}" style="padding-top:18px;color:var(--ink)"><b>Scorecard areas</b></td></tr>${areaRows.map(line).join("")}</table></div>`;
+  return `<h1 class="pagetitle">Peer comparison</h1><p class="pagesub">The strongest value in each row is marked in green (◆), the weakest in red. Add counterparties from the Portfolio summary (up to ${MAX_COMPARE}).</p>
+    <div class="card scroll"><table class="cmpgrid">${header}${rows.map(line).join("")}<tr><td colspan="${cols.length + 1}" style="padding-top:18px;color:var(--ink)"><b>Risk scorecard areas</b></td></tr>${areaRows.map(line).join("")}</table></div>`;
 }
 
 async function render() {

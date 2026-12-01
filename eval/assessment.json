@@ -6,8 +6,8 @@
   "knockouts": [
    "its board rates only 5.6/10, too weak to rely on the company's future decisions"
   ],
-  "decision": "Look closer",
-  "decision_reason": "High risk because its board rates only 5.6/10, too weak to rely on the company's future decisions. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because its board rates only 5.6/10, too weak to rely on the company's future decisions. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board changed in the last year, so the financial results were earned under the previous board and may not carry on.",
    "Revenue has been flat (+4% over the years shown) and profit is getting worse.",
@@ -254,8 +254,8 @@
   "score": 39.8,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Look closer",
-  "decision_reason": "High risk because its score is 40/100. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because its risk score is 40/100. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board changed in the last year, so the financial results were earned under the previous board and may not carry on.",
    "Revenue has been shrinking (-12% over the years shown) and profit is getting worse.",
@@ -534,8 +534,8 @@
   "score": 40.2,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Look closer",
-  "decision_reason": "High risk because its score is 40/100. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because its risk score is 40/100. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board is stable and experienced (8.8/10), which supports the current performance continuing.",
    "Revenue has been shrinking (-13% over the years shown) and profit is getting worse.",
@@ -809,8 +809,8 @@
   "score": 76.9,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (77/100). Not a main-supplier pick because it isn't the strongest in its industry here.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (77/100). Not a preferred counterparty because it doesn't rank first in its sector here.",
   "outlook": [
    "The board is stable and experienced (8.8/10), which supports the current performance continuing.",
    "Revenue has been growing (+98% over the years shown) and profit is improving.",
@@ -1018,8 +1018,8 @@
   "knockouts": [
    "the auditor disclaimed an opinion on its accounts"
   ],
-  "decision": "Look closer",
-  "decision_reason": "High risk because the auditor disclaimed an opinion on its accounts. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because the auditor disclaimed an opinion on its accounts. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board is stable and experienced (8.2/10), which supports the current performance continuing.",
    "Revenue has been growing (+88% over the years shown) and profit is improving.",
@@ -1281,8 +1281,8 @@
   "score": 72.4,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Acceptable with conditions",
-  "decision_reason": "Medium risk (72/100): go ahead only once the flagged points are checked.",
+  "decision": "Approve with conditions",
+  "decision_reason": "Medium risk (72/100): proceed only once the matters raised are resolved.",
   "outlook": [
    "The board is stable and experienced (8.6/10), which supports the current performance continuing.",
    "Revenue has been growing (+9% over the years shown) and profit is getting worse.",
@@ -1548,8 +1548,8 @@
   "score": 86.9,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Preferred (main supplier candidate)",
-  "decision_reason": "Low risk (87/100), a strong board (8.2/10), and the strongest of 3 in Education in this sample.",
+  "decision": "Preferred counterparty",
+  "decision_reason": "Low risk (87/100), strong governance (8.2/10), and ranked first of 3 in Education in this sample: a main-supplier candidate.",
   "outlook": [
    "The board is stable and experienced (8.2/10), which supports the current performance continuing.",
    "Revenue has been growing (+10% over the years shown) and profit is improving.",
@@ -1763,8 +1763,8 @@
   "knockouts": [
    "a winding-up petition against it is pending"
   ],
-  "decision": "Look closer",
-  "decision_reason": "High risk because a winding-up petition against it is pending. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because a winding-up petition against it is pending. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board is stable and experienced (8.0/10), which supports the current performance continuing.",
    "2 case(s) against it are still open (RM0.47M claimed), which could still land on it.",
@@ -2026,8 +2026,8 @@
   "knockouts": [
    "there are no financial statements to evaluate its strengths and weaknesses, and nothing has been audited, so it doesn't meet the minimum requirement to be taken on as a client"
   ],
-  "decision": "Not eligible",
-  "decision_reason": "There are no financial statements, so it can't be evaluated; it needs to provide audited accounts first.",
+  "decision": "Decline",
+  "decision_reason": "No financial statements are on record, so the company can't be assessed; audited accounts are required before it can be considered.",
   "outlook": [
    "The board rates 7.6/10, so how well the company is steered from here is less certain."
   ],
@@ -2149,8 +2149,8 @@
   "knockouts": [
    "there are no financial statements to evaluate its strengths and weaknesses, and nothing has been audited, so it doesn't meet the minimum requirement to be taken on as a client"
   ],
-  "decision": "Not eligible",
-  "decision_reason": "There are no financial statements, so it can't be evaluated; it needs to provide audited accounts first.",
+  "decision": "Decline",
+  "decision_reason": "No financial statements are on record, so the company can't be assessed; audited accounts are required before it can be considered.",
   "outlook": [
    "The board is stable and experienced (8.8/10), which supports the current performance continuing."
   ],
@@ -2274,8 +2274,8 @@
   "score": 82.9,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (83/100). Not a main-supplier pick because it isn't the strongest in its industry here.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (83/100). Not a preferred counterparty because it doesn't rank first in its sector here.",
   "outlook": [
    "The board is stable and experienced (8.4/10), which supports the current performance continuing.",
    "Revenue has been growing (+83% over the years shown) and profit is improving.",
@@ -2505,8 +2505,8 @@
   "score": 77.7,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (78/100). Not a main-supplier pick because it isn't the strongest in its industry here.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (78/100). Not a preferred counterparty because it doesn't rank first in its sector here.",
   "outlook": [
    "The board is stable and experienced (8.6/10), which supports the current performance continuing.",
    "2 case(s) against it are still open (RM0.78M claimed), which could still land on it.",
@@ -2774,8 +2774,8 @@
   "knockouts": [
    "it has negative equity"
   ],
-  "decision": "Look closer",
-  "decision_reason": "High risk because it has negative equity. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because it has negative equity. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board is stable and experienced (9.2/10), which supports the current performance continuing.",
    "Revenue has been shrinking (-10% over the years shown) and profit is getting worse.",
@@ -3047,8 +3047,8 @@
   "score": 74.5,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Acceptable with conditions",
-  "decision_reason": "Medium risk (75/100): go ahead only once the flagged points are checked.",
+  "decision": "Approve with conditions",
+  "decision_reason": "Medium risk (75/100): proceed only once the matters raised are resolved.",
   "outlook": [
    "The board is stable and experienced (8.2/10), which supports the current performance continuing.",
    "Revenue has been shrinking (-36% over the years shown) and profit is getting worse.",
@@ -3315,8 +3315,8 @@
   "knockouts": [
    "its board rates only 5.8/10, too weak to rely on the company's future decisions"
   ],
-  "decision": "Look closer",
-  "decision_reason": "High risk because its board rates only 5.8/10, too weak to rely on the company's future decisions. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because its board rates only 5.8/10, too weak to rely on the company's future decisions. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board changed in the last year, so the financial results were earned under the previous board and may not carry on.",
    "Revenue has been shrinking (-34% over the years shown) and profit is getting worse.",
@@ -3562,8 +3562,8 @@
   "score": 66.0,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Acceptable with conditions",
-  "decision_reason": "Medium risk (66/100): go ahead only once the flagged points are checked.",
+  "decision": "Approve with conditions",
+  "decision_reason": "Medium risk (66/100): proceed only once the matters raised are resolved.",
   "outlook": [
    "The board is stable and experienced (9.0/10), which supports the current performance continuing.",
    "Revenue has been shrinking (-33% over the years shown) and profit is getting worse.",
@@ -3836,8 +3836,8 @@
    "the auditor flagged material uncertainty about going concern",
    "its board rates only 3.8/10, too weak to rely on the company's future decisions"
   ],
-  "decision": "Not eligible",
-  "decision_reason": "It is being wound up.",
+  "decision": "Decline",
+  "decision_reason": "The company is in liquidation (winding up).",
   "outlook": [
    "The board changed in the last year, so the financial results were earned under the previous board and may not carry on.",
    "4 case(s) against it are still open (RM2.50M claimed), which could still land on it.",
@@ -4102,8 +4102,8 @@
   "score": 81.6,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (82/100). Not a main-supplier pick because it isn't the strongest in its industry here.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (82/100). Not a preferred counterparty because it doesn't rank first in its sector here.",
   "outlook": [
    "The board is stable and experienced (8.2/10), which supports the current performance continuing.",
    "Revenue has been growing (+30% over the years shown) and profit is improving.",
@@ -4340,8 +4340,8 @@
   "score": 83.9,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (84/100). Not a main-supplier pick because it isn't the strongest in its industry here.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (84/100). Not a preferred counterparty because it doesn't rank first in its sector here.",
   "outlook": [
    "The board is stable and experienced (8.2/10), which supports the current performance continuing.",
    "Revenue has been growing (+8% over the years shown) and profit is improving.",
@@ -4607,8 +4607,8 @@
   "score": 48.5,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Look closer",
-  "decision_reason": "High risk because its score is 49/100. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because its risk score is 49/100. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board is stable and experienced (9.4/10), which supports the current performance continuing.",
    "Revenue has been shrinking (-11% over the years shown) and profit is getting worse.",
@@ -4877,8 +4877,8 @@
   "score": 86.4,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (86/100). Not a main-supplier pick because its board rates 7.6/10, below the 8 needed for a main supplier.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (86/100). Not a preferred counterparty because its governance rates 7.6/10, below the 8 required for a preferred counterparty.",
   "outlook": [
    "The board rates 7.6/10, so how well the company is steered from here is less certain.",
    "Revenue has been growing (+8% over the years shown) and profit is getting worse.",
@@ -5128,8 +5128,8 @@
   "score": 89.7,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Preferred (main supplier candidate)",
-  "decision_reason": "Low risk (90/100), a strong board (10.0/10), and the strongest of 5 in Healthcare in this sample.",
+  "decision": "Preferred counterparty",
+  "decision_reason": "Low risk (90/100), strong governance (10.0/10), and ranked first of 5 in Healthcare in this sample: a main-supplier candidate.",
   "outlook": [
    "The board is stable and experienced (10.0/10), which supports the current performance continuing.",
    "Revenue has been growing (+86% over the years shown) and profit is improving.",
@@ -5383,8 +5383,8 @@
   "score": 88.0,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (88/100). Not a main-supplier pick because it isn't the strongest in its industry here.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (88/100). Not a preferred counterparty because it doesn't rank first in its sector here.",
   "outlook": [
    "The board is stable and experienced (8.8/10), which supports the current performance continuing.",
    "Revenue has been growing (+32% over the years shown) and profit is improving.",
@@ -5616,8 +5616,8 @@
   "score": 44.6,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Look closer",
-  "decision_reason": "High risk because its score is 45/100. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because its risk score is 45/100. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board is stable and experienced (9.6/10), which supports the current performance continuing.",
    "Revenue has been shrinking (-14% over the years shown) and profit is getting worse.",
@@ -5893,8 +5893,8 @@
   "score": 55.0,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Look closer",
-  "decision_reason": "High risk because its score is 55/100. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because its risk score is 55/100. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board changed in the last year, so the financial results were earned under the previous board and may not carry on.",
    "The latest accounts end 2024-06-30, so all of this is at least a year old."
@@ -6153,8 +6153,8 @@
   "score": 64.5,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Acceptable with conditions",
-  "decision_reason": "Medium risk (64/100): go ahead only once the flagged points are checked.",
+  "decision": "Approve with conditions",
+  "decision_reason": "Medium risk (64/100): proceed only once the matters raised are resolved.",
   "outlook": [
    "The board is stable and experienced (9.0/10), which supports the current performance continuing.",
    "Revenue has been shrinking (-39% over the years shown) and profit is getting worse.",
@@ -6426,8 +6426,8 @@
   "score": 85.6,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (86/100). Not a main-supplier pick because it isn't the strongest in its industry here and its board rates 7.2/10, below the 8 needed for a main supplier.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (86/100). Not a preferred counterparty because it doesn't rank first in its sector here and its governance rates 7.2/10, below the 8 required for a preferred counterparty.",
   "outlook": [
    "The board rates 7.2/10, so how well the company is steered from here is less certain.",
    "Revenue has been growing (+13% over the years shown) and profit is improving.",
@@ -6682,8 +6682,8 @@
   "score": 80.0,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (80/100). Not a main-supplier pick because it isn't the strongest in its industry here and its board rates 7.8/10, below the 8 needed for a main supplier.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (80/100). Not a preferred counterparty because it doesn't rank first in its sector here and its governance rates 7.8/10, below the 8 required for a preferred counterparty.",
   "outlook": [
    "The board changed in the last year, so the financial results were earned under the previous board and may not carry on.",
    "Revenue has been growing (+7% over the years shown) and profit is improving.",
@@ -6947,8 +6947,8 @@
   "score": 88.8,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Preferred (main supplier candidate)",
-  "decision_reason": "Low risk (89/100), a strong board (9.0/10), and the strongest of 5 in Technology in this sample.",
+  "decision": "Preferred counterparty",
+  "decision_reason": "Low risk (89/100), strong governance (9.0/10), and ranked first of 5 in Technology in this sample: a main-supplier candidate.",
   "outlook": [
    "The board is stable and experienced (9.0/10), which supports the current performance continuing.",
    "Revenue has been growing (+95% over the years shown) and profit is improving.",
@@ -7203,8 +7203,8 @@
   "score": 55.2,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Acceptable with conditions",
-  "decision_reason": "Medium risk (55/100): go ahead only once the flagged points are checked.",
+  "decision": "Approve with conditions",
+  "decision_reason": "Medium risk (55/100): proceed only once the matters raised are resolved.",
   "outlook": [
    "The board changed in the last year, so the financial results were earned under the previous board and may not carry on.",
    "The latest accounts end 2024-06-30, so all of this is at least a year old."
@@ -7443,8 +7443,8 @@
   "score": 75.0,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (75/100). Not a main-supplier pick because it isn't the strongest in its industry here.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (75/100). Not a preferred counterparty because it doesn't rank first in its sector here.",
   "outlook": [
    "The board is stable and experienced (8.6/10), which supports the current performance continuing.",
    "Revenue has been growing (+33% over the years shown) and profit is improving.",
@@ -7698,8 +7698,8 @@
   "knockouts": [
    "there are no financial statements to evaluate its strengths and weaknesses, and nothing has been audited, so it doesn't meet the minimum requirement to be taken on as a client"
   ],
-  "decision": "Not eligible",
-  "decision_reason": "There are no financial statements, so it can't be evaluated; it needs to provide audited accounts first.",
+  "decision": "Decline",
+  "decision_reason": "No financial statements are on record, so the company can't be assessed; audited accounts are required before it can be considered.",
   "outlook": [
    "The board is stable and experienced (8.4/10), which supports the current performance continuing."
   ],
@@ -7824,8 +7824,8 @@
   "knockouts": [
    "company is being wound up"
   ],
-  "decision": "Not eligible",
-  "decision_reason": "It is being wound up.",
+  "decision": "Decline",
+  "decision_reason": "The company is in liquidation (winding up).",
   "outlook": [
    "The board is stable and experienced (8.4/10), which supports the current performance continuing.",
    "2 case(s) against it are still open (RM0.48M claimed), which could still land on it.",
@@ -8115,8 +8115,8 @@
   "score": 77.8,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (78/100). Not a main-supplier pick because it isn't the strongest in its industry here.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (78/100). Not a preferred counterparty because it doesn't rank first in its sector here.",
   "outlook": [
    "The board is stable and experienced (8.4/10), which supports the current performance continuing.",
    "Revenue has been flat (+5% over the years shown) and profit is improving.",
@@ -8375,8 +8375,8 @@
   "score": 56.2,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Acceptable with conditions",
-  "decision_reason": "Medium risk (56/100): go ahead only once the flagged points are checked.",
+  "decision": "Approve with conditions",
+  "decision_reason": "Medium risk (56/100): proceed only once the matters raised are resolved.",
   "outlook": [
    "The board changed in the last year, so the financial results were earned under the previous board and may not carry on.",
    "The latest accounts end 2024-09-30, so all of this is at least a year old."
@@ -8635,8 +8635,8 @@
   "score": 58.4,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Acceptable with conditions",
-  "decision_reason": "Medium risk (58/100): go ahead only once the flagged points are checked.",
+  "decision": "Approve with conditions",
+  "decision_reason": "Medium risk (58/100): proceed only once the matters raised are resolved.",
   "outlook": [
    "The board rates 7.2/10, so how well the company is steered from here is less certain.",
    "The latest accounts end 2024-12-31, so all of this is at least a year old."
@@ -8865,8 +8865,8 @@
   "score": 79.7,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (80/100). Not a main-supplier pick because it isn't the strongest in its industry here.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (80/100). Not a preferred counterparty because it doesn't rank first in its sector here.",
   "outlook": [
    "The board is stable and experienced (8.8/10), which supports the current performance continuing.",
    "Revenue has been shrinking (-35% over the years shown) and profit is getting worse.",
@@ -9133,8 +9133,8 @@
   "knockouts": [
    "a winding-up petition against it is pending"
   ],
-  "decision": "Look closer",
-  "decision_reason": "High risk because a winding-up petition against it is pending. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because a winding-up petition against it is pending. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board is stable and experienced (8.0/10), which supports the current performance continuing.",
    "3 case(s) against it are still open (RM0.73M claimed), which could still land on it.",
@@ -9413,8 +9413,8 @@
   "score": 72.3,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Acceptable with conditions",
-  "decision_reason": "Medium risk (72/100): go ahead only once the flagged points are checked.",
+  "decision": "Approve with conditions",
+  "decision_reason": "Medium risk (72/100): proceed only once the matters raised are resolved.",
   "outlook": [
    "The board is stable and experienced (9.6/10), which supports the current performance continuing.",
    "Revenue has been growing (+10% over the years shown) and profit is improving.",
@@ -9649,8 +9649,8 @@
   "score": 88.8,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Preferred (main supplier candidate)",
-  "decision_reason": "Low risk (89/100), a strong board (9.6/10), and the strongest of 4 in Professional Services in this sample.",
+  "decision": "Preferred counterparty",
+  "decision_reason": "Low risk (89/100), strong governance (9.6/10), and ranked first of 4 in Professional Services in this sample: a main-supplier candidate.",
   "outlook": [
    "The board is stable and experienced (9.6/10), which supports the current performance continuing.",
    "Revenue has been growing (+27% over the years shown) and profit is improving.",
@@ -9907,8 +9907,8 @@
   "knockouts": [
    "its board rates only 5.4/10, too weak to rely on the company's future decisions"
   ],
-  "decision": "Look closer",
-  "decision_reason": "High risk because its board rates only 5.4/10, too weak to rely on the company's future decisions. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because its board rates only 5.4/10, too weak to rely on the company's future decisions. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board rates 5.4/10, so how well the company is steered from here is less certain.",
    "Revenue has been growing (+87% over the years shown) and profit is improving.",
@@ -10178,8 +10178,8 @@
   "score": 86.6,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Preferred (main supplier candidate)",
-  "decision_reason": "Low risk (87/100), a strong board (8.8/10), and the strongest of 4 in Manufacturing in this sample.",
+  "decision": "Preferred counterparty",
+  "decision_reason": "Low risk (87/100), strong governance (8.8/10), and ranked first of 4 in Manufacturing in this sample: a main-supplier candidate.",
   "outlook": [
    "The board is stable and experienced (8.8/10), which supports the current performance continuing.",
    "Revenue has been growing (+36% over the years shown) and profit is improving.",
@@ -10446,8 +10446,8 @@
   "knockouts": [
    "its board rates only 4.8/10, too weak to rely on the company's future decisions"
   ],
-  "decision": "Look closer",
-  "decision_reason": "High risk because its board rates only 4.8/10, too weak to rely on the company's future decisions. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because its board rates only 4.8/10, too weak to rely on the company's future decisions. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board changed in the last year, so the financial results were earned under the previous board and may not carry on.",
    "The latest accounts end 2024-12-31, so all of this is at least a year old."
@@ -10700,8 +10700,8 @@
   "knockouts": [
    "the auditor disclaimed an opinion on its accounts"
   ],
-  "decision": "Look closer",
-  "decision_reason": "High risk because the auditor disclaimed an opinion on its accounts. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because the auditor disclaimed an opinion on its accounts. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board is stable and experienced (9.6/10), which supports the current performance continuing.",
    "Revenue has been growing (+5% over the years shown) and profit is improving.",
@@ -10964,8 +10964,8 @@
   "score": 43.3,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Look closer",
-  "decision_reason": "High risk because its score is 43/100. Don't take it on without a closer review.",
+  "decision": "Refer for enhanced due diligence",
+  "decision_reason": "High risk because its risk score is 43/100. Not to be onboarded without an enhanced review.",
   "outlook": [
    "The board is stable and experienced (8.0/10), which supports the current performance continuing.",
    "Revenue has been shrinking (-14% over the years shown) and profit is getting worse.",
@@ -11239,8 +11239,8 @@
   "score": 81.7,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Preferred (main supplier candidate)",
-  "decision_reason": "Low risk (82/100), a strong board (8.0/10), and the strongest of 3 in Construction in this sample.",
+  "decision": "Preferred counterparty",
+  "decision_reason": "Low risk (82/100), strong governance (8.0/10), and ranked first of 3 in Construction in this sample: a main-supplier candidate.",
   "outlook": [
    "The board is stable and experienced (8.0/10), which supports the current performance continuing.",
    "Revenue has been growing (+10% over the years shown) and profit is improving.",
@@ -11487,8 +11487,8 @@
   "score": 86.9,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Suitable",
-  "decision_reason": "Low risk (87/100). Not a main-supplier pick because it isn't the strongest in its industry here and its board rates 7.2/10, below the 8 needed for a main supplier.",
+  "decision": "Approve",
+  "decision_reason": "Low risk (87/100). Not a preferred counterparty because it doesn't rank first in its sector here and its governance rates 7.2/10, below the 8 required for a preferred counterparty.",
   "outlook": [
    "The board rates 7.2/10, so how well the company is steered from here is less certain.",
    "1 case(s) against it are still open (RM0.13M claimed), which could still land on it.",
@@ -11725,8 +11725,8 @@
   "score": 74.2,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Acceptable with conditions",
-  "decision_reason": "Medium risk (74/100): go ahead only once the flagged points are checked.",
+  "decision": "Approve with conditions",
+  "decision_reason": "Medium risk (74/100): proceed only once the matters raised are resolved.",
   "outlook": [
    "The board is stable and experienced (8.4/10), which supports the current performance continuing.",
    "Revenue has been growing (+11% over the years shown) and profit is improving.",
@@ -11988,8 +11988,8 @@
   "score": 76.4,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Preferred (main supplier candidate)",
-  "decision_reason": "Low risk (76/100), a strong board (8.4/10), and the strongest of 5 in Retail in this sample.",
+  "decision": "Preferred counterparty",
+  "decision_reason": "Low risk (76/100), strong governance (8.4/10), and ranked first of 5 in Retail in this sample: a main-supplier candidate.",
   "outlook": [
    "The board is stable and experienced (8.4/10), which supports the current performance continuing.",
    "Revenue has been growing (+9% over the years shown) and profit is improving.",
@@ -12236,8 +12236,8 @@
   "score": 82.1,
   "assessed_points": 100,
   "knockouts": [],
-  "decision": "Preferred (main supplier candidate)",
-  "decision_reason": "Low risk (82/100), a strong board (9.0/10), and the strongest of 7 in Food & Beverage in this sample.",
+  "decision": "Preferred counterparty",
+  "decision_reason": "Low risk (82/100), strong governance (9.0/10), and ranked first of 7 in Food & Beverage in this sample: a main-supplier candidate.",
   "outlook": [
    "The board is stable and experienced (9.0/10), which supports the current performance continuing.",
    "Revenue has been growing (+12% over the years shown) and profit is improving.",

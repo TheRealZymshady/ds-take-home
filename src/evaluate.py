@@ -156,7 +156,7 @@ def score(version: str, details: bool = False) -> dict:
 
         # v0-v2 state an attention level; v3 states a risk level from the scorecard. Either must match the code's.
         if version[:2] in ("v3", "v4", "v5", "v6", "v7"):
-            level = re.search(r"Risk: (High|Medium|Low)", summary)
+            level = re.search(r"Risk(?: rating)?: (High|Medium|Low)", summary)
             expected = scorecard(company, facts).risk
         else:
             level = re.search(r"\b(High|Medium|Low) attention", summary)

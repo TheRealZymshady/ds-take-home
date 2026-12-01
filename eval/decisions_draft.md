@@ -125,7 +125,8 @@ company is the best in its industry, even when its revenue isn't the highest.
 - *Refinement:* an auditor wouldn't discard good audited accounts because of the board alone; they'd weigh both. So a
   weak board forces High risk, which means "look closer", not an automatic rejection.
 
-*(Built into `src/decision.py` and prompt v6: each company gets a decision (Preferred main-supplier candidate,
-Suitable, Acceptable with conditions, Look closer, Not eligible) and a "Looking ahead" section that keeps the
-forward-looking evidence apart from past results, and says when the numbers were earned under a previous board.
-"Preferred" needs Low risk, a board of 8+/10 and first place in an industry of three or more: 8 companies.)*
+*(Built into `src/decision.py` and prompts v6–v7: each company gets a recommendation in standard credit terms
+(Preferred counterparty, Approve, Approve with conditions, Refer for enhanced due diligence, Decline) and a
+forward-looking assessment that keeps the forward-looking evidence apart from past results, and says when the
+numbers were earned under a previous board. "Preferred counterparty" needs Low risk, a board of 8+/10 and first
+place in a sector of three or more: 8 companies.)*

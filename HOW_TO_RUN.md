@@ -45,12 +45,13 @@ On Mac or Linux with `just` installed, the same steps are `just setup`, `just as
 
 ## Using the viewer
 
-- **Portfolio overview:** all 50 companies by decision. Click a number to filter. Tick companies to compare them.
-- **Compare companies:** the ticked companies side by side. Green is the best value in a row, red the weakest.
-- **Decision:** the decision, the key numbers, what to watch, and red flags for one company.
-- **Scorecard:** each area rated out of 10. Click an area to see the figures behind it.
-- **Summary:** the written summary, with the numbers and a "check these first" list above it.
-- **Company record:** profile, directors and shareholders, financials and court cases, as filed.
+- **Portfolio summary:** all 50 counterparties by recommendation. Select a figure to filter; tick companies to compare.
+- **Peer comparison:** the ticked companies side by side; the strongest value in each row in green (◆), the weakest in red.
+- **Recommendation:** the recommendation and its basis, key financial figures, forward-looking assessment and adverse findings.
+- **Risk scorecard:** each area rated out of 10; select an area to see the underlying measures.
+- **Sector benchmarking:** ranking within the sector, comparison with the sector median, and the business profile.
+- **Analyst summary:** key figures, key matters for review, and the written summary.
+- **Company records:** corporate profile, directors and shareholding, financial statements and litigation, as filed.
 
 ## Writing new summaries (optional, needs a free Gemini key)
 
