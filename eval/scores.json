@@ -4,8 +4,8 @@
     "companies": 50,
     "critical_recall": 1.0,
     "high_recall": 0.631578947368421,
-    "unsupported_numbers": 5,
-    "unsupported_rate": 0.008680555555555556,
+    "unsupported_numbers": 6,
+    "unsupported_rate": 0.010416666666666666,
     "avg_words": 401.52,
     "attention_correct": 0.0,
     "dollar_sign": 1
@@ -40,7 +40,7 @@
     "unsupported_numbers": 2,
     "unsupported_rate": 0.006060606060606061,
     "avg_words": 218.04,
-    "attention_correct": 0.94,
+    "attention_correct": 0.82,
     "dollar_sign": 0
   },
   {
@@ -51,6 +51,17 @@
     "unsupported_numbers": 1,
     "unsupported_rate": 0.003236245954692557,
     "avg_words": 265.1,
+    "attention_correct": 0.88,
+    "dollar_sign": 0
+  },
+  {
+    "version": "v5",
+    "companies": 50,
+    "critical_recall": 1.0,
+    "high_recall": 0.9298245614035088,
+    "unsupported_numbers": 1,
+    "unsupported_rate": 0.003048780487804878,
+    "avg_words": 276.94,
     "attention_correct": 1.0,
     "dollar_sign": 0
   }

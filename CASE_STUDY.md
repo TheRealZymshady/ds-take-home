@@ -103,20 +103,23 @@ Three layers, because each catches what the others can't.
 
 **1. Automatic checks on all 50 companies** (`src/evaluate.py`, no model involved):
 
-| Version | Critical flags caught | High flags caught | Numbers not in the record | Avg words | Risk level correct |
+| Version | Critical flags caught | High flags caught | Numbers not in the record | Avg words | Risk level correct* |
 |---|---|---|---|---|---|
-| v0 simple prompt | 100% | 63% | 5 | 402 | n/a (none stated) |
+| v0 simple prompt | 100% | 63% | 6 | 402 | n/a (none stated) |
 | v1 layout + flags | 100% | 100% | 0 | 143 | 0% (placeholder bug) |
 | v2 fixes | 100% | 100% | 0 | 141 | 100% |
-| v3 plain-English note | 100% | 100% | 2 | 218 | 94%* |
-| v4 + industry view, my rules | 100% | 98% | 1 | 265 | 100% |
+| v3 plain-English note | 100% | 100% | 2 | 218 | 82% |
+| v4 + industry view, my rules | 100% | 98% | 1 | 265 | 88% |
+| v5 + board as a primary factor | 100% | 93% | 1 | 277 | 100% |
 
-\*v3 ran before ROE, debt-to-equity and asset turnover were added to the scorecard, so 3 of its stated risk levels
-no longer match the current scorecard. v4 uses the current one.
+\*Checked against the *current* scorecard. v3 and v4 ran before ROE, debt-to-equity and the board rule were added,
+so some of their stated risk levels are now out of date. v5 uses the current scorecard.
 
 The big jump is v0 → v1: giving the model red flags worked out in code took high-flag recall from 63% to 100% and cut
-length by two thirds. v3 and v4 trade some length for readability, and v4's one missed flag (SYN-000545's two earlier
-winding-up petitions) is real.
+length by two thirds. After that it's a trade-off. Each version added something the team needs (plain English, the
+industry view, the board), the notes got longer, and a few lower-priority flags started dropping out. v5's 3 real
+misses (SYN-000148's fall in equity, SYN-001212's court judgment, SYN-001389's two earlier petitions) look like the
+new board section crowding them out. Fixing that is the first item in section 4.
 
 - *Flags caught*: of the critical and high red flags worked out in code, how many the summary mentions.
 - *Numbers not in the record*: RM amounts, percentages and ratios that don't match any value in the record (rounding
@@ -164,6 +167,8 @@ on what you found. A human check is the strongest evidence, and you'll be asked 
 
 ## 4. What you'd do next, and how you'd keep improving it
 
+- **Stop v5 dropping flags.** v5 missed 3 high flags that v1–v3 caught, likely because the board section took the
+  space. Next prompt: list every high flag in a compact line before the sections, then measure recall again.
 - **Calibrate the scorecard on outcomes.** The weights and bands are reasoned from audit standards and lending
   practice, not fitted, because there's no outcome data. With a history of which companies later defaulted or were
   wound up, I'd fit them (e.g. logistic regression on the same metrics) and report how well the score separates them.

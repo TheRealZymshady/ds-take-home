@@ -44,3 +44,9 @@ The checker first reported 2 missed flags and 4 numbers not in the record for v4
 
 Across v3 and v4, 10 of the checker's 11 first-pass complaints were checker errors and 1 was real. The bigger problem, the
 wrong status for SYN-000545, wasn't flagged by the checker at all.
+
+## v5
+
+The checker reported 4 missed flags and 1 unsupported number. By hand: 3 misses are real (SYN-000148's fall in equity,
+SYN-001212's judgment, SYN-001389's earlier petitions). For SYN-000545 the note does say two of its three directors
+are new, which covers the change. "Under RM100k" for a profit of RM96,805 is correct.
