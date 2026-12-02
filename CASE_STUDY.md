@@ -130,7 +130,25 @@ its recall number is a floor, not the truth.
 **What no check catches:** the v3 and v4 notes for SYN-000545 say it's "facing" a winding-up petition. It's actually
 already being wound up. Every flag is there and every number is right, but the meaning is off. That needs a person.
 
-**Human check:** A review by the stakeholders who will actually use the summaries, such as the vetting team, partners or managers, would be the strongest check of whether a summary gets the point across, and since the checks in this case study are automatic or done by a second model, a stakeholder review using the sheet in `eval/human_review.md` is the next step I would take.
+**Human check:** I checked the summaries myself by taking two companies and comparing them metric by metric against their records, a preferred company which is Mega Murni Klinik Sdn. Bhd. (SYN-000677, home nursing care for the elderly) and a declined company which is Cahaya Golden Systems Sdn. Bhd. (SYN-000545, accounting software), in order to see if the summary and the recommendation actually get the point across to the stakeholder.
+
+**Recommendation and risk score:** Mega Murni Klinik is rated Low risk with a risk score of 90/100 thus it is recommended as a preferred counterparty, while Cahaya Golden Systems scores 69/100 which on the numbers alone would only be Medium risk, but it is declined because the company is being wound up, which shows that the overriding factors work as intended since a good score cannot hide a company that is closing down.
+
+**Governance (board):** Mega Murni Klinik has a board rated 10/10 where the directors have been on the board for 17 years on average, no new directors in the last 12 months and an independent director, while Cahaya Golden Systems has a board rated only 3.8/10 where two of its three directors were appointed in the last year with no independent director, thus the future decisions of Cahaya Golden Systems cannot be relied on even if its past numbers look good.
+
+**Audit and reporting:** Mega Murni Klinik received clean audit opinions every year which rates 10/10, while the auditor of Cahaya Golden Systems flagged a material uncertainty about whether it can continue as a going concern which rates 3/10, thus the stakeholder can see straight away which accounts can be trusted.
+
+**Litigation:** Mega Murni Klinik has no court cases against it and the cases on its record were brought by the company itself, while Cahaya Golden Systems has eight cases against it including two earlier winding-up petitions and four pending cases with RM2.50M claimed, which is the clearest sign of why it is declined.
+
+**Profitability:** both companies are profitable with almost the same net margin of around 10%, Mega Murni Klinik with RM16.94M revenue and RM1.63M profit after tax and Cahaya Golden Systems with RM13.01M revenue and RM1.28M profit after tax, thus profitability alone would not have separated the two companies.
+
+**Cash flow and liquidity:** Mega Murni Klinik generated RM2.33M from its operations with a current ratio of 1.81, while Cahaya Golden Systems generated RM1.33M with a current ratio of 1.62 and actually holds more cash, RM2.02M against RM1.16M, which again shows that the declined company can look healthy on cash.
+
+**Gearing and debt service cover (DSCR):** Cahaya Golden Systems actually has the lower gearing at 0.45 against 1.20 and the higher DSCR at 3.01x against 2.42x, thus on debt alone it would look like the safer company, which is exactly why the summary has to put the winding-up, the audit warning and the weak board first.
+
+**Sector ranking:** Mega Murni Klinik ranks first of five in healthcare, while Cahaya Golden Systems ranks fourth of five in technology, thus one is the leader of its sector and the other is near the bottom.
+
+**What I found:** the two summaries got the point across because the recommendation, the overriding factors and the board are shown first before the numbers, so a stakeholder who only reads the top of the summary would still make the right decision, but this check also shows that a company's past numbers can look better than a preferred company's, which is why the decision cannot be based on the financial ratios alone.
 
 ## 4. What you'd do next, and how you'd keep improving it
 
