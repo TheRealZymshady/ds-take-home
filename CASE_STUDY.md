@@ -90,6 +90,18 @@ version (200k tokens a day), so everything was rerun on Gemini to keep the compa
 
 ## 3. How you know whether it's good
 
+The summaries can only be as good as the data and rules underneath them, so most of the quality work happens
+before the model writes anything. Each step below is code, so it runs the same way every time and can be checked.
+
+| Step | What was done | Why it matters |
+|---|---|---|
+| **Data analysis** | Profiled all 50 records: statuses, sectors, financial years, audit opinions, litigation, shareholders, nulls | Found what the summaries had to handle before writing any prompt |
+| **Data validation** | Checked every set of accounts adds up (gross profit, operating profit, PBT, PAT, assets = liabilities + equity), every ratio recomputes, no duplicate companies, cases or directors, no dates out of order. Then broke records on purpose to prove the checks catch errors | **0 integrity problems**, so the figures can be trusted |
+| **Standardisation** | One definition per ratio (e.g. `leverageRatio` = liabilities ÷ equity, confirmed from the data), money always in RM, ratios as decimals, a null ratio treated as "not available" never zero, recommendation and finding labels in standard credit and audit terms | The same figure means the same thing everywhere: code, summary and viewer |
+| **Preprocessing** | 27 quirks handled: 12 Malay descriptions translated, 4 missing financial years flagged, 9 companies operating outside their registered state, 3 with no accounts, the age of the latest accounts stated, negative equity kept out of ratio maths | The model is given clean, labelled facts instead of raw JSON |
+| **Rules and scoring** | Red flags, a 26-measure risk scorecard with thresholds sourced from ISA 570 / 705, Altman Z″ and lending practice, overriding factors, sector benchmarking and recommendation rules (`eval/health_score_standard.md`) | Every rating and recommendation can be traced to a written rule |
+| **Reproducibility** | Every model response saved in `runs/`, one command (`src/pipeline.py`) reruns the whole chain, all changes in Git | Results can be rechecked without calling the model again |
+
 **1. Automatic checks on all 50 companies:**
 
 | Version | Critical flags caught | High flags caught | Numbers not in record | Avg words | Risk level correct* |
@@ -156,6 +168,22 @@ already being wound up. Every flag is there and every number is right, but the m
 ## 4. What you'd do next, and how you'd keep improving it
 
 **My improvement:** a simple improvement that is easy to miss is to track the direction of a company's risk score over time instead of only showing one score, because a company that drops from 90 to 75 is a bigger concern than a company that rises from 60 to 75 even though both now show the same score, thus storing every assessment and showing the change since the last one would give stakeholders an early warning before a company becomes high risk, and it costs almost nothing since every result is already saved.
+
+**Next: run it at a larger scale, the way banks assess companies.** This version handles 50 companies from one file
+on free tiers. To use it for real decisions it would need to grow in three ways:
+
+- **Volume and tools.** Thousands of companies need a paid or higher-tier LLM API with batch processing (free tiers
+  ran out or were overloaded several times during this project), a proper database such as PostgreSQL or a data
+  warehouse instead of JSON files, and scheduled pipelines that re-run the assessment whenever new accounts, court
+  cases or director changes are filed.
+- **Better data sources.** Commercial credit reports (in Malaysia, bureaus such as CTOS and Experian) and company
+  filings from SSM would add payment history, trade references and up-to-date filings that this record doesn't have.
+- **The methods banks use.** Banks rate counterparties with internal rating models that estimate the probability of
+  default (PD), and under Basel's internal-ratings approach also loss given default (LGD) and exposure at default
+  (EAD), calibrated on years of real defaults. They also run early-warning systems that watch for changes such as
+  missed payments, covenant breaches or a new winding-up petition. This system's scorecard would become the starting
+  point for such a model: once outcome data is available, the weights would be fitted to real defaults instead of
+  reasoned from standards, and the overriding factors would become early-warning triggers.
 
 - **Stop flags dropping out:** put every high flag in one short line at the top, then re-measure.
 - **Fit the scorecard to outcomes:** with data on which companies later failed, fit the weights instead of reasoning them.
