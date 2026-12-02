@@ -101,7 +101,7 @@ version (200k tokens a day), so everything was rerun on Gemini to keep the compa
 | v4 | 100% | 98% | 1 | 265 | 88% |
 | v5 | 100% | 93% | 1 | 277 | 100% |
 | v6 | 100% | 95% | 0 | 323 | 100% |
-{{V7_ROW}}
+| v7 (final) | 100% | 95% | 5 | 193 | 100% |
 
 \*Against today's scorecard. v3 and v4 ran before the board rule was added.
 
@@ -109,6 +109,9 @@ version (200k tokens a day), so everything was rerun on Gemini to keep the compa
 - **The trade-off:** each later version added something useful and got longer, and a few flags started dropping out.
   v5 missed 3 that earlier versions caught (SYN-000148, SYN-001212, SYN-001389), likely crowded out by the board section.
   v6 (323 words, the longest) still drops the earlier winding-up petitions for SYN-000545 and SYN-001389.
+- **v7 (final):** short (193 words), in the report's credit terms, with every recommendation and risk rating right. Its 3 misses
+  are all cash runway (how many months of cash are left), so that line needs adding to the layout; a few of its 5
+  unsupported figures are claim totals it added up itself, e.g. RM681,600 for SYN-001389's two tenancy claims.
 
 **2. Checking the checker** (`eval/checker_audit.md`). Most of the checker's first complaints were its own fault: the
 model writes "equity halved" where the pattern expected "equity fell". Read by hand, 10 of 11 were checker errors. So
