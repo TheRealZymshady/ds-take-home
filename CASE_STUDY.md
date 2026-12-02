@@ -152,6 +152,8 @@ already being wound up. Every flag is there and every number is right, but the m
 
 ## 4. What you'd do next, and how you'd keep improving it
 
+**My improvement:** a simple improvement that is easy to miss is to track the direction of a company's risk score over time instead of only showing one score, because a company that drops from 90 to 75 is a bigger concern than a company that rises from 60 to 75 even though both now show the same score, thus storing every assessment and showing the change since the last one would give stakeholders an early warning before a company becomes high risk, and it costs almost nothing since every result is already saved.
+
 - **Stop flags dropping out:** put every high flag in one short line at the top, then re-measure.
 - **Fit the scorecard to outcomes:** with data on which companies later failed, fit the weights instead of reasoning them.
 - **Industry thresholds from a bigger sample:** peer groups here are only 2–7 companies.
