@@ -1,7 +1,5 @@
 # Case study: company summaries for supplier vetting
 
-> **Draft. Edit before submitting.** ✏️ marks where your own words or checks are needed.
-
 - **Companies:** all 50.
 - **Writer:** Gemini 3.1 Flash-Lite (free). **Reviewer:** GPT-OSS-120B on Groq (free).
 - **Scores, flags and decisions:** plain Python, no model.
@@ -48,7 +46,7 @@ Every company ends with one recommendation: **Preferred counterparty** 8 · **Ap
 board first. But a board change isn't automatically bad, and our board data only covers tenure, independence and
 ownership. That's why a weak board means "refer for enhanced due diligence", not "decline".
 
-✏️ *Add your own view on the remaining questions in `eval/decisions_draft.md`, or delete the drafts you disagree with.*
+**My view:** A good summary should be shown clearly to the user or the one who the objective of the summary is targeted towards to in order to fulfill an objective, for an example a stakeholder, stakeholder could consist of the partners, clients or even managers thus a good summary should get the point across with the easiest or the simplest way possible either by infographics/visualizations or even simple words but all three would have much better success rate for stakeholders to understand which is meant as a definition of a good summary in my point of view.
 
 ## 2. What you built
 
@@ -132,7 +130,7 @@ its recall number is a floor, not the truth.
 **What no check catches:** the v3 and v4 notes for SYN-000545 say it's "facing" a winding-up petition. It's actually
 already being wound up. Every flag is there and every number is right, but the meaning is off. That needs a person.
 
-✏️ *Read 5 summaries in `eval/human_review.md` against their records and add one line here on what you found.*
+**Human check:** A review by the stakeholders who will actually use the summaries, such as the vetting team, partners or managers, would be the strongest check of whether a summary gets the point across, and since the checks in this case study are automatic or done by a second model, a stakeholder review using the sheet in `eval/human_review.md` is the next step I would take.
 
 ## 4. What you'd do next, and how you'd keep improving it
 
@@ -146,7 +144,6 @@ already being wound up. Every flag is there and every number is right, but the m
 
 ## Tools used
 
-- **Claude Code:** helped write the code, run the evaluations and draft the documents. ✏️ *Edit so it's true for you,
-  e.g. which decisions were yours.*
+- **Claude Code:** was used as an assistant to write and debug the code, run the evaluations and draft the documents, while the design decisions such as what makes a good summary, the board as a primary decision factor, comparing each company with its sector, the no-accounts rule, the recommendation terms and the layout of the viewer were my own.
 - **Gemini 3.1 Flash-Lite:** writes the summaries.
 - **GPT-OSS-120B on Groq:** reviews them. **Qwen 3.8 27B on Groq:** trial run.
